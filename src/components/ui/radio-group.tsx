@@ -1,0 +1,21 @@
+import * as React from 'react'
+import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
+import { cn } from '@/utils/cn'
+
+export const RadioGroup = React.forwardRef<
+  React.ElementRef<typeof RadioGroupPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>
+>(({ className, ...props }, ref) => (
+  <RadioGroupPrimitive.Root ref={ref} className={cn('ui-radio-group', className)} {...props} />
+))
+RadioGroup.displayName = 'RadioGroup'
+
+export const RadioGroupItem = React.forwardRef<
+  React.ElementRef<typeof RadioGroupPrimitive.Item>,
+  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item>
+>(({ className, ...props }, ref) => (
+  <RadioGroupPrimitive.Item ref={ref} className={cn('ui-radio', className)} {...props}>
+    <RadioGroupPrimitive.Indicator className="ui-radio-icon" />
+  </RadioGroupPrimitive.Item>
+))
+RadioGroupItem.displayName = 'RadioGroupItem'
