@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Sign Up — C3 One Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'review': '#7C3AED',
+        'on-review': '#FFFFFF',
+        'light-primary': '#1F4FD8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E3EAFF',
+        'light-on-primary-container': '#12162B',
+        'light-accent': '#F59E0B',
+        'light-on-accent': '#12162B',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-danger': '#DC2626',
+        'light-on-danger': '#FFFFFF',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#12162B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12162B',
+        'light-border': '#E2E5EF',
+        'light-text': '#12162B',
+        'light-text-muted': '#5B6180',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#0F1220',
+        'dark-primary-container': '#1B2A5C',
+        'dark-on-primary-container': '#ECEEF8',
+        'dark-accent': '#FBBF24',
+        'dark-on-accent': '#0F1220',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#0F1220',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#0F1220',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#0F1220',
+        'dark-background': '#0F1220',
+        'dark-on-background': '#ECEEF8',
+        'dark-surface': '#181C2F',
+        'dark-on-surface': '#ECEEF8',
+        'dark-border': '#2A2F47',
+        'dark-text': '#ECEEF8',
+        'dark-text-muted': '#9AA0BD',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'input': '8px',
+        'chip': '8px',
+        'card': '12px',
+        'sheet': '16px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'screen-mobile': '16px',
+        'screen-web': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'surface-exit': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}[hidden]{display:none!important;}</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto px-screen-mobile py-2xl flex flex-col justify-between bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-sm">
+        <div class="w-10 h-10 rounded-card bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">architecture</span>
+        </div>
+        <div>
+          <p data-design-text-token="heading" class="font-heading text-heading text-light-text dark:text-dark-text">C3 One</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-light-text-muted dark:text-dark-text-muted">GATE Civil &amp; SSC JE</p>
+        </div>
+      </div>
+      <button id="auth-mode-cycle" type="button" class="min-h-[48px] px-md rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface font-caption text-caption text-light-primary dark:text-dark-primary">
+        First login state
+      </button>
+    </header>
+
+    <main class="my-xl flex flex-col gap-lg">
+      <!-- Mode Switcher: Sign In / Sign Up -->
+      <div id="auth-tabs" class="grid grid-cols-2 p-xs rounded-card bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+        <button data-auth-tab="signin" type="button" class="min-h-[48px] rounded font-body text-body-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">Sign in</button>
+        <button data-auth-tab="signup" type="button" class="min-h-[48px] rounded font-body text-body-sm text-light-text-muted dark:text-dark-text-muted">Sign up</button>
+      </div>
+
+      <!-- Sign In Panel -->
+      <section id="panel-signin" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-xl flex flex-col gap-lg">
+        <div>
+          <h1 data-design-text-token="title" class="font-title text-title text-light-text dark:text-dark-text">Welcome back</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted mt-xs">Sign in to continue your batch preparation.</p>
+        </div>
+
+        <form class="flex flex-col gap-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text dark:text-dark-text">Email</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-text-muted dark:text-dark-text-muted absolute left-md pointer-events-none">mail</span>
+              <input type="email" value="aarav.sharma@c3one.in" class="w-full min-h-[48px] pl-10 pr-md rounded-input border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus:border-light-primary dark:focus:border-dark-primary">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text dark:text-dark-text">Password</span>
+              <button id="open-forgot" type="button" class="font-caption text-caption text-light-primary dark:text-dark-primary py-xs">Forgot password?</button>
+            </div>
+            <div class="relative flex items-center">
+              <input id="signin-pw" type="password" value="••••••••••" class="w-full min-h-[48px] px-md pr-3xl rounded-input border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus:border-light-primary dark:focus:border-dark-primary">
+              <button id="toggle-pw" type="button" aria-label="Show password" class="absolute right-xs min-w-[40px] min-h-[40px] flex items-center justify-center text-light-text-muted dark:text-dark-text-muted">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="mt-xs w-full min-h-[48px] px-xl rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-body-sm">
+            <span data-design-text-token="body-sm">Sign in to C3 One</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Sign Up Panel -->
+      <section id="panel-signup" hidden class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-xl flex flex-col gap-lg">
+        <div>
+          <h1 data-design-text-token="title" class="font-title text-title text-light-text dark:text-dark-text">Create student account</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted mt-xs">Use the email registered with your batch enrolment.</p>
+        </div>
+        <form class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text dark:text-dark-text">Email</span>
+            <input type="email" placeholder="you@c3one.in" class="min-h-[48px] px-md rounded-input border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background font-body text-body-sm">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text dark:text-dark-text">Create password</span>
+            <input type="password" placeholder="Minimum 8 characters" class="min-h-[48px] px-md rounded-input border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background font-body text-body-sm">
+          </label>
+          <button type="button" class="w-full min-h-[48px] px-xl rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-body-sm">Create account</button>
+        </form>
+      </section>
+
+      <!-- Forgot Password Panel -->
+      <section id="panel-forgot" hidden class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-xl flex flex-col gap-lg">
+        <div>
+          <h1 data-design-text-token="title" class="font-title text-title text-light-text dark:text-dark-text">Reset password</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted mt-xs">We will send a password reset link to your registered email.</p>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text dark:text-dark-text">Registered email</span>
+          <input type="email" value="aarav.sharma@c3one.in" class="min-h-[48px] px-md rounded-input border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background font-body text-body-sm">
+        </label>
+        <div class="flex flex-col gap-sm">
+          <button type="button" class="w-full min-h-[48px] px-xl rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-body-sm">Send reset link</button>
+          <button id="back-signin" type="button" class="w-full min-h-[48px] px-xl rounded border border-light-border dark:border-dark-border font-body text-body-sm text-light-text dark:text-dark-text">Back to sign in</button>
+        </div>
+      </section>
+
+      <!-- Force Change Password (First Login) Panel -->
+      <section id="panel-first-login" hidden class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-xl flex flex-col gap-lg">
+        <div class="flex items-start gap-sm p-md rounded bg-light-accent/15 dark:bg-dark-accent/15">
+          <span class="material-symbols-outlined text-[20px] text-light-accent dark:text-dark-accent shrink-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text dark:text-dark-text">First login detected. Set a new personal password before entering your course.</p>
+        </div>
+        <div>
+          <h1 data-design-text-token="title" class="font-title text-title text-light-text dark:text-dark-text">Change temporary password</h1>
+        </div>
+        <div class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text dark:text-dark-text">New password</span>
+            <input type="password" placeholder="At least 8 characters" class="min-h-[48px] px-md rounded-input border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background font-body text-body-sm">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-text dark:text-dark-text">Confirm new password</span>
+            <input type="password" placeholder="Re-enter new password" class="min-h-[48px] px-md rounded-input border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background font-body text-body-sm">
+          </label>
+          <button type="button" class="w-full min-h-[48px] px-xl rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-body-sm">Update password &amp; continue</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center">
+      <p data-design-text-token="caption" class="font-caption text-caption text-light-text-muted dark:text-dark-text-muted">Need batch help? Contact support@c3one.in</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('[data-auth-tab]');
+      var panels = {
+        signin: document.getElementById('panel-signin'),
+        signup: document.getElementById('panel-signup'),
+        forgot: document.getElementById('panel-forgot'),
+        first: document.getElementById('panel-first-login')
+      };
+      function show(key) {
+        Object.keys(panels).forEach(function (k) { panels[k].hidden = (k !== key); });
+      }
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = btn.getAttribute('data-auth-tab');
+          show(t);
+          tabs.forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'min-h-[48px] rounded font-body text-body-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+              : 'min-h-[48px] rounded font-body text-body-sm text-light-text-muted dark:text-dark-text-muted';
+          });
+        });
+      });
+      document.getElementById('open-forgot').addEventListener('click', function () { show('forgot'); });
+      document.getElementById('back-signin').addEventListener('click', function () { show('signin'); });
+      var firstMode = false;
+      document.getElementById('auth-mode-cycle').addEventListener('click', function () {
+        firstMode = !firstMode;
+        show(firstMode ? 'first' : 'signin');
+        this.textContent = firstMode ? 'Back to Sign in' : 'First login state';
+      });
+      document.getElementById('toggle-pw').addEventListener('click', function () {
+        var inp = document.getElementById('signin-pw');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+    })();
+  </script>
+
+
+</body></html>

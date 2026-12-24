@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Player — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', sheet: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-hover': '#4128C4', 'primary-soft': '#EEEAFF', 'primary-mid': '#E5DEFF', 'primary-end': '#D8CEFF', 'primary-border': '#D5C6FF',
+            'success-soft': '#E7F8F0', 'danger-soft': '#FEECEB', review: '#7C3AED', background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}[hidden]{display:none!important;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-gradient-to-b from-primary-soft via-primary-mid to-primary-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-5 pt-5 pb-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="px-3.5 py-1.5 rounded-full bg-surface border border-primary-border font-mono text-[13px] font-bold text-primary flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>02:14:35
+        </span>
+        <div class="flex items-center gap-2">
+          <button id="open-palette" type="button" aria-label="Question palette" class="w-10 h-10 rounded-full bg-surface border border-primary-border flex items-center justify-center text-ink"><span class="material-symbols-outlined text-[20px]">grid_view</span></button>
+          <button type="button" class="min-h-[40px] px-4 rounded-full bg-primary text-white text-[13px] font-semibold">Submit</button>
+        </div>
+      </div>
+
+      <!-- Section Tabs -->
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-input bg-surface/80 border border-primary-border">
+        <button type="button" class="min-h-[36px] rounded-lg text-ink text-[12px] font-semibold">Part A · Aptitude</button>
+        <button type="button" class="min-h-[36px] rounded-lg bg-primary text-white text-[12px] font-semibold">Part B · Civil Engg</button>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface rounded-t-sheet border-t border-border px-5 pt-6 pb-28 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-[13px] font-semibold text-primary">Question 18 of 65</span>
+        <span class="px-2.5 py-1 rounded-full bg-surface-muted border border-border font-mono text-[12px] text-muted">+1.55 / -0.52</span>
+      </div>
+
+      <p class="text-[15px] font-semibold text-ink leading-relaxed">
+        At a point in a strained material, the principal stresses are <span class="font-mono">120 MPa</span> (tensile) and <span class="font-mono">40 MPa</span> (compressive). What is the maximum shear stress?
+      </p>
+
+      <div class="flex flex-col gap-2.5">
+        <button type="button" class="w-full p-4 rounded-card border border-border bg-surface text-left flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-surface-muted font-mono text-[13px] font-semibold flex items-center justify-center">A</span><span class="font-mono text-[14px]">40 MPa</span></button>
+        <button type="button" class="w-full p-4 rounded-card border-2 border-primary bg-primary-soft text-left flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-primary text-white font-mono text-[13px] font-semibold flex items-center justify-center">B</span><span class="font-mono text-[14px] font-semibold">80 MPa</span></button>
+        <button type="button" class="w-full p-4 rounded-card border border-border bg-surface text-left flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-surface-muted font-mono text-[13px] font-semibold flex items-center justify-center">C</span><span class="font-mono text-[14px]">60 MPa</span></button>
+        <button type="button" class="w-full p-4 rounded-card border border-border bg-surface text-left flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-surface-muted font-mono text-[13px] font-semibold flex items-center justify-center">D</span><span class="font-mono text-[14px]">160 MPa</span></button>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" class="text-[13px] font-semibold text-primary flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">flag</span>Mark for review</button>
+        <button type="button" class="text-[13px] font-semibold text-muted">Clear response</button>
+      </div>
+    </main>
+
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-border px-5 py-4 grid grid-cols-2 gap-3">
+      <button type="button" class="min-h-[52px] rounded-input bg-surface border border-border text-ink text-[15px] font-semibold">Previous</button>
+      <button type="button" class="min-h-[52px] rounded-input bg-primary text-white text-[15px] font-semibold">Save &amp; next</button>
+    </footer>
+
+    <!-- Question Palette Bottom Sheet -->
+    <div id="palette-sheet" hidden class="fixed inset-0 bg-ink/40 backdrop-blur-sm flex items-end justify-center z-50">
+      <div class="w-full max-w-[390px] bg-surface rounded-t-sheet p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[17px] font-bold text-ink">Question palette</h2>
+          <button id="close-palette" type="button" aria-label="Close palette" class="w-9 h-9 rounded-full bg-surface-muted flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+        </div>
+        <div class="grid grid-cols-5 gap-2 font-mono text-[13px] font-semibold">
+          <span class="h-10 rounded-full bg-success-soft text-ink flex items-center justify-center">1</span>
+          <span class="h-10 rounded-full bg-success-soft text-ink flex items-center justify-center">2</span>
+          <span class="h-10 rounded-full bg-danger-soft text-ink flex items-center justify-center">3</span>
+          <span class="h-10 rounded-full bg-review text-white flex items-center justify-center">4</span>
+          <span class="h-10 rounded-full bg-surface-muted border border-border text-muted flex items-center justify-center">5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('open-palette').addEventListener('click', function () { document.getElementById('palette-sheet').hidden = false; });
+    document.getElementById('close-palette').addEventListener('click', function () { document.getElementById('palette-sheet').hidden = true; });
+  </script>
+
+
+</body></html>

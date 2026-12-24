@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Answer Review — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', sheet: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-soft': '#EEEAFF', 'primary-mid': '#E5DEFF', 'primary-end': '#D8CEFF', 'primary-border': '#D5C6FF',
+            'success-soft': '#E7F8F0', 'danger-soft': '#FEECEB', background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-gradient-to-b from-primary-soft via-primary-mid to-primary-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-5 pt-6 pb-5 flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" aria-label="Back" class="w-10 h-10 rounded-full bg-surface border border-primary-border flex items-center justify-center text-ink"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+        <div>
+          <h1 class="text-[22px] font-extrabold tracking-tight text-ink">Answer Review</h1>
+          <p class="text-[12px] font-semibold text-primary">Explanations unlocked after submission</p>
+        </div>
+      </div>
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-white text-[12px] font-semibold whitespace-nowrap">All (65)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface border border-primary-border text-ink text-[12px] font-semibold whitespace-nowrap">Wrong (9)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface border border-primary-border text-ink text-[12px] font-semibold whitespace-nowrap">Unanswered (7)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface border border-primary-border text-ink text-[12px] font-semibold whitespace-nowrap">Marked (4)</button>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface rounded-t-sheet border-t border-border px-5 pt-6 pb-10 flex flex-col gap-4">
+      <article class="bg-surface border border-border rounded-card p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[13px] font-bold text-ink">Q18 · Mohr&#39;s Circle</span>
+          <span class="px-2.5 py-1 rounded-full bg-danger-soft text-ink text-[12px] font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">close</span>Wrong (-0.52)</span>
+        </div>
+        <p class="text-[14px] font-medium text-ink">Principal stresses are 120 MPa (tensile) and 40 MPa (compressive). Find max shear stress.</p>
+        <div class="grid grid-cols-2 gap-2 text-[13px]">
+          <div class="p-3 rounded-input bg-danger-soft"><span class="text-[11px] font-semibold text-muted block">Your answer</span><span class="font-mono font-bold text-ink">A · 40 MPa</span></div>
+          <div class="p-3 rounded-input bg-success-soft"><span class="text-[11px] font-semibold text-muted block">Correct answer</span><span class="font-mono font-bold text-ink">B · 80 MPa</span></div>
+        </div>
+        <div class="p-3.5 rounded-input bg-primary-soft border border-primary-border">
+          <p class="text-[12px] font-semibold text-primary">Explanation</p>
+          <p class="text-[13px] font-medium text-ink mt-1">τ_max = (σ₁ - σ₂) / 2 = (120 - (-40)) / 2 = <span class="font-mono font-semibold">80 MPa</span>.</p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>

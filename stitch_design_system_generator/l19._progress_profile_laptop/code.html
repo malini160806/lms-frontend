@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress &amp; Profile (Laptop) — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          borderRadius: { input: '12px', card: '20px', shell: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-hover': '#4128C4', 'primary-soft': '#EEEAFF', 'success-ink': '#027A48', 'accent-ink': '#B45309', 'info-ink': '#175CD3', 'danger-ink': '#B42318', 'course-ink': '#9E1F63', 'course-soft': '#FCEAF5', 'notes-soft': '#FEECEB', 'notes-ink': '#C62828', 'player-end': '#1B1933', 'primary-border': '#D5C6FF',
+            accent: '#F59E0B', 'accent-soft': '#FEF3C7', success: '#12B76A', 'success-soft': '#E7F8F0',
+            background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B', faint: '#A0A0AE',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased p-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1408px] mx-auto min-h-[calc(1024px-32px)] bg-surface rounded-shell border border-border flex overflow-hidden" data-stitch-vh="min-h-[calc(1024px-32px)]===min-h-[calc(100vh-32px)]">
+    <aside aria-label="Primary navigation" class="w-[72px] shrink-0 bg-surface border-r border-border py-5 flex flex-col items-center justify-between">
+      <div class="flex flex-col items-center gap-6 w-full px-2">
+        <div class="w-11 h-11 rounded-input bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">architecture</span></div>
+        <nav class="flex flex-col items-center gap-1.5 w-full">
+          <a href="#home" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">home</span><span class="text-[10px] font-semibold">Home</span></a>
+          <a href="#study" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="text-[10px] font-semibold">Study</span></a>
+          <a href="#tests" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="text-[10px] font-semibold">Tests</span></a>
+          <a href="#daily" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">bolt</span><span class="text-[10px] font-semibold">Daily</span></a>
+          <a href="#lectures" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">play_circle</span><span class="text-[10px] font-semibold">Lectures</span></a>
+          <a href="#chat" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">forum</span><span class="text-[10px] font-semibold">Chat</span></a>
+          <a href="#profile" aria-current="page" class="w-full py-2 rounded-input bg-primary-soft text-primary flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">person</span><span class="text-[10px] font-bold">Profile</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <header class="h-16 px-7 border-b border-border flex items-center justify-between">
+        <h1 class="text-[17px] font-extrabold text-ink">Progress &amp; Profile</h1>
+        <button type="button" class="min-h-[40px] px-4 rounded-input border border-border bg-surface text-ink text-[13px] font-semibold hover:bg-surface-muted">Edit Profile</button>
+      </header>
+
+      <main class="flex-1 p-7 bg-surface-muted/40">
+        <div class="max-w-[1100px] mx-auto grid grid-cols-12 gap-6 items-start">
+          <!-- Left: Profile + Streaks + Topic Mastery Map -->
+          <div class="col-span-7 flex flex-col gap-5">
+            <section class="p-6 rounded-card bg-surface border border-border flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-full bg-primary text-white text-[20px] font-extrabold flex items-center justify-center">AK</div>
+                <div>
+                  <h2 class="text-[20px] font-extrabold text-ink">Aarav Kulkarni</h2>
+                  <p class="text-[13px] font-medium text-muted">GATE Civil 2026 · January Batch · B.Tech Civil</p>
+                </div>
+              </div>
+              <div class="px-4 py-2 rounded-input bg-accent-soft text-accent-ink text-center">
+                <p class="text-[18px] font-extrabold tabular-nums">12 Days</p>
+                <p class="text-[11px] font-bold">Streak</p>
+              </div>
+            </section>
+
+            <!-- Topic Mastery Map -->
+            <section class="p-6 rounded-card bg-surface border border-border flex flex-col gap-4">
+              <h3 class="text-[16px] font-bold text-ink">Topic Mastery Map</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-input bg-success-soft/60 border border-success/20 flex justify-between items-center">
+                  <span class="text-[13px] font-bold text-ink">SFD &amp; BMD</span>
+                  <span class="text-[13px] font-extrabold text-success-ink tabular-nums">88%</span>
+                </div>
+                <div class="p-3.5 rounded-input bg-primary-soft/60 border border-primary-border flex justify-between items-center">
+                  <span class="text-[13px] font-bold text-ink">Mohr&#39;s Circle</span>
+                  <span class="text-[13px] font-extrabold text-primary tabular-nums">76%</span>
+                </div>
+                <div class="p-3.5 rounded-input bg-accent-soft/60 border border-accent/20 flex justify-between items-center">
+                  <span class="text-[13px] font-bold text-ink">Influence Lines</span>
+                  <span class="text-[13px] font-extrabold text-accent-ink tabular-nums">58%</span>
+                </div>
+                <div class="p-3.5 rounded-input bg-surface-muted border border-border flex justify-between items-center">
+                  <span class="text-[13px] font-bold text-ink">Soil Consolidation</span>
+                  <span class="text-[13px] font-extrabold text-muted tabular-nums">34%</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right: Send Feedback -->
+          <section class="col-span-5 p-6 rounded-card bg-surface border border-border flex flex-col gap-4">
+            <div>
+              <h3 class="text-[16px] font-bold text-ink">Send Feedback</h3>
+              <p class="text-[13px] text-muted mt-0.5">Report a question issue or share a suggestion with the team.</p>
+            </div>
+            <label class="flex flex-col gap-1.5">
+              <span class="text-[13px] font-semibold text-ink">Category</span>
+              <select class="w-full min-h-[44px] px-3.5 rounded-input border border-border bg-surface-muted text-[13px] font-medium">
+                <option>Question or solution issue</option>
+                <option>Study notes feedback</option>
+                <option>App experience</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="text-[13px] font-semibold text-ink">Message</span>
+              <textarea rows="4" placeholder="Describe your feedback..." class="w-full p-3.5 rounded-input border border-border bg-surface-muted text-[13px] font-medium placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+            </label>
+            <button type="button" class="min-h-[48px] rounded-input bg-primary hover:bg-primary-hover text-white text-[14px] font-semibold">Submit Feedback</button>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

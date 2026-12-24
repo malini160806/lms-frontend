@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Player — C3 One Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'review': '#7C3AED',
+        'on-review': '#FFFFFF',
+        'light-primary': '#1F4FD8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E3EAFF',
+        'light-on-primary-container': '#12162B',
+        'light-accent': '#F59E0B',
+        'light-on-accent': '#12162B',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-danger': '#DC2626',
+        'light-on-danger': '#FFFFFF',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#12162B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12162B',
+        'light-border': '#E2E5EF',
+        'light-text': '#12162B',
+        'light-text-muted': '#5B6180',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#0F1220',
+        'dark-primary-container': '#1B2A5C',
+        'dark-on-primary-container': '#ECEEF8',
+        'dark-accent': '#FBBF24',
+        'dark-on-accent': '#0F1220',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#0F1220',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#0F1220',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#0F1220',
+        'dark-background': '#0F1220',
+        'dark-on-background': '#ECEEF8',
+        'dark-surface': '#181C2F',
+        'dark-on-surface': '#ECEEF8',
+        'dark-border': '#2A2F47',
+        'dark-text': '#ECEEF8',
+        'dark-text-muted': '#9AA0BD',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'input': '8px',
+        'chip': '8px',
+        'card': '12px',
+        'sheet': '16px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'screen-mobile': '16px',
+        'screen-web': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'surface-exit': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}[hidden]{display:none!important;}</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Exam Header (Hides all non-essential chrome) -->
+    <header class="sticky top-0 z-20 px-screen-mobile py-sm bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <span class="px-sm py-xs rounded-chip bg-light-accent text-light-on-accent font-mono text-mono-sm tabular-nums">02:41:18</span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-light-text-muted">Q 14 / 65 · +2 / -0.67</span>
+      </div>
+      <div class="flex items-center gap-xs">
+        <button id="open-palette" type="button" aria-label="Open question palette" class="min-w-[48px] min-h-[48px] flex items-center justify-center rounded border border-light-border dark:border-dark-border">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+        </button>
+        <button id="open-submit" type="button" class="min-h-[40px] px-md rounded bg-light-success text-light-on-success font-caption text-caption">Submit</button>
+      </div>
+    </header>
+
+    <!-- Section Tabs -->
+    <div class="px-screen-mobile py-sm bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border grid grid-cols-2 gap-sm">
+      <button type="button" class="min-h-[40px] rounded border border-light-border dark:border-dark-border font-caption text-caption text-light-text-muted">Part A · Aptitude (10)</button>
+      <button type="button" class="min-h-[40px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-caption text-caption">Part B · Civil Engg (55)</button>
+    </div>
+
+    <!-- Focused Question Area -->
+    <main class="flex-1 px-screen-mobile py-lg flex flex-col gap-lg">
+      <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-lg flex flex-col gap-md">
+        <p data-design-text-token="body" class="font-body text-body text-pretty">
+          In Fluid Mechanics, the Reynolds number for flow through a circular pipe of diameter <span class="font-mono text-mono-sm">0.2 m</span> with velocity <span class="font-mono text-mono-sm">1.5 m/s</span> and kinematic viscosity <span class="font-mono text-mono-sm">10⁻⁶ m²/s</span> is:
+        </p>
+      </article>
+
+      <div class="flex flex-col gap-sm" role="radiogroup" aria-label="Answer options">
+        <label class="min-h-[48px] p-md rounded-card border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface flex items-center gap-md"><input type="radio" name="tp"><span class="font-mono text-mono-sm">A. 1.5 × 10⁵</span></label>
+        <label class="min-h-[48px] p-md rounded-card border border-light-primary bg-light-primary-container/40 flex items-center gap-md"><input type="radio" name="tp" checked><span class="font-mono text-mono-sm">B. 3.0 × 10⁵</span></label>
+        <label class="min-h-[48px] p-md rounded-card border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface flex items-center gap-md"><input type="radio" name="tp"><span class="font-mono text-mono-sm">C. 4.5 × 10⁵</span></label>
+        <label class="min-h-[48px] p-md rounded-card border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface flex items-center gap-md"><input type="radio" name="tp"><span class="font-mono text-mono-sm">D. 6.0 × 10⁵</span></label>
+      </div>
+    </main>
+
+    <!-- Bottom Exam Controls -->
+    <footer class="sticky bottom-0 px-screen-mobile py-md bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border grid grid-cols-4 gap-xs">
+      <button type="button" class="min-h-[48px] rounded border border-light-border dark:border-dark-border font-caption text-caption">Previous</button>
+      <button type="button" class="min-h-[48px] rounded border border-review text-review font-caption text-caption">Review</button>
+      <button type="button" class="min-h-[48px] rounded border border-light-border dark:border-dark-border font-caption text-caption text-light-text-muted">Clear</button>
+      <button type="button" class="min-h-[48px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-caption text-caption">Save &amp; next</button>
+    </footer>
+
+    <!-- Question Palette Drawer -->
+    <div id="palette-drawer" hidden class="fixed inset-0 z-30 bg-light-text/40 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-light-surface dark:bg-dark-surface rounded-t-sheet p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="heading" class="font-heading text-heading">Question Palette</h2>
+          <button id="close-palette" type="button" aria-label="Close palette" class="min-w-[48px] min-h-[48px] flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="grid grid-cols-2 gap-xs font-caption text-caption">
+          <span class="flex items-center gap-xs"><span class="w-3 h-3 rounded-full bg-light-success"></span>Answered (11)</span>
+          <span class="flex items-center gap-xs"><span class="w-3 h-3 rounded-full bg-light-danger"></span>Not answered (2)</span>
+          <span class="flex items-center gap-xs"><span class="w-3 h-3 rounded-full bg-review"></span>Marked for review (1)</span>
+          <span class="flex items-center gap-xs"><span class="w-3 h-3 rounded-full bg-light-border"></span>Not visited (51)</span>
+        </div>
+        <div class="grid grid-cols-5 gap-sm">
+          <span class="h-10 rounded bg-light-success text-light-on-success flex items-center justify-center font-mono text-mono-sm">1</span>
+          <span class="h-10 rounded bg-light-success text-light-on-success flex items-center justify-center font-mono text-mono-sm">2</span>
+          <span class="h-10 rounded bg-light-danger text-light-on-danger flex items-center justify-center font-mono text-mono-sm">3</span>
+          <span class="h-10 rounded bg-review text-on-review flex items-center justify-center font-mono text-mono-sm">4</span>
+          <span class="h-10 rounded bg-light-border text-light-text flex items-center justify-center font-mono text-mono-sm">5</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Confirmation Dialog -->
+    <div id="submit-dialog" hidden class="fixed inset-0 z-30 bg-light-text/40 flex items-center justify-center p-lg">
+      <div class="w-full max-w-[340px] bg-light-surface dark:bg-dark-surface rounded-card border border-light-border dark:border-dark-border p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="heading" class="font-heading text-heading">Submit test?</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted">You have 51 unvisited questions and 02:41:18 remaining.</p>
+        <div class="flex gap-sm">
+          <button id="cancel-submit" type="button" class="flex-1 min-h-[48px] rounded border border-light-border dark:border-dark-border font-body text-body-sm">Resume</button>
+          <button type="button" class="flex-1 min-h-[48px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-body-sm">Confirm submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      document.getElementById('open-palette').addEventListener('click', function () { document.getElementById('palette-drawer').hidden = false; });
+      document.getElementById('close-palette').addEventListener('click', function () { document.getElementById('palette-drawer').hidden = true; });
+      document.getElementById('open-submit').addEventListener('click', function () { document.getElementById('submit-dialog').hidden = false; });
+      document.getElementById('cancel-submit').addEventListener('click', function () { document.getElementById('submit-dialog').hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Your Profile — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          borderRadius: {
+            input: '12px',
+            card: '20px',
+            sheet: '28px',
+          },
+          colors: {
+            primary: '#4F35DD',
+            'primary-hover': '#4128C4',
+            'primary-soft': '#EEEAFF',
+            'primary-mid': '#E5DEFF',
+            'primary-end': '#D8CEFF',
+            'primary-border': '#D5C6FF',
+            background: '#F3F3F5',
+            surface: '#FFFFFF',
+            'surface-muted': '#F7F7F9',
+            border: '#E7E7EC',
+            ink: '#0E0E1A',
+            muted: '#6B6B7B',
+            faint: '#A0A0AE',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1!important; overflow:hidden; white-space:nowrap; vertical-align:middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-ink font-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-gradient-to-b from-primary-soft via-primary-mid to-primary-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Soft Violet Gradient Header -->
+    <header class="px-5 pt-6 pb-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-input bg-primary text-white flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person_edit</span>
+          </div>
+          <div>
+            <h1 class="text-[22px] font-bold tracking-tight text-ink">Complete your profile</h1>
+            <p id="step-subtitle" class="text-[12px] font-semibold text-primary">Step 1 of 3 · Personal details</p>
+          </div>
+        </div>
+        <span id="step-pct" class="px-3 py-1.5 rounded-full bg-surface text-primary border border-primary-border text-[12px] font-semibold">33%</span>
+      </div>
+
+      <!-- Segmented 3-Step Bar with Icons -->
+      <nav aria-label="Profile steps" class="grid grid-cols-3 gap-2">
+        <button type="button" data-step-btn="1" class="flex flex-col gap-1.5 text-left">
+          <div data-bar="1" class="h-1.5 w-full rounded-full bg-primary"></div>
+          <div data-lbl="1" class="flex items-center gap-1 text-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+            <span class="text-[12px] font-semibold truncate">Personal</span>
+          </div>
+        </button>
+        <button type="button" data-step-btn="2" class="flex flex-col gap-1.5 text-left">
+          <div data-bar="2" class="h-1.5 w-full rounded-full bg-surface/70"></div>
+          <div data-lbl="2" class="flex items-center gap-1 text-ink/70">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+            <span class="text-[12px] font-semibold truncate">Education</span>
+          </div>
+        </button>
+        <button type="button" data-step-btn="3" class="flex flex-col gap-1.5 text-left">
+          <div data-bar="3" class="h-1.5 w-full rounded-full bg-surface/70"></div>
+          <div data-lbl="3" class="flex items-center gap-1 text-ink/70">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">badge</span>
+            <span class="text-[12px] font-semibold truncate">Status &amp; ID</span>
+          </div>
+        </button>
+      </nav>
+    </header>
+
+    <!-- White Rounded Sheet (28px top radius) -->
+    <main class="flex-1 bg-surface rounded-t-sheet border-t border-border px-5 pt-6 pb-28">
+      <!-- Step 1: Personal -->
+      <section id="step-1" class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-[17px] font-bold text-ink">Personal and emergency contact</h2>
+          <p class="text-[14px] font-medium text-muted">This helps your batch mentors reach you.</p>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[14px] font-semibold text-ink">Gender</span>
+          <select class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <option value>Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+            <option>Prefer not to say</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[14px] font-semibold text-ink">Date of birth</span>
+          <input type="date" class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[14px] font-semibold text-ink">Emergency contact name</span>
+          <input type="text" placeholder="Full name" class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink placeholder:text-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-[14px] font-semibold text-ink">Relationship</span>
+            <select class="w-full min-h-[48px] px-3 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+              <option value>Select</option>
+              <option>Parent</option>
+              <option>Sibling</option>
+              <option>Spouse</option>
+              <option>Guardian</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-[14px] font-semibold text-ink">Phone</span>
+            <input type="tel" placeholder="+91 98765 43210" class="w-full min-h-[48px] px-3 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink placeholder:text-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Step 2: Education -->
+      <section id="step-2" hidden class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-[17px] font-bold text-ink">Education background</h2>
+          <p class="text-[14px] font-medium text-muted">Used to tailor GATE Civil and SSC JE study plans.</p>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[14px] font-semibold text-ink">Highest qualification</span>
+          <select class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <option value>Select qualification</option>
+            <option>B.Tech / B.E.</option>
+            <option>Diploma</option>
+            <option>M.Tech / M.E.</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[14px] font-semibold text-ink">Department</span>
+          <input type="text" placeholder="e.g. Civil Engineering" class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink placeholder:text-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[14px] font-semibold text-ink">College / University</span>
+          <input type="text" placeholder="Enter college name" class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink placeholder:text-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-[14px] font-semibold text-ink">Graduation year</span>
+            <input type="number" placeholder="YYYY" class="w-full min-h-[48px] px-3 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink placeholder:text-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-[14px] font-semibold text-ink">Current year</span>
+            <select class="w-full min-h-[48px] px-3 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+              <option value>Select</option>
+              <option>3rd Year</option>
+              <option>Final Year</option>
+              <option>Graduated</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Step 3: Current Status & Documents -->
+      <section id="step-3" hidden class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-[17px] font-bold text-ink">Current status &amp; ID</h2>
+          <p class="text-[14px] font-medium text-muted">Optional ID verification for exam certificates.</p>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[14px] font-semibold text-ink">Current status</span>
+          <select class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <option value>Select status</option>
+            <option>Student</option>
+            <option>Working professional</option>
+            <option>Full time aspirant</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="text-[14px] font-semibold text-ink">Upload ID document (optional)</span>
+          <label class="border-2 border-dashed border-primary-border bg-primary-soft/40 rounded-card p-5 flex flex-col items-center gap-2 text-center cursor-pointer">
+            <span class="w-10 h-10 rounded-input bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+            </span>
+            <span class="text-[14px] font-semibold text-ink">Tap to upload Aadhaar or PAN</span>
+            <span class="text-[12px] font-medium text-muted">PDF, JPG or PNG up to 5 MB</span>
+            <input type="file" class="sr-only">
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-border px-5 py-4 grid grid-cols-2 gap-3">
+      <button id="prev-btn" type="button" class="min-h-[52px] px-4 rounded-input bg-surface border border-border text-ink text-[15px] font-semibold hover:bg-surface-muted transition-colors">
+        Previous
+      </button>
+      <button id="next-btn" type="button" class="min-h-[52px] px-3 rounded-input bg-primary hover:bg-primary-hover text-white text-[15px] font-semibold whitespace-nowrap transition-colors">
+        Save and continue
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var step = 1;
+      var titles = ['Step 1 of 3 · Personal details', 'Step 2 of 3 · Education background', 'Step 3 of 3 · Status & ID'];
+      var pcts = ['33%', '67%', '100%'];
+      function render(n) {
+        step = n;
+        for (var i = 1; i <= 3; i++) {
+          document.getElementById('step-' + i).hidden = (i !== step);
+          document.querySelector('[data-bar="' + i + '"]').className = i <= step ? 'h-1.5 w-full rounded-full bg-primary' : 'h-1.5 w-full rounded-full bg-surface/70';
+          document.querySelector('[data-lbl="' + i + '"]').className = i <= step ? 'flex items-center gap-1 text-primary' : 'flex items-center gap-1 text-ink/70';
+        }
+        document.getElementById('step-subtitle').textContent = titles[step - 1];
+        document.getElementById('step-pct').textContent = pcts[step - 1];
+        document.getElementById('next-btn').textContent = step === 3 ? 'Finish setup' : 'Save and continue';
+      }
+      document.querySelectorAll('[data-step-btn]').forEach(function (b) {
+        b.addEventListener('click', function () { render(Number(b.getAttribute('data-step-btn'))); });
+      });
+      document.getElementById('prev-btn').addEventListener('click', function () { if (step > 1) render(step - 1); });
+      document.getElementById('next-btn').addEventListener('click', function () { if (step < 3) render(step + 1); });
+    })();
+  </script>
+
+
+</body></html>

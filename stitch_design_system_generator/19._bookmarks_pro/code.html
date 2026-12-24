@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmarks — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          borderRadius: { input: '12px', card: '20px', sheet: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-soft': '#EEEAFF', 'primary-mid': '#E5DEFF', 'primary-end': '#D8CEFF', 'primary-border': '#D5C6FF',
+            'tile-notes': '#E5484D', background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}[hidden]{display:none!important;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-gradient-to-b from-primary-soft via-primary-mid to-primary-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-5 pt-6 pb-5 flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" aria-label="Back" class="w-10 h-10 rounded-full bg-surface border border-primary-border flex items-center justify-center text-ink"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+        <div><h1 class="text-[22px] font-extrabold tracking-tight text-ink">Bookmarks</h1><p class="text-[12px] font-semibold text-primary">Saved questions &amp; study notes</p></div>
+      </div>
+      <div role="tablist" class="grid grid-cols-2 gap-1 p-1 rounded-input bg-surface/80 border border-primary-border">
+        <button type="button" data-btab="questions" class="min-h-[40px] rounded-lg bg-primary text-white text-[13px] font-semibold">Questions (2)</button>
+        <button type="button" data-btab="notes" class="min-h-[40px] rounded-lg text-ink text-[13px] font-semibold">Notes (1)</button>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface rounded-t-sheet border-t border-border px-5 pt-6 pb-10 flex flex-col gap-3">
+      <section id="b-questions" class="flex flex-col gap-3">
+        <article class="p-4 rounded-card border border-border bg-surface flex flex-col gap-1.5">
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-primary-soft text-primary text-[11px] font-semibold">Strength of Materials</span>
+          <h2 class="text-[15px] font-bold text-ink">Cantilever beam bending moment at fixed support</h2>
+          <p class="text-[12px] text-muted">Saved from Practice · Q4</p>
+        </article>
+        <article class="p-4 rounded-card border border-border bg-surface flex flex-col gap-1.5">
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-primary-soft text-primary text-[11px] font-semibold">Fluid Mechanics</span>
+          <h2 class="text-[15px] font-bold text-ink">Bernoulli&#39;s equation head loss assumptions</h2>
+          <p class="text-[12px] text-muted">Saved from Mock Test #3</p>
+        </article>
+      </section>
+      <section id="b-notes" hidden class="flex flex-col gap-3">
+        <article class="p-4 rounded-card border border-border bg-surface flex items-center gap-3">
+          <span class="w-10 h-10 rounded-input bg-tile-notes text-white flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">menu_book</span></span>
+          <div><h2 class="text-[15px] font-bold text-ink">2.1.2 Cantilever Beams</h2><p class="text-[12px] text-muted">Sign convention &amp; formulas</p></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll('[data-btab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = btn.getAttribute('data-btab');
+        document.getElementById('b-questions').hidden = (t !== 'questions');
+        document.getElementById('b-notes').hidden = (t !== 'notes');
+        document.querySelectorAll('[data-btab]').forEach(function (b) {
+          b.className = b.getAttribute('data-btab') === t ? 'min-h-[40px] rounded-lg bg-primary text-white text-[13px] font-semibold' : 'min-h-[40px] rounded-lg text-ink text-[13px] font-semibold';
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

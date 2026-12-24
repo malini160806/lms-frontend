@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lectures &amp; Assignments — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', sheet: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-soft': '#EEEAFF', 'primary-mid': '#E5DEFF', 'primary-end': '#D8CEFF', 'primary-border': '#D5C6FF',
+            'tile-video': '#2E90FA', 'tile-notes': '#E5484D', 'success-soft': '#E7F8F0', background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-gradient-to-b from-primary-soft via-primary-mid to-primary-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-5 pt-6 pb-5 flex flex-col gap-2">
+      <div class="flex items-center gap-3">
+        <button type="button" aria-label="Back" class="w-10 h-10 rounded-full bg-surface border border-primary-border flex items-center justify-center text-ink"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+        <div>
+          <h1 class="text-[22px] font-extrabold tracking-tight text-ink">Lectures &amp; Assignments</h1>
+          <p class="text-[12px] font-semibold text-primary">Module 2 · Shear Force &amp; Bending Moment</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface rounded-t-sheet border-t border-border px-5 pt-6 pb-10 flex flex-col gap-4">
+      <!-- Video Lecture Row -->
+      <article class="p-4 rounded-card border border-border bg-surface flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-input bg-tile-video text-white flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">play_arrow</span></span>
+          <div><h2 class="text-[15px] font-bold text-ink">Beam Sign Conventions</h2><p class="text-[12px] text-muted">Video · 24 mins</p></div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-success-soft text-ink text-[12px] font-semibold">Watched</span>
+      </article>
+
+      <!-- PDF Row -->
+      <article class="p-4 rounded-card border border-border bg-surface flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-input bg-tile-notes text-white flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">picture_as_pdf</span></span>
+          <div><h2 class="text-[15px] font-bold text-ink">SFD &amp; BMD Formula Sheet</h2><p class="text-[12px] text-muted">PDF · 1.8 MB</p></div>
+        </div>
+        <span class="material-symbols-outlined text-[20px] text-muted">download</span>
+      </article>
+
+      <!-- Assignment Card -->
+      <article class="p-4 rounded-card border border-primary-border bg-primary-soft/50 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-full bg-success-soft text-ink text-[12px] font-semibold">Reviewed</span>
+          <span class="text-[12px] font-medium text-muted">Due Dec 24</span>
+        </div>
+        <div>
+          <h2 class="text-[16px] font-bold text-ink">Assignment 2: Overhanging Beams</h2>
+          <p class="text-[13px] font-medium text-muted mt-1">Feedback: &#34;Good free-body diagram; verify point of contraflexure sign.&#34;</p>
+        </div>
+        <button type="button" class="w-full min-h-[48px] rounded-input bg-primary text-white text-[14px] font-semibold">Upload new submission</button>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Sign Up (Laptop) — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          borderRadius: {
+            input: '12px',
+            card: '20px',
+            shell: '28px',
+          },
+          colors: {
+            primary: '#4F35DD',
+            'primary-hover': '#4128C4',
+            'primary-soft': '#EEEAFF', 'success-ink': '#027A48', 'accent-ink': '#B45309', 'info-ink': '#175CD3', 'danger-ink': '#B42318', 'course-ink': '#9E1F63', 'course-soft': '#FCEAF5', 'notes-soft': '#FEECEB', 'notes-ink': '#C62828', 'player-end': '#1B1933',
+            'primary-mid': '#E5DEFF',
+            'primary-end': '#D8CEFF',
+            'primary-border': '#D5C6FF',
+            background: '#F3F3F5',
+            surface: '#FFFFFF',
+            'surface-muted': '#F7F7F9',
+            border: '#E7E7EC',
+            ink: '#0E0E1A',
+            muted: '#6B6B7B',
+            faint: '#A0A0AE',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-ink font-sans antialiased p-5 min-h-[1024px] flex items-center justify-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="w-full max-w-[1392px] min-h-[calc(1024px-40px)] bg-surface rounded-shell border border-border grid grid-cols-12 overflow-hidden" data-stitch-vh="min-h-[calc(1024px-40px)]===min-h-[calc(100vh-40px)]">
+    <!-- Left Half: Violet Gradient with Illustration & Headline -->
+    <section class="col-span-6 bg-gradient-to-br from-primary-soft via-primary-mid to-primary-end p-12 flex flex-col justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-input bg-primary text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">architecture</span>
+        </div>
+        <div>
+          <p class="text-[19px] font-extrabold tracking-tight text-ink leading-tight">C3 One</p>
+          <p class="text-[12px] font-semibold text-primary leading-tight">GATE Civil &amp; SSC JE</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center text-center my-auto py-8">
+        <svg viewBox="0 0 360 190" class="w-full max-w-[380px] h-auto mb-8" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a civil engineering student with books, a structural beam, and a bridge">
+          <circle cx="180" cy="96" r="82" fill="#FFFFFF" fill-opacity="0.7"></circle>
+          <path d="M24 152 H336" stroke="#B7A6F6" stroke-width="3.5" stroke-linecap="round"></path>
+          <path d="M46 152 C70 98, 130 98, 154 152" stroke="#9F8AF5" stroke-width="3.5" stroke-linecap="round"></path>
+          <path d="M206 152 C230 98, 290 98, 314 152" stroke="#9F8AF5" stroke-width="3.5" stroke-linecap="round"></path>
+          <line x1="100" y1="112" x2="100" y2="152" stroke="#B7A6F6" stroke-width="2.5" stroke-linecap="round"></line>
+          <line x1="260" y1="112" x2="260" y2="152" stroke="#B7A6F6" stroke-width="2.5" stroke-linecap="round"></line>
+
+          <rect x="236" y="36" width="96" height="62" rx="14" fill="#FFFFFF" stroke="#D5C6FF" stroke-width="1.5"></rect>
+          <line x1="252" y1="74" x2="316" y2="74" stroke="#4F35DD" stroke-width="4" stroke-linecap="round"></line>
+          <polygon points="254,76 247,85 261,85" fill="#4F35DD"></polygon>
+          <polygon points="314,76 307,85 321,85" fill="#4F35DD"></polygon>
+          <line x1="284" y1="48" x2="284" y2="68" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"></line>
+          <path d="M278 62 L284 69 L290 62" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+
+          <rect x="34" y="114" width="62" height="16" rx="5" fill="#F59E0B"></rect>
+          <rect x="38" y="98" width="58" height="16" rx="5" fill="#2E90FA"></rect>
+          <rect x="42" y="82" width="54" height="16" rx="5" fill="#12B76A"></rect>
+          <line x1="48" y1="106" x2="78" y2="106" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></line>
+          <line x1="44" y1="122" x2="74" y2="122" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></line>
+
+          <path d="M136 158 C136 126, 224 126, 224 158" fill="#4F35DD"></path>
+          <path d="M166 132 L180 145 L194 132" fill="#EEEAFF"></path>
+          <circle cx="180" cy="88" r="28" fill="#FFD8BE"></circle>
+          <path d="M152 86 C152 62, 208 62, 208 86 C202 72, 189 68, 178 70 C166 72, 157 76, 152 86 Z" fill="#1E1B4B"></path>
+          <circle cx="170" cy="89" r="2.5" fill="#0E0E1A"></circle>
+          <circle cx="190" cy="89" r="2.5" fill="#0E0E1A"></circle>
+          <path d="M172 100 C177 104, 183 104, 188 100" stroke="#0E0E1A" stroke-width="2.5" stroke-linecap="round"></path>
+          <rect x="152" y="126" width="56" height="34" rx="8" fill="#FFFFFF" stroke="#D5C6FF" stroke-width="1.5"></rect>
+          <line x1="180" y1="128" x2="180" y2="158" stroke="#E7E7EC" stroke-width="1.5"></line>
+          <line x1="160" y1="138" x2="173" y2="138" stroke="#A0A0AE" stroke-width="2.2" stroke-linecap="round"></line>
+          <line x1="187" y1="138" x2="200" y2="138" stroke="#A0A0AE" stroke-width="2.2" stroke-linecap="round"></line>
+          <line x1="160" y1="147" x2="173" y2="147" stroke="#A0A0AE" stroke-width="2.2" stroke-linecap="round"></line>
+        </svg>
+
+        <h1 class="text-[36px] font-extrabold tracking-tight leading-tight text-ink max-w-[440px] text-balance">
+          Learn civil engineering the smart way
+        </h1>
+        <p class="mt-4 text-[15px] font-medium text-ink/75 max-w-[400px] leading-relaxed">
+          Structured syllabus, topic-wise practice, timed mock tests, and batch discussions built for GATE Civil &amp; SSC JE.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between text-[12px] font-semibold text-ink/70">
+        <span>Course &gt; Batch &gt; Syllabus</span>
+        <span>3-month cohort batches</span>
+      </div>
+    </section>
+
+    <!-- Right Half: White Form -->
+    <main class="col-span-6 p-12 flex flex-col justify-center items-center bg-surface">
+      <div class="w-full max-w-[420px] flex flex-col gap-6">
+        <div>
+          <h2 class="text-[26px] font-extrabold tracking-tight text-ink">Welcome back</h2>
+          <p class="text-[14px] font-medium text-muted mt-1">Sign in to continue your study streak and batch tests.</p>
+        </div>
+
+        <!-- Sign in / Sign up Segmented Control -->
+        <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 gap-1 p-1 rounded-input bg-background">
+          <button id="tab-signin" type="button" role="tab" aria-selected="true" class="min-h-[44px] rounded-lg bg-surface text-ink text-[14px] font-semibold shadow-sm transition-colors">Sign in</button>
+          <button id="tab-signup" type="button" role="tab" aria-selected="false" class="min-h-[44px] rounded-lg text-muted text-[14px] font-semibold transition-colors">Sign up</button>
+        </div>
+
+        <form class="flex flex-col gap-4" novalidate>
+          <label id="name-field" hidden class="flex flex-col gap-1.5">
+            <span class="text-[14px] font-semibold text-ink">Full name</span>
+            <input type="text" placeholder="Enter your full name" autocomplete="name" class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-[14px] font-semibold text-ink">Email</span>
+            <input type="email" placeholder="you@example.com" autocomplete="email" class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[14px] font-semibold text-ink">Password</span>
+              <button type="button" class="text-[12px] font-semibold text-primary hover:text-primary-hover py-1">Forgot password?</button>
+            </div>
+            <div class="relative flex items-center">
+              <input id="pw-input" type="password" placeholder="Enter your password" autocomplete="current-password" class="w-full min-h-[48px] pl-3.5 pr-12 rounded-input border border-border bg-surface-muted text-[15px] font-medium text-ink placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+              <button id="toggle-pw" type="button" aria-label="Show password" class="absolute right-1 min-w-[44px] min-h-[44px] flex items-center justify-center text-muted hover:text-ink rounded-lg">
+                <span id="pw-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <button id="submit-btn" type="submit" class="mt-2 w-full min-h-[52px] px-5 rounded-input bg-primary hover:bg-primary-hover text-white text-[15px] font-semibold transition-colors">
+            Sign in
+          </button>
+        </form>
+
+        <p class="pt-4 border-t border-border text-center text-[13px] font-medium text-muted">
+          Need help? Contact <span class="text-ink font-semibold">support@c3one.in</span>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const tabSignin = document.getElementById('tab-signin');
+    const tabSignup = document.getElementById('tab-signup');
+    const nameField = document.getElementById('name-field');
+    const submitBtn = document.getElementById('submit-btn');
+    const pwInput = document.getElementById('pw-input');
+    const togglePw = document.getElementById('toggle-pw');
+    const pwIcon = document.getElementById('pw-icon');
+
+    tabSignin.addEventListener('click', () => {
+      tabSignin.setAttribute('aria-selected', 'true');
+      tabSignup.setAttribute('aria-selected', 'false');
+      tabSignin.classList.add('bg-surface', 'text-ink', 'shadow-sm');
+      tabSignin.classList.remove('text-muted');
+      tabSignup.classList.remove('bg-surface', 'text-ink', 'shadow-sm');
+      tabSignup.classList.add('text-muted');
+      nameField.hidden = true;
+      submitBtn.textContent = 'Sign in';
+    });
+
+    tabSignup.addEventListener('click', () => {
+      tabSignup.setAttribute('aria-selected', 'true');
+      tabSignin.setAttribute('aria-selected', 'false');
+      tabSignup.classList.add('bg-surface', 'text-ink', 'shadow-sm');
+      tabSignup.classList.remove('text-muted');
+      tabSignin.classList.remove('bg-surface', 'text-ink', 'shadow-sm');
+      tabSignin.classList.add('text-muted');
+      nameField.hidden = false;
+      submitBtn.textContent = 'Create account';
+    });
+
+    togglePw.addEventListener('click', () => {
+      const hidden = pwInput.type === 'password';
+      pwInput.type = hidden ? 'text' : 'password';
+      pwIcon.textContent = hidden ? 'visibility_off' : 'visibility';
+      togglePw.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
+    });
+  </script>
+
+
+</body></html>

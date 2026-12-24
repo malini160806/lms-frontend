@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Question — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', sheet: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-hover': '#4128C4', 'primary-soft': '#EEEAFF', 'primary-mid': '#E5DEFF', 'primary-end': '#D8CEFF', 'primary-border': '#D5C6FF',
+            'success-soft': '#E7F8F0', 'danger-soft': '#FEECEB', background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B', faint: '#A0A0AE',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}[hidden]{display:none!important;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-gradient-to-b from-primary-soft via-primary-mid to-primary-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-5 pt-6 pb-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <button type="button" aria-label="Back" class="w-10 h-10 rounded-full bg-surface border border-primary-border flex items-center justify-center text-ink"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+        <span class="px-3 py-1 rounded-full bg-surface border border-primary-border font-mono text-[12px] font-semibold text-primary">Q 4 / 15</span>
+        <button type="button" aria-label="Bookmark question" class="w-10 h-10 rounded-full bg-surface border border-primary-border flex items-center justify-center text-ink"><span class="material-symbols-outlined text-[20px]">bookmark_border</span></button>
+      </div>
+      <h1 class="text-[20px] font-extrabold tracking-tight text-ink">Practice · Cantilever Beams</h1>
+      <!-- Variant Switcher: MCQ / MSQ / Numerical -->
+      <div role="tablist" aria-label="Question type" class="grid grid-cols-3 gap-1 p-1 rounded-input bg-surface/80 border border-primary-border">
+        <button type="button" data-qtab="mcq" class="min-h-[36px] rounded-lg bg-primary text-white text-[12px] font-semibold">MCQ</button>
+        <button type="button" data-qtab="msq" class="min-h-[36px] rounded-lg text-ink text-[12px] font-semibold">Multi-select</button>
+        <button type="button" data-qtab="nat" class="min-h-[36px] rounded-lg text-ink text-[12px] font-semibold">Numerical</button>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface rounded-t-sheet border-t border-border px-5 pt-6 pb-28 flex flex-col gap-5">
+      <!-- MCQ Panel -->
+      <section id="panel-mcq" class="flex flex-col gap-4">
+        <p class="text-[15px] font-semibold text-ink leading-relaxed">
+          A cantilever beam of length <span class="font-mono">3 m</span> carries a point load of <span class="font-mono">12 kN</span> at its free end. What is the magnitude of bending moment at the fixed support?
+        </p>
+        <div class="flex flex-col gap-2.5">
+          <button type="button" class="w-full p-4 rounded-card border border-border bg-surface text-left flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-surface-muted text-ink font-mono text-[13px] font-semibold flex items-center justify-center shrink-0">A</span>
+            <span class="font-mono text-[14px] text-ink">18 kN·m</span>
+          </button>
+          <button type="button" class="w-full p-4 rounded-card border-2 border-primary bg-primary-soft text-left flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-primary text-white font-mono text-[13px] font-semibold flex items-center justify-center shrink-0">B</span>
+            <span class="font-mono text-[14px] font-semibold text-ink">36 kN·m</span>
+          </button>
+          <button type="button" class="w-full p-4 rounded-card border border-border bg-surface text-left flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-surface-muted text-ink font-mono text-[13px] font-semibold flex items-center justify-center shrink-0">C</span>
+            <span class="font-mono text-[14px] text-ink">24 kN·m</span>
+          </button>
+          <button type="button" class="w-full p-4 rounded-card border border-border bg-surface text-left flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-surface-muted text-ink font-mono text-[13px] font-semibold flex items-center justify-center shrink-0">D</span>
+            <span class="font-mono text-[14px] text-ink">48 kN·m</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- MSQ Panel -->
+      <section id="panel-msq" hidden class="flex flex-col gap-4">
+        <p class="text-[15px] font-semibold text-ink leading-relaxed">
+          Select all true statements for a simply supported beam carrying a central point load <span class="font-mono">W</span>:
+        </p>
+        <div class="flex flex-col gap-2.5">
+          <label class="p-4 rounded-card border border-primary bg-primary-soft flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" checked class="rounded text-primary focus:ring-primary">
+            <span class="text-[14px] font-medium text-ink">Maximum bending moment occurs at mid-span</span>
+          </label>
+          <label class="p-4 rounded-card border border-primary bg-primary-soft flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" checked class="rounded text-primary focus:ring-primary">
+            <span class="text-[14px] font-medium text-ink">Shear force changes sign at mid-span</span>
+          </label>
+          <label class="p-4 rounded-card border border-border bg-surface flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" class="rounded text-primary focus:ring-primary">
+            <span class="text-[14px] font-medium text-ink">Slope at mid-span is maximum</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Numerical Panel -->
+      <section id="panel-nat" hidden class="flex flex-col gap-4">
+        <p class="text-[15px] font-semibold text-ink leading-relaxed">
+          Calculate the maximum shear force (in <span class="font-mono">kN</span>) in a cantilever of span <span class="font-mono">4 m</span> carrying a UDL of <span class="font-mono">5 kN/m</span>.
+        </p>
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[14px] font-semibold text-ink">Your numerical answer (kN)</span>
+          <input type="number" placeholder="Enter value" class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted font-mono text-[15px] text-ink placeholder:text-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </label>
+      </section>
+
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" class="text-[13px] font-semibold text-primary flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">flag</span>Mark for review</button>
+        <div class="flex items-center gap-2">
+          <button type="button" class="min-h-[40px] px-3 rounded-input border border-border text-[13px] font-semibold text-ink">Prev</button>
+          <button type="button" class="min-h-[40px] px-3 rounded-input border border-border text-[13px] font-semibold text-ink">Next</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-border px-5 py-4">
+      <button type="button" class="w-full min-h-[52px] rounded-input bg-primary hover:bg-primary-hover text-white text-[15px] font-semibold">Check answer</button>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-qtab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = btn.getAttribute('data-qtab');
+        ['mcq', 'msq', 'nat'].forEach(function (k) {
+          document.getElementById('panel-' + k).hidden = (k !== t);
+        });
+        document.querySelectorAll('[data-qtab]').forEach(function (b) {
+          b.className = b.getAttribute('data-qtab') === t
+            ? 'min-h-[36px] rounded-lg bg-primary text-white text-[12px] font-semibold'
+            : 'min-h-[36px] rounded-lg text-ink text-[12px] font-semibold';
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

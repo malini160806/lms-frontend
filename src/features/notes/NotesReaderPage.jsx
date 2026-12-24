@@ -1,0 +1,174 @@
+import { useMemo, useState } from 'react'
+import { useNavigate, useParams, Link } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import { ChevronLeft, ChevronRight, Bookmark, MessageCircleQuestion, CheckCircle2, Menu, ArrowLeft } from 'lucide-react'
+import { getSubjectById } from '@/data/mock/subjects'
+import { getNotesByTopic } from '@/data/mock/notes'
+import { ContentBlockRenderer } from '@/components/common/ContentBlockRenderer'
+import { useBookmarkStore } from '@/store/bookmarkStore'
+import { Button } from '@/components/ui/Button'
+import { cn } from '@/utils/cn'
+
+const FONT_STEPS = [14, 16, 18, 20]
+const FONT_LABELS = ['S', 'M', 'L', 'XL']
+
+export default function NotesReaderPage() {
+  const { subjectId, topicId } = useParams()
+  const navigate = useNavigate()
+  const subject = getSubjectById(subjectId)
+  const blocks = getNotesByTopic(topicId)
+  const [fontStep, setFontStep] = useState(1)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [done, setDone] = useState(false)
+  const { isNoteBookmarked, toggleNote } = useBookmarkStore()
+
+  const flatTopics = useMemo(
+    () => subject?.units.flatMap((u) => u.topics.map((t) => ({ ...t, unitName: u.name }))) ?? [],
+    [subject],
+  )
+  const currentIndex = flatTopics.findIndex((t) => t.id === topicId)
+  const currentTopic = flatTopics[currentIndex]
+  const prevTopic = flatTopics[currentIndex - 1]
+  const nextTopic = flatTopics[currentIndex + 1]
+  const bookmarked = isNoteBookmarked(topicId)
+
+  function markDone() {
+    setDone(true)
+    toast.success('Marked as read!')
+  }
+
+  const outline = (
+    <nav className="reader-outline stack stack-sm">
+      <span className="text-caption">{subject?.name}</span>
+      {flatTopics.map((t) => (
+        <Link
+          key={t.id}
+          to={`/app/notes/${subjectId}/${t.id}`}
+          className={cn('reader-outline__item', t.id === topicId && 'is-active')}
+          onClick={() => setDrawerOpen(false)}
+        >
+          {t.name}
+        </Link>
+      ))}
+    </nav>
+  )
+
+  const fontToggle = (
+    <div className="segmented-control reader-font-toggle">
+      {FONT_LABELS.map((label, i) => (
+        <button
+          key={label}
+          type="button"
+          className={cn('segmented-control__option', i === fontStep && 'is-active')}
+          onClick={() => setFontStep(i)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+
+  const article = (
+    <div style={{ fontSize: `${FONT_STEPS[fontStep]}px` }}>
+      <ContentBlockRenderer blocks={blocks} />
+
+      <div className="row-between laptop-only" style={{ marginTop: 'var(--space-7)', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
+        <Button
+          variant="secondary"
+          disabled={!prevTopic}
+          onClick={() => prevTopic && navigate(`/app/notes/${subjectId}/${prevTopic.id}`)}
+        >
+          <ChevronLeft size={16} /> Previous
+        </Button>
+
+        <Button variant={done ? 'secondary' : 'primary'} onClick={markDone} disabled={done}>
+          <CheckCircle2 size={16} strokeWidth={1.75} /> {done ? 'Marked as done' : 'Mark section as done'}
+        </Button>
+
+        <Button
+          disabled={!nextTopic}
+          onClick={() => nextTopic && navigate(`/app/notes/${subjectId}/${nextTopic.id}`)}
+        >
+          Next <ChevronRight size={16} />
+        </Button>
+      </div>
+    </div>
+  )
+
+  return (
+    <>
+      {/* ---------- MOBILE ---------- */}
+      <div className="reader-mobile mobile-only">
+        <header className="reader-mobile__hero">
+          <div className="row-between">
+            <button className="btn btn-icon btn-secondary" onClick={() => navigate(-1)} aria-label="Back">
+              <ArrowLeft size={18} strokeWidth={1.75} />
+            </button>
+            {fontToggle}
+            <button
+              className={cn('btn btn-icon btn-secondary', bookmarked && 'is-active')}
+              onClick={() => toggleNote(topicId)}
+              aria-label="Bookmark"
+            >
+              <Bookmark size={18} strokeWidth={1.75} fill={bookmarked ? 'currentColor' : 'none'} />
+            </button>
+          </div>
+          <div>
+            <span className="text-caption">{currentTopic?.unitName}</span>
+            <h1 className="heading-sm">{currentTopic?.name}</h1>
+          </div>
+        </header>
+        <main className="reader-mobile__sheet">{article}</main>
+        <footer className="reader-mobile__footer">
+          <button className="btn btn-secondary" onClick={() => toast.info('A tutor will respond to your doubt within 24 hours.')}>
+            <MessageCircleQuestion size={16} strokeWidth={1.75} /> Doubt
+          </button>
+          <button className="btn btn-primary" style={{ flex: 1 }} onClick={markDone} disabled={done}>
+            <CheckCircle2 size={16} strokeWidth={1.75} /> {done ? 'Marked as done' : 'Mark section as done'}
+          </button>
+        </footer>
+      </div>
+
+      {/* ---------- LAPTOP ---------- */}
+      <div className="stack stack-lg laptop-only">
+        <div className="reader-toolbar row-between">
+          <div className="row row-gap-sm">
+            <button className="btn btn-icon btn-ghost" onClick={() => setDrawerOpen(true)} aria-label="Chapters">
+              <Menu size={20} strokeWidth={1.75} />
+            </button>
+            <div>
+              <span className="text-caption">{currentTopic?.unitName}</span>
+              <h1 className="heading-sm">{currentTopic?.name}</h1>
+            </div>
+          </div>
+          <div className="row row-gap-sm">
+            {fontToggle}
+            <button
+              className={cn('btn btn-icon', bookmarked ? 'btn-primary' : 'btn-ghost')}
+              onClick={() => toggleNote(topicId)}
+              aria-label="Bookmark"
+            >
+              <Bookmark size={18} strokeWidth={1.75} fill={bookmarked ? 'currentColor' : 'none'} />
+            </button>
+            <Button variant="secondary" size="sm" onClick={() => toast.info('A tutor will respond to your doubt within 24 hours.')}>
+              <MessageCircleQuestion size={16} strokeWidth={1.75} /> Ask a doubt
+            </Button>
+          </div>
+        </div>
+
+        <div className="reader-layout">
+          <div className="laptop-only">{outline}</div>
+          {article}
+        </div>
+      </div>
+
+      {drawerOpen && (
+        <div className="modal-overlay" onClick={() => setDrawerOpen(false)}>
+          <div className="sheet-content" onClick={(e) => e.stopPropagation()} style={{ position: 'fixed', inset: '0 20% 0 0', overflowY: 'auto' }}>
+            {outline}
+          </div>
+        </div>
+      )}
+    </>
+  )
+}

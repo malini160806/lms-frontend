@@ -1,0 +1,166 @@
+import { useMemo, useState } from 'react'
+import { toast } from 'react-toastify'
+import { Download } from 'lucide-react'
+import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { tests } from '@/data/mock/tests'
+import { generateAttempts, generateQuestionAccuracy, generateTestSummary } from '@/data/mock/resultsAnalytics'
+import { Button } from '@/components/ui/Button'
+
+export default function ResultsAnalyticsPage() {
+  const completedTests = tests.filter((t) => t.status === 'completed')
+  const [testId, setTestId] = useState(completedTests[0]?.id)
+  const [search, setSearch] = useState('')
+  const [voidedIds, setVoidedIds] = useState([])
+  const [voidTarget, setVoidTarget] = useState(null)
+  const [voidReason, setVoidReason] = useState('')
+
+  const attempts = useMemo(() => generateAttempts(testId), [testId])
+  const accuracyData = useMemo(() => generateQuestionAccuracy(testId), [testId])
+  const summary = useMemo(() => generateTestSummary(testId), [testId])
+  const visibleAttempts = attempts.filter((a) => a.studentName.toLowerCase().includes(search.toLowerCase()))
+
+  function confirmVoid() {
+    if (!voidReason.trim()) return
+    setVoidedIds((ids) => [...ids, voidTarget])
+    toast.success('Attempt voided')
+    setVoidTarget(null)
+    setVoidReason('')
+  }
+
+  function exportCsv() {
+    const rows = [
+      ['Student', 'Score', 'Time taken (min)', 'Voided'],
+      ...attempts.map((a) => [a.studentName, a.score, a.timeTakenMinutes, voidedIds.includes(a.id) ? 'Yes' : 'No']),
+    ]
+    const csv = rows.map((r) => r.join(',')).join('\n')
+    const blob = new Blob([csv], { type: 'text/csv' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${testId}-results.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+    toast.success('CSV exported')
+  }
+
+  return (
+    <div className="stack stack-lg">
+      <AdminTopbar title="Results & Analytics" subtitle="Per-test performance breakdown" />
+
+      <div className="row row-gap-md row-wrap">
+        <select className="select" style={{ width: 280 }} value={testId} onChange={(e) => setTestId(e.target.value)}>
+          {completedTests.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}
+        </select>
+        <Button variant="secondary" onClick={exportCsv}><Download size={14} /> Export CSV</Button>
+      </div>
+
+      <div className="admin-metric-grid admin-metric-grid--4">
+        <div className="admin-metric-card">
+          <span className="text-caption">Total attempts</span>
+          <span className="heading-md">{summary.totalAttempts}</span>
+          <span className="status-badge status-badge--success" style={{ alignSelf: 'flex-start' }}>
+            {summary.batchParticipationPercent}% batch participation
+          </span>
+        </div>
+        <div className="admin-metric-card">
+          <span className="text-caption">Average score</span>
+          <span className="heading-md">
+            {Math.round(attempts.reduce((s, a) => s + a.score, 0) / attempts.length * 10) / 10}
+            <span className="text-secondary" style={{ fontSize: 'var(--text-md)', fontWeight: 500 }}> / 100</span>
+          </span>
+          <span className="text-secondary">Pass mark: {summary.passMark}.0</span>
+        </div>
+        <div className="admin-metric-card">
+          <span className="text-caption">Overall accuracy</span>
+          <span className="heading-md">{summary.overallAccuracyPercent}%</span>
+          <span className="text-secondary">Avg time: {summary.avgTimeMinutes}m</span>
+        </div>
+        <div className="admin-metric-card">
+          <span className="text-caption">Voided attempts</span>
+          <span className="heading-md text-danger">{summary.tabSwitchViolations}</span>
+          <span className="text-secondary">Tab-switch violations</span>
+        </div>
+      </div>
+
+      <div className="admin-results-grid">
+        <div className="card stack stack-md">
+          <h2 className="heading-sm">Question-wise accuracy</h2>
+          <table className="data-table">
+            <thead><tr><th>Q#</th><th>Topic</th><th>Accuracy</th></tr></thead>
+            <tbody>
+              {accuracyData.map((q) => (
+                <tr key={q.question}>
+                  <td className="text-mono">{q.question}</td>
+                  <td>{q.topic}</td>
+                  <td>
+                    <span className={`status-badge ${q.accuracy >= 60 ? 'status-badge--success' : 'status-badge--neutral'}`}>
+                      {q.accuracy}%
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="card stack stack-md">
+          <div className="row-between row-wrap">
+            <h2 className="heading-sm">Student attempts</h2>
+            <input
+              className="input"
+              style={{ maxWidth: 200 }}
+              placeholder="Search student…"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <table className="data-table">
+            <thead><tr><th>Student</th><th>Score</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              {visibleAttempts.map((a) => {
+                const isVoided = voidedIds.includes(a.id) || a.voidReason
+                return (
+                  <tr key={a.id}>
+                    <td>{a.studentName}</td>
+                    <td className="text-mono">{a.score} / 100</td>
+                    <td>
+                      {isVoided ? (
+                        <span className="status-badge status-badge--danger">Voided</span>
+                      ) : (
+                        <span className="status-badge status-badge--success">Valid</span>
+                      )}
+                      {a.voidReason && <div className="text-secondary">Reason: {a.voidReason}</div>}
+                    </td>
+                    <td>
+                      {!isVoided && (
+                        <button className="btn btn-secondary btn-sm" onClick={() => setVoidTarget(a.id)}>Void attempt</button>
+                      )}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {voidTarget && (
+        <div className="modal-overlay" onClick={() => setVoidTarget(null)}>
+          <div className="modal-content stack stack-md" style={{ maxWidth: 400, margin: '15vh auto' }} onClick={(e) => e.stopPropagation()}>
+            <h3 className="heading-sm">Void attempt?</h3>
+            <textarea
+              className="textarea"
+              placeholder="Reason for voiding this attempt…"
+              value={voidReason}
+              onChange={(e) => setVoidReason(e.target.value)}
+            />
+            <div className="row row-gap-md row-end">
+              <Button variant="secondary" onClick={() => setVoidTarget(null)}>Cancel</Button>
+              <Button variant="danger" disabled={!voidReason.trim()} onClick={confirmVoid}>Void attempt</Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

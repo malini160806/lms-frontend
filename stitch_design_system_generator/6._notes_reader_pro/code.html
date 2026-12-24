@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Notes Reader — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', sheet: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-hover': '#4128C4', 'primary-soft': '#EEEAFF', 'primary-mid': '#E5DEFF', 'primary-end': '#D8CEFF', 'primary-border': '#D5C6FF',
+            'tile-notes': '#E5484D', background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-gradient-to-b from-primary-soft via-primary-mid to-primary-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-5 pt-6 pb-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <button type="button" aria-label="Back" class="w-10 h-10 rounded-full bg-surface border border-primary-border flex items-center justify-center text-ink"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+        <div class="flex items-center gap-2">
+          <div class="flex items-center bg-surface border border-primary-border rounded-full p-1 text-[12px] font-semibold">
+            <button type="button" class="px-2.5 py-1 rounded-full text-muted">S</button>
+            <button type="button" class="px-2.5 py-1 rounded-full bg-primary-soft text-primary">M</button>
+            <button type="button" class="px-2.5 py-1 rounded-full text-muted">L</button>
+            <button type="button" class="px-2.5 py-1 rounded-full text-muted">XL</button>
+          </div>
+          <button type="button" aria-label="Bookmark note" class="w-10 h-10 rounded-full bg-surface border border-primary-border flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">bookmark</span></button>
+        </div>
+      </div>
+      <div>
+        <span class="text-[12px] font-semibold text-primary">Strength of Materials · Unit 2</span>
+        <h1 class="text-[22px] font-extrabold tracking-tight text-ink">2.1.2 Cantilever Beams</h1>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface rounded-t-sheet border-t border-border px-5 pt-6 pb-28 flex flex-col gap-5">
+      <!-- Chapter / Section Tabs -->
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        <button type="button" class="px-4 py-2 rounded-full bg-primary-soft border border-primary-border text-primary text-[12px] font-semibold whitespace-nowrap">1. Sign Convention</button>
+        <button type="button" class="px-4 py-2 rounded-full bg-surface-muted border border-border text-muted text-[12px] font-semibold whitespace-nowrap">2. Point Load</button>
+        <button type="button" class="px-4 py-2 rounded-full bg-surface-muted border border-border text-muted text-[12px] font-semibold whitespace-nowrap">3. UDL</button>
+      </div>
+
+      <article class="flex flex-col gap-4">
+        <h2 class="text-[17px] font-bold text-ink">Shear Force &amp; Bending Moment</h2>
+        <p class="text-[15px] font-medium text-ink leading-relaxed">
+          For a cantilever beam of span <span class="font-mono">L</span> carrying a point load <span class="font-mono">W</span> at its free end, the shear force remains constant along the span and bending moment varies linearly to a maximum hogging value at the fixed support.
+        </p>
+
+        <!-- Formula Card -->
+        <div class="rounded-card bg-primary-soft border border-primary-border p-4 flex flex-col gap-1">
+          <span class="text-[12px] font-semibold text-primary">Key Formula</span>
+          <p class="font-mono text-[15px] font-medium text-ink">V(x) = -W  |  M(x) = -W · x</p>
+        </div>
+
+        <!-- Pastel Structural Diagram -->
+        <div class="rounded-card bg-surface-muted border border-border p-4 flex flex-col gap-2">
+          <span class="text-[12px] font-semibold text-muted">Diagram · Cantilever with point load</span>
+          <svg viewBox="0 0 300 90" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cantilever beam diagram with fixed wall on left and point load W on right">
+            <rect x="24" y="16" width="12" height="58" rx="3" fill="#D5C6FF"></rect>
+            <line x1="36" y1="45" x2="260" y2="45" stroke="#4F35DD" stroke-width="5" stroke-linecap="round"></line>
+            <line x1="256" y1="14" x2="256" y2="38" stroke="#E5484D" stroke-width="3" stroke-linecap="round"></line>
+            <path d="M250 32 L256 39 L262 32" stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            <text x="248" y="12" font-family="JetBrains Mono" font-size="12" fill="#0E0E1A">W</text>
+            <text x="140" y="72" font-family="JetBrains Mono" font-size="12" fill="#6B6B7B">Span L</text>
+          </svg>
+        </div>
+      </article>
+    </main>
+
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-border px-5 py-4 flex items-center gap-3">
+      <button type="button" class="min-h-[52px] px-4 rounded-input bg-surface border border-border text-ink text-[14px] font-semibold flex items-center gap-1.5 shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>Doubt
+      </button>
+      <button type="button" class="flex-1 min-h-[52px] px-4 rounded-input bg-primary hover:bg-primary-hover text-white text-[15px] font-semibold">
+        Mark section as done
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Answer Review — C3 One Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'review': '#7C3AED',
+        'on-review': '#FFFFFF',
+        'light-primary': '#1F4FD8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E3EAFF',
+        'light-on-primary-container': '#12162B',
+        'light-accent': '#F59E0B',
+        'light-on-accent': '#12162B',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-danger': '#DC2626',
+        'light-on-danger': '#FFFFFF',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#12162B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12162B',
+        'light-border': '#E2E5EF',
+        'light-text': '#12162B',
+        'light-text-muted': '#5B6180',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#0F1220',
+        'dark-primary-container': '#1B2A5C',
+        'dark-on-primary-container': '#ECEEF8',
+        'dark-accent': '#FBBF24',
+        'dark-on-accent': '#0F1220',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#0F1220',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#0F1220',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#0F1220',
+        'dark-background': '#0F1220',
+        'dark-on-background': '#ECEEF8',
+        'dark-surface': '#181C2F',
+        'dark-on-surface': '#ECEEF8',
+        'dark-border': '#2A2F47',
+        'dark-text': '#ECEEF8',
+        'dark-text-muted': '#9AA0BD',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'input': '8px',
+        'chip': '8px',
+        'card': '12px',
+        'sheet': '16px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'screen-mobile': '16px',
+        'screen-web': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'surface-exit': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}[hidden]{display:none!important;}</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-screen-mobile pt-lg pb-md flex items-center justify-between gap-sm bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="flex items-center gap-sm">
+        <a href="#result" aria-label="Back to result" class="min-w-[48px] min-h-[48px] flex items-center justify-center rounded"><span class="material-symbols-outlined text-[20px]">arrow_back</span></a>
+        <div>
+          <h1 data-design-text-token="title" class="font-title text-title">Answer Review</h1>
+          <p data-design-text-token="caption" class="font-caption text-caption text-light-text-muted">GATE Civil Mock Test #3</p>
+        </div>
+      </div>
+      <button id="toggle-lock" type="button" class="min-h-[40px] px-sm rounded border border-light-border dark:border-dark-border font-caption text-caption text-light-text-muted">Locked state</button>
+    </header>
+
+    <!-- Filter Chips -->
+    <div class="px-screen-mobile py-sm bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border flex gap-sm overflow-x-auto">
+      <button type="button" class="min-h-[40px] px-md rounded-full bg-light-primary text-light-on-primary font-caption text-caption shrink-0">All (65)</button>
+      <button type="button" class="min-h-[40px] px-md rounded-full border border-light-border font-caption text-caption text-light-danger shrink-0">Wrong (8)</button>
+      <button type="button" class="min-h-[40px] px-md rounded-full border border-light-border font-caption text-caption text-light-text-muted shrink-0">Unanswered (5)</button>
+      <button type="button" class="min-h-[40px] px-md rounded-full border border-light-border font-caption text-caption text-review shrink-0">Marked (4)</button>
+    </div>
+
+    <main class="flex-1 px-screen-mobile py-lg flex flex-col gap-lg">
+      <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="caption" class="font-caption text-caption text-light-text-muted">Question 12 · Structural Analysis</span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-danger text-light-on-danger font-caption text-caption">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cancel</span>Wrong (-0.67)
+          </span>
+        </div>
+
+        <p data-design-text-token="body" class="font-body text-body">For a fixed beam of span L carrying a central point load W, the fixed-end moment at each support is:</p>
+
+        <div class="flex flex-col gap-sm">
+          <div class="p-md rounded-input border border-light-danger bg-light-danger/10 flex items-center justify-between">
+            <span class="font-mono text-mono-sm">Your answer: WL / 4</span>
+            <span class="material-symbols-outlined text-[18px] text-light-danger" aria-hidden="true">close</span>
+          </div>
+          <div class="p-md rounded-input border border-light-success bg-light-success/10 flex items-center justify-between">
+            <span class="font-mono text-mono-sm">Correct answer: WL / 8</span>
+            <span class="material-symbols-outlined text-[18px] text-light-success" aria-hidden="true">check_circle</span>
+          </div>
+        </div>
+
+        <!-- Unlocked Explanation -->
+        <div id="exp-unlocked" class="p-md rounded bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border flex flex-col gap-xs">
+          <span data-design-text-token="caption" class="font-caption text-caption text-light-primary">Explanation</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted">By symmetry, slope at both fixed ends is zero, yielding M_AB = M_BA = WL / 8.</p>
+        </div>
+
+        <!-- Locked Explanation State -->
+        <div id="exp-locked" hidden class="p-md rounded bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border flex items-center gap-sm text-light-text-muted">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">Explanations stay locked until your test attempt is submitted.</p>
+        </div>
+      </article>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var locked = false;
+      document.getElementById('toggle-lock').addEventListener('click', function () {
+        locked = !locked;
+        document.getElementById('exp-unlocked').hidden = locked;
+        document.getElementById('exp-locked').hidden = !locked;
+        this.textContent = locked ? 'Unlocked state' : 'Locked state';
+      });
+    })();
+  </script>
+
+
+</body></html>

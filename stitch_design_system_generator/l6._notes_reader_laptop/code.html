@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes Reader (Laptop) — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', shell: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-hover': '#4128C4', 'primary-soft': '#EEEAFF', 'success-ink': '#027A48', 'accent-ink': '#B45309', 'info-ink': '#175CD3', 'danger-ink': '#B42318', 'course-ink': '#9E1F63', 'course-soft': '#FCEAF5', 'notes-soft': '#FEECEB', 'notes-ink': '#C62828', 'player-end': '#1B1933', 'primary-mid': '#E5DEFF', 'primary-border': '#D5C6FF',
+            accent: '#F59E0B', 'accent-soft': '#FEF3C7', success: '#12B76A', 'success-soft': '#E7F8F0', info: '#2E90FA', course: '#D6409F',
+            background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B', faint: '#A0A0AE',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased p-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1408px] mx-auto min-h-[calc(1024px-32px)] bg-surface rounded-shell border border-border flex overflow-hidden" data-stitch-vh="min-h-[calc(1024px-32px)]===min-h-[calc(100vh-32px)]">
+    <!-- Narrow Icon Rail -->
+    <aside aria-label="Primary navigation" class="w-[72px] shrink-0 bg-surface border-r border-border py-5 flex flex-col items-center justify-between">
+      <div class="flex flex-col items-center gap-6 w-full px-2">
+        <div class="w-11 h-11 rounded-input bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">architecture</span></div>
+        <nav class="flex flex-col items-center gap-1.5 w-full">
+          <a href="#home" class="w-full py-2 rounded-input text-muted hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">home</span><span class="text-[10px] font-semibold">Home</span></a>
+          <a href="#study" aria-current="page" class="w-full py-2 rounded-input bg-primary-soft text-primary flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="text-[10px] font-bold">Study</span></a>
+          <a href="#tests" class="w-full py-2 rounded-input text-muted hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="text-[10px] font-semibold">Tests</span></a>
+          <a href="#daily" class="w-full py-2 rounded-input text-muted hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">bolt</span><span class="text-[10px] font-semibold">Daily</span></a>
+          <a href="#lectures" class="w-full py-2 rounded-input text-muted hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">play_circle</span><span class="text-[10px] font-semibold">Lectures</span></a>
+          <a href="#chat" class="w-full py-2 rounded-input text-muted hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">forum</span><span class="text-[10px] font-semibold">Chat</span></a>
+          <a href="#profile" class="w-full py-2 rounded-input text-muted hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">person</span><span class="text-[10px] font-semibold">Profile</span></a>
+        </nav>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        <a href="#bookmarks" aria-label="Bookmarks" class="w-10 h-10 rounded-input text-muted hover:bg-surface-muted flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">bookmark</span></a>
+      </div>
+    </aside>
+
+    <!-- Grey Secondary Sidebar: Subjects -->
+    <aside aria-label="Subjects and favorites" class="w-[248px] shrink-0 bg-surface-muted border-r border-border p-4 flex flex-col gap-6">
+      <div class="flex items-center justify-between"><h2 class="text-[13px] font-bold">Subjects</h2><span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary text-[11px] font-bold">GATE Civil</span></div>
+      <div class="flex flex-col gap-3">
+        <div class="p-2.5 rounded-input bg-surface border-2 border-primary flex flex-col gap-1.5"><div class="flex justify-between"><span class="text-[12px] font-bold">Strength of Materials</span><span class="text-[11px] font-bold text-primary">78%</span></div><div class="h-1.5 rounded-full bg-surface-muted"><div class="h-full w-[78%] rounded-full bg-primary"></div></div></div>
+        <div class="p-2.5 rounded-input bg-surface border border-border flex flex-col gap-1.5"><div class="flex justify-between"><span class="text-[12px] font-bold">Structural Analysis</span><span class="text-[11px] font-bold text-info-ink">64%</span></div><div class="h-1.5 rounded-full bg-surface-muted"><div class="h-full w-[64%] rounded-full bg-info"></div></div></div>
+      </div>
+      <div class="pt-3 border-t border-border flex flex-col gap-2.5">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-muted">Favorites</p>
+        <a href="#fav1" class="flex items-center gap-2.5 p-2 rounded-input bg-surface border border-border"><span class="w-7 h-7 rounded-lg bg-notes-soft text-notes-ink flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">description</span></span><span class="text-[12px] font-semibold">Mohr&#39;s Circle Notes</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <header class="h-16 px-7 border-b border-border flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3">
+          <button type="button" class="w-9 h-9 rounded-full bg-surface-muted border border-border flex items-center justify-center text-ink"><span class="material-symbols-outlined text-[18px]">arrow_back</span></button>
+          <div>
+            <p class="text-[11px] font-bold text-primary">Strength of Materials · Unit 3</p>
+            <h1 class="text-[15px] font-bold text-ink">Shear Force &amp; Bending Moment Diagrams</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-3.5 py-1.5 rounded-full bg-primary-soft text-primary text-[12px] font-bold">January 2026 Batch</span>
+          <div class="w-10 h-10 rounded-full bg-primary text-white text-[13px] font-bold flex items-center justify-center">AK</div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-7 bg-surface-muted/40">
+        <div class="max-w-[1100px] mx-auto grid grid-cols-12 gap-6 items-start">
+          <!-- Left: Chapter Outline -->
+          <aside class="col-span-3 p-4 rounded-card bg-surface border border-border flex flex-col gap-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-muted px-2 mb-1">Chapter Outline</p>
+            <a href="#sec1" class="px-3 py-2 rounded-input bg-primary-soft text-primary text-[13px] font-bold">1. Sign Conventions</a>
+            <a href="#sec2" class="px-3 py-2 rounded-input text-muted hover:bg-surface-muted text-[13px] font-semibold">2. Load–Shear–Moment</a>
+            <a href="#sec3" class="px-3 py-2 rounded-input text-muted hover:bg-surface-muted text-[13px] font-semibold">3. Cantilever Beam</a>
+            <a href="#sec4" class="px-3 py-2 rounded-input text-muted hover:bg-surface-muted text-[13px] font-semibold">4. Key GATE Formulas</a>
+          </aside>
+
+          <!-- Center: Wide Reading Column -->
+          <article class="col-span-6 p-7 rounded-card bg-surface border border-border flex flex-col gap-5">
+            <h2 class="text-[22px] font-extrabold text-ink">1. Sign Conventions &amp; Equilibrium Relations</h2>
+            <p class="text-[15px] leading-relaxed text-ink/85">
+              For a beam in static equilibrium, the internal shear force <strong>V(x)</strong> and bending moment <strong>M(x)</strong> at any cross-section are linked to the intensity of distributed loading <strong>w(x)</strong> by two fundamental differential equations.
+            </p>
+            <div class="p-4 rounded-input bg-primary-soft/60 border border-primary-border font-mono text-[14px] text-ink">
+              dV / dx = -w(x)   |   dM / dx = V(x)
+            </div>
+            <p class="text-[15px] leading-relaxed text-ink/85">
+              When a concentrated point load <strong>P</strong> acts downward, the shear force diagram jumps vertically by <strong>P</strong>, while the bending moment diagram remains continuous with a sudden change in slope.
+            </p>
+            <div class="p-4 rounded-input bg-surface-muted border border-border">
+              <p class="text-[12px] font-bold text-primary mb-2">Cantilever with Point Load at Free End</p>
+              <svg viewBox="0 0 360 90" class="w-full h-auto" fill="none">
+                <rect x="24" y="16" width="12" height="58" fill="#0E0E1A" rx="2"></rect>
+                <line x1="36" y1="45" x2="320" y2="45" stroke="#4F35DD" stroke-width="5" stroke-linecap="round"></line>
+                <line x1="320" y1="14" x2="320" y2="40" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"></line>
+                <path d="M314 34 L320 41 L326 34" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <text x="328" y="24" fill="#0E0E1A" font-size="12" font-weight="700">P</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Right: Tools Panel -->
+          <aside class="col-span-3 flex flex-col gap-4">
+            <div class="p-5 rounded-card bg-surface border border-border flex flex-col gap-3">
+              <p class="text-[12px] font-bold text-ink">Reader Tools</p>
+              <button type="button" class="w-full min-h-[44px] px-3.5 rounded-input bg-surface-muted border border-border flex items-center justify-between text-[13px] font-semibold text-ink hover:bg-background">
+                <span>Bookmark note</span>
+                <span class="material-symbols-outlined text-[18px] text-primary">bookmark_add</span>
+              </button>
+              <div class="p-3 rounded-input bg-surface-muted border border-border flex items-center justify-between">
+                <span class="text-[13px] font-semibold text-ink">Font size</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" class="w-8 h-8 rounded-lg bg-surface border border-border text-[12px] font-bold">A-</button>
+                  <button type="button" class="w-8 h-8 rounded-lg bg-primary text-white text-[12px] font-bold">A+</button>
+                </div>
+              </div>
+              <button type="button" class="w-full min-h-[48px] px-4 rounded-input bg-primary hover:bg-primary-hover text-white text-[13px] font-semibold transition-colors">
+                Mark as Done
+              </button>
+              <button type="button" class="w-full min-h-[44px] px-4 rounded-input bg-primary-soft text-primary text-[13px] font-bold hover:bg-primary-mid transition-colors">
+                Ask a Doubt in Batch Chat
+              </button>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

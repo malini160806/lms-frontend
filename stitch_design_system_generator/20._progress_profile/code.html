@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress &amp; Profile — C3 One Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'review': '#7C3AED',
+        'on-review': '#FFFFFF',
+        'light-primary': '#1F4FD8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E3EAFF',
+        'light-on-primary-container': '#12162B',
+        'light-accent': '#F59E0B',
+        'light-on-accent': '#12162B',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-danger': '#DC2626',
+        'light-on-danger': '#FFFFFF',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#12162B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12162B',
+        'light-border': '#E2E5EF',
+        'light-text': '#12162B',
+        'light-text-muted': '#5B6180',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#0F1220',
+        'dark-primary-container': '#1B2A5C',
+        'dark-on-primary-container': '#ECEEF8',
+        'dark-accent': '#FBBF24',
+        'dark-on-accent': '#0F1220',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#0F1220',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#0F1220',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#0F1220',
+        'dark-background': '#0F1220',
+        'dark-on-background': '#ECEEF8',
+        'dark-surface': '#181C2F',
+        'dark-on-surface': '#ECEEF8',
+        'dark-border': '#2A2F47',
+        'dark-text': '#ECEEF8',
+        'dark-text-muted': '#9AA0BD',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'input': '8px',
+        'chip': '8px',
+        'card': '12px',
+        'sheet': '16px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'screen-mobile': '16px',
+        'screen-web': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'surface-exit': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}[hidden]{display:none!important;}</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-screen-mobile pt-lg pb-md flex items-center justify-between">
+      <h1 data-design-text-token="title" class="font-title text-title">Progress &amp; Profile</h1>
+      <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-accent text-light-on-accent font-caption text-caption">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_fire_department</span>7-day streak
+      </span>
+    </header>
+
+    <main class="flex-1 px-screen-mobile pb-3xl flex flex-col gap-lg">
+      <!-- Profile Summary -->
+      <section class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-lg flex items-center gap-md">
+        <div class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-heading text-heading">AS</div>
+        <div>
+          <h2 data-design-text-token="heading" class="font-heading text-heading">Aarav Sharma</h2>
+          <p data-design-text-token="caption" class="font-caption text-caption text-light-text-muted">GATE Civil 2026 · January Batch</p>
+          <p data-design-text-token="caption" class="font-caption text-caption text-light-text-muted">aarav.sharma@c3one.in</p>
+        </div>
+      </section>
+
+      <!-- Topic Mastery Map -->
+      <section class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="heading" class="font-heading text-heading">Topic mastery map</h2>
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="p-md rounded bg-light-success/15 border border-light-success/30"><p class="font-caption text-caption">Simple Stress</p><p class="inline-block px-sm py-1 rounded-chip bg-light-success text-light-on-success font-mono text-caption mt-xs">Mastered</p></div>
+          <div class="p-md rounded bg-light-primary-container/50 border border-light-primary/30"><p class="font-caption text-caption">SFD &amp; BMD</p><p class="font-mono text-mono-sm text-light-primary mt-xs">83%</p></div>
+          <div class="p-md rounded bg-light-accent/15 border border-light-accent/30"><p class="font-caption text-caption">Fluid Statics</p><p class="font-mono text-mono-sm text-light-text mt-xs">62%</p></div>
+          <div class="p-md rounded bg-light-background border border-light-border"><p class="font-caption text-caption">Surveying</p><p class="font-mono text-mono-sm text-light-text-muted mt-xs">45%</p></div>
+        </div>
+      </section>
+
+      <!-- Send Feedback Form -->
+      <section class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="heading" class="font-heading text-heading">Send feedback</h2>
+        <div class="grid grid-cols-2 gap-sm">
+          <select class="min-h-[48px] px-md rounded-input border border-light-border bg-light-background font-body text-body-sm">
+            <option>Question issue</option>
+            <option>App bug</option>
+            <option>Content suggestion</option>
+          </select>
+          <select class="min-h-[48px] px-md rounded-input border border-light-border bg-light-background font-body text-body-sm">
+            <option>5 ★ Excellent</option>
+            <option>4 ★ Good</option>
+            <option>3 ★ Okay</option>
+          </select>
+        </div>
+        <textarea rows="2" placeholder="Describe your feedback (Platform: Mobile)..." class="p-md rounded-input border border-light-border bg-light-background font-body text-body-sm"></textarea>
+        <button type="button" class="w-full min-h-[48px] rounded bg-light-primary text-light-on-primary font-body text-body-sm">Submit feedback</button>
+      </section>
+
+      <!-- Account Actions -->
+      <section class="flex flex-col gap-sm">
+        <button type="button" class="min-h-[48px] px-lg rounded-card border border-light-border bg-light-surface text-left font-body text-body-sm flex items-center justify-between"><span>Edit profile</span><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+        <button type="button" class="min-h-[48px] px-lg rounded-card border border-light-border bg-light-surface text-left font-body text-body-sm flex items-center justify-between"><span>Change password</span><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+        <button type="button" class="min-h-[48px] px-lg rounded-card border border-light-danger text-light-danger bg-light-surface text-left font-body text-body-sm flex items-center justify-between"><span>Log out</span><span class="material-symbols-outlined text-[20px]">logout</span></button>
+      </section>
+    </main>
+
+    <nav aria-label="Primary" class="sticky bottom-0 z-20 bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border px-sm py-xs">
+      <ul class="grid grid-cols-5 items-center">
+        <li><a href="#home" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span><span class="font-caption text-caption">Home</span></a></li>
+        <li><a href="#study" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span><span class="font-caption text-caption">Study</span></a></li>
+        <li><a href="#tests" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span><span class="font-caption text-caption">Tests</span></a></li>
+        <li><a href="#chat" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span><span class="font-caption text-caption">Chat</span></a></li>
+        <li><a href="#profile" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-primary dark:text-dark-primary"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:&#39;FILL&#39; 1;" aria-hidden="true">person</span><span class="font-caption text-caption">Profile</span></a></li>
+      </ul>
+    </nav>
+  </div>
+
+
+</body></html>

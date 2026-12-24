@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Challenge — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', sheet: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-hover': '#4128C4', 'primary-soft': '#EEEAFF', 'primary-mid': '#E5DEFF', 'primary-end': '#D8CEFF', 'primary-border': '#D5C6FF',
+            'success-soft': '#E7F8F0', background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}[hidden]{display:none!important;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-gradient-to-b from-primary-soft via-primary-mid to-primary-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-5 pt-6 pb-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <button type="button" aria-label="Back" class="w-10 h-10 rounded-full bg-surface border border-primary-border flex items-center justify-center text-ink"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button>
+        <span class="px-3 py-1 rounded-full bg-surface border border-primary-border font-mono text-[12px] font-semibold text-primary">06h 18m left</span>
+      </div>
+      <h1 class="text-[24px] font-extrabold tracking-tight text-ink">Daily Challenge</h1>
+      <p class="text-[13px] font-medium text-ink/80">Shear Force &amp; Bending Moment · 2 attempts left</p>
+      <div role="tablist" class="grid grid-cols-3 gap-1 p-1 rounded-input bg-surface/80 border border-primary-border">
+        <button type="button" data-dtab="intro" class="min-h-[36px] rounded-lg bg-primary text-white text-[12px] font-semibold">Intro</button>
+        <button type="button" data-dtab="player" class="min-h-[36px] rounded-lg text-ink text-[12px] font-semibold">Player</button>
+        <button type="button" data-dtab="result" class="min-h-[36px] rounded-lg text-ink text-[12px] font-semibold">Result</button>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface rounded-t-sheet border-t border-border px-5 pt-6 pb-28 flex flex-col gap-4">
+      <section id="d-intro" class="flex flex-col gap-4">
+        <div class="p-4 rounded-card bg-primary-soft border border-primary-border flex items-center justify-between">
+          <div><p class="text-[12px] font-semibold text-primary">Today · Dec 21</p><h2 class="text-[17px] font-bold text-ink mt-0.5">5 Questions · 10 mins</h2></div>
+          <span class="px-3 py-1 rounded-full bg-surface text-ink font-mono text-[12px] font-semibold">2 left</span>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-[15px] font-bold text-ink">Previous challenges</h3>
+          <div class="p-3.5 rounded-card border border-border bg-surface flex items-center justify-between">
+            <div><p class="text-[14px] font-semibold text-ink">Mohr&#39;s Circle Sprint</p><p class="text-[12px] text-muted">Dec 20 · Score 4 / 5</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-success-soft text-ink text-[12px] font-semibold">Cleared</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="d-player" hidden class="flex flex-col gap-4">
+        <div class="flex justify-between text-[13px] font-semibold"><span class="text-primary font-mono">Q 2 / 5</span><span class="font-mono text-muted">08:42</span></div>
+        <p class="text-[15px] font-semibold text-ink">A simply supported beam of span 6 m carries a UDL of 10 kN/m. Maximum bending moment is:</p>
+        <div class="flex flex-col gap-2">
+          <button type="button" class="p-3.5 rounded-card border-2 border-primary bg-primary-soft text-left font-mono text-[14px] font-semibold">A. 45 kN·m</button>
+          <button type="button" class="p-3.5 rounded-card border border-border bg-surface text-left font-mono text-[14px]">B. 90 kN·m</button>
+        </div>
+      </section>
+
+      <section id="d-result" hidden class="flex flex-col gap-4 text-center">
+        <div class="p-5 rounded-card bg-success-soft flex flex-col gap-1">
+          <span class="font-mono text-[28px] font-extrabold text-ink">4 / 5</span>
+          <span class="text-[13px] font-semibold text-ink">Streak extended to 8 days!</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-border px-5 py-4">
+      <button type="button" class="w-full min-h-[52px] rounded-input bg-primary text-white text-[15px] font-semibold">Start today&#39;s challenge</button>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('[data-dtab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var t = btn.getAttribute('data-dtab');
+        ['intro', 'player', 'result'].forEach(function (k) { document.getElementById('d-' + k).hidden = (k !== t); });
+        document.querySelectorAll('[data-dtab]').forEach(function (b) {
+          b.className = b.getAttribute('data-dtab') === t ? 'min-h-[36px] rounded-lg bg-primary text-white text-[12px] font-semibold' : 'min-h-[36px] rounded-lg text-ink text-[12px] font-semibold';
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

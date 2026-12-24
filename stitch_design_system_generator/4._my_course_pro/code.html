@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Course — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', sheet: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-soft': '#EEEAFF', 'primary-mid': '#E5DEFF', 'primary-end': '#D8CEFF', 'primary-border': '#D5C6FF',
+            'tile-notes': '#E5484D', 'tile-test': '#F5A623', 'tile-video': '#2E90FA', 'tile-chat': '#12B76A', 'tile-course': '#D6409F',
+            background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-gradient-to-b from-primary-soft via-primary-mid to-primary-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-5 pt-6 pb-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-surface text-primary border border-primary-border text-[12px] font-semibold">January Batch · Jan–Apr 2026</span>
+        <span class="font-mono text-[14px] font-semibold text-primary">64%</span>
+      </div>
+      <h1 class="text-[24px] font-extrabold tracking-tight text-ink">GATE Civil Engineering 2026</h1>
+      <p class="text-[14px] font-medium text-ink/80">4 core subjects · 52 topics · 18 tests</p>
+      <div class="h-2.5 rounded-full bg-surface overflow-hidden">
+        <div class="h-full w-[64%] rounded-full bg-primary"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface rounded-t-sheet border-t border-border px-5 pt-6 pb-28 flex flex-col gap-4">
+      <h2 class="text-[17px] font-bold text-ink">Subjects</h2>
+
+      <article class="bg-surface border border-border rounded-card p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-input bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">architecture</span></span>
+            <div><h3 class="text-[15px] font-bold text-ink">Strength of Materials</h3><p class="text-[12px] font-medium text-muted">14 / 17 subtopics cleared</p></div>
+          </div>
+          <span class="font-mono text-[14px] font-semibold text-primary">82%</span>
+        </div>
+        <div class="h-2 rounded-full bg-background overflow-hidden"><div class="h-full w-[82%] rounded-full bg-primary"></div></div>
+      </article>
+
+      <article class="bg-surface border border-border rounded-card p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-input bg-tile-test text-white flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">account_balance</span></span>
+            <div><h3 class="text-[15px] font-bold text-ink">Structural Analysis</h3><p class="text-[12px] font-medium text-muted">8 / 14 subtopics cleared</p></div>
+          </div>
+          <span class="font-mono text-[14px] font-semibold text-primary">57%</span>
+        </div>
+        <div class="h-2 rounded-full bg-background overflow-hidden"><div class="h-full w-[57%] rounded-full bg-primary"></div></div>
+      </article>
+
+      <article class="bg-surface border border-border rounded-card p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-input bg-tile-video text-white flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">water_drop</span></span>
+            <div><h3 class="text-[15px] font-bold text-ink">Fluid Mechanics</h3><p class="text-[12px] font-medium text-muted">9 / 15 subtopics cleared</p></div>
+          </div>
+          <span class="font-mono text-[14px] font-semibold text-primary">60%</span>
+        </div>
+        <div class="h-2 rounded-full bg-background overflow-hidden"><div class="h-full w-[60%] rounded-full bg-primary"></div></div>
+      </article>
+
+      <article class="bg-surface border border-border rounded-card p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-input bg-tile-chat text-white flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">explore</span></span>
+            <div><h3 class="text-[15px] font-bold text-ink">Surveying</h3><p class="text-[12px] font-medium text-muted">4 / 10 subtopics cleared</p></div>
+          </div>
+          <span class="font-mono text-[14px] font-semibold text-primary">40%</span>
+        </div>
+        <div class="h-2 rounded-full bg-background overflow-hidden"><div class="h-full w-[40%] rounded-full bg-primary"></div></div>
+      </article>
+    </main>
+
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-border px-3 py-2 grid grid-cols-5 gap-1">
+      <a href="#home" class="min-h-[48px] rounded-full text-muted flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[20px]">home</span><span class="text-[11px] font-semibold">Home</span></a>
+      <a href="#study" aria-current="page" class="min-h-[48px] rounded-full bg-primary-soft text-primary flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="text-[11px] font-semibold">Study</span></a>
+      <a href="#tests" class="min-h-[48px] rounded-full text-muted flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="text-[11px] font-semibold">Tests</span></a>
+      <a href="#chat" class="min-h-[48px] rounded-full text-muted flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[20px]">forum</span><span class="text-[11px] font-semibold">Chat</span></a>
+      <a href="#profile" class="min-h-[48px] rounded-full text-muted flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[20px]">person</span><span class="text-[11px] font-semibold">Profile</span></a>
+    </nav>
+  </div>
+
+
+</body></html>

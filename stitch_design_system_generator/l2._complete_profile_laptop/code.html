@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Profile (Laptop) — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          borderRadius: {
+            input: '12px',
+            card: '20px',
+            shell: '28px',
+          },
+          colors: {
+            primary: '#4F35DD',
+            'primary-hover': '#4128C4',
+            'primary-soft': '#EEEAFF', 'success-ink': '#027A48', 'accent-ink': '#B45309', 'info-ink': '#175CD3', 'danger-ink': '#B42318', 'course-ink': '#9E1F63', 'course-soft': '#FCEAF5', 'notes-soft': '#FEECEB', 'notes-ink': '#C62828', 'player-end': '#1B1933',
+            'primary-mid': '#E5DEFF',
+            'primary-end': '#D8CEFF',
+            'primary-border': '#D5C6FF',
+            background: '#F3F3F5',
+            surface: '#FFFFFF',
+            'surface-muted': '#F7F7F9',
+            border: '#E7E7EC',
+            ink: '#0E0E1A',
+            muted: '#6B6B7B',
+            faint: '#A0A0AE',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-ink font-sans antialiased p-5 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="w-full max-w-[1392px] mx-auto min-h-[calc(1024px-40px)] bg-surface rounded-shell border border-border flex flex-col overflow-hidden" data-stitch-vh="min-h-[calc(1024px-40px)]===min-h-[calc(100vh-40px)]">
+    <!-- Top Header -->
+    <header class="px-10 py-5 border-b border-border bg-gradient-to-r from-primary-soft/70 via-surface to-surface flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-input bg-primary text-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">architecture</span>
+        </div>
+        <div>
+          <p class="text-[17px] font-extrabold tracking-tight text-ink leading-tight">C3 One</p>
+          <p class="text-[12px] font-semibold text-primary leading-tight">Student Onboarding</p>
+        </div>
+      </div>
+      <span class="px-3.5 py-1.5 rounded-full bg-primary-soft text-primary text-[12px] font-bold">Step 1 of 3</span>
+    </header>
+
+    <!-- Centered Wizard -->
+    <main class="flex-1 bg-surface-muted/50 px-8 py-10 flex flex-col items-center justify-center">
+      <div class="w-full max-w-[680px] flex flex-col gap-6">
+        <div class="text-center">
+          <h1 class="text-[28px] font-extrabold tracking-tight text-ink">Complete your profile</h1>
+          <p class="text-[14px] font-medium text-muted mt-1">Tell us a bit about yourself to personalize your GATE Civil &amp; SSC JE batch experience.</p>
+        </div>
+
+        <!-- 3-Step Segmented Progress Bar -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-card bg-surface border-2 border-primary flex items-center gap-3">
+            <div class="w-9 h-9 rounded-input bg-primary text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">person</span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold text-primary uppercase tracking-wide">Step 1</p>
+              <p class="text-[13px] font-bold text-ink">Personal</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-card bg-surface border border-border flex items-center gap-3">
+            <div class="w-9 h-9 rounded-input bg-surface-muted text-muted flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">school</span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold text-muted uppercase tracking-wide">Step 2</p>
+              <p class="text-[13px] font-bold text-muted">Education</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-card bg-surface border border-border flex items-center gap-3">
+            <div class="w-9 h-9 rounded-input bg-surface-muted text-muted flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">badge</span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold text-muted uppercase tracking-wide">Step 3</p>
+              <p class="text-[13px] font-bold text-muted">Status &amp; ID</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Card -->
+        <section class="bg-surface rounded-card border border-border p-7 flex flex-col gap-5">
+          <div>
+            <h2 class="text-[18px] font-bold text-ink">Personal and emergency contact</h2>
+            <p class="text-[13px] font-medium text-muted mt-0.5">Used only for batch records and emergency support.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="text-[14px] font-semibold text-ink">Gender</span>
+              <select class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[14px] font-medium text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+                <option value selected disabled>Select gender</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Non-binary</option>
+                <option>Prefer not to say</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="text-[14px] font-semibold text-ink">Date of birth</span>
+              <input type="text" placeholder="DD / MM / YYYY" class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[14px] font-medium text-ink placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-[14px] font-semibold text-ink">Emergency contact name</span>
+            <input type="text" placeholder="Full name of parent or guardian" class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[14px] font-medium text-ink placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+          </label>
+
+          <div class="grid grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="text-[14px] font-semibold text-ink">Relationship</span>
+              <input type="text" placeholder="e.g. Father, Mother" class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[14px] font-medium text-ink placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="text-[14px] font-semibold text-ink">Phone</span>
+              <input type="tel" placeholder="+91 98XXX XXXXX" class="w-full min-h-[48px] px-3.5 rounded-input border border-border bg-surface-muted text-[14px] font-medium text-ink placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            </label>
+          </div>
+
+          <!-- Actions -->
+          <div class="pt-4 border-t border-border flex items-center justify-between gap-4">
+            <button type="button" class="min-h-[52px] px-6 rounded-input border border-border bg-surface text-ink text-[14px] font-semibold hover:bg-surface-muted transition-colors">
+              Previous
+            </button>
+            <button type="button" class="min-h-[52px] px-8 rounded-input bg-primary hover:bg-primary-hover text-white text-[14px] font-semibold transition-colors">
+              Save and continue
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

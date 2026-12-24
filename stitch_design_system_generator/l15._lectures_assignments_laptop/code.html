@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lectures &amp; Assignments (Laptop) — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', shell: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-hover': '#4128C4', 'primary-soft': '#EEEAFF', 'success-ink': '#027A48', 'accent-ink': '#B45309', 'info-ink': '#175CD3', 'danger-ink': '#B42318', 'course-ink': '#9E1F63', 'course-soft': '#FCEAF5', 'notes-soft': '#FEECEB', 'notes-ink': '#C62828', 'player-end': '#1B1933', 'primary-border': '#D5C6FF',
+            accent: '#F59E0B', 'accent-soft': '#FEF3C7', success: '#12B76A', 'success-soft': '#E7F8F0', info: '#2E90FA', 'info-soft': '#EFF8FF',
+            background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B', faint: '#A0A0AE',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased p-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1408px] mx-auto min-h-[calc(1024px-32px)] bg-surface rounded-shell border border-border flex overflow-hidden" data-stitch-vh="min-h-[calc(1024px-32px)]===min-h-[calc(100vh-32px)]">
+    <aside aria-label="Primary navigation" class="w-[72px] shrink-0 bg-surface border-r border-border py-5 flex flex-col items-center justify-between">
+      <div class="flex flex-col items-center gap-6 w-full px-2">
+        <div class="w-11 h-11 rounded-input bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">architecture</span></div>
+        <nav class="flex flex-col items-center gap-1.5 w-full">
+          <a href="#home" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">home</span><span class="text-[10px] font-semibold">Home</span></a>
+          <a href="#study" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="text-[10px] font-semibold">Study</span></a>
+          <a href="#tests" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="text-[10px] font-semibold">Tests</span></a>
+          <a href="#daily" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">bolt</span><span class="text-[10px] font-semibold">Daily</span></a>
+          <a href="#lectures" aria-current="page" class="w-full py-2 rounded-input bg-primary-soft text-primary flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">play_circle</span><span class="text-[10px] font-bold">Lectures</span></a>
+          <a href="#chat" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">forum</span><span class="text-[10px] font-semibold">Chat</span></a>
+          <a href="#profile" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">person</span><span class="text-[10px] font-semibold">Profile</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <header class="h-16 px-7 border-b border-border flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold text-primary">Structural Analysis · Unit 2</p>
+          <h1 class="text-[17px] font-extrabold text-ink">Lectures &amp; Assignments</h1>
+        </div>
+        <span class="px-3.5 py-1.5 rounded-full bg-primary-soft text-primary text-[12px] font-bold">January 2026 Batch</span>
+      </header>
+
+      <main class="flex-1 p-7 bg-surface-muted/40">
+        <div class="max-w-[1160px] mx-auto grid grid-cols-12 gap-6 items-start">
+          <!-- Left: Modules List -->
+          <section class="col-span-4 p-4 rounded-card bg-surface border border-border flex flex-col gap-3">
+            <h2 class="text-[14px] font-bold text-ink px-1">Lecture Modules</h2>
+            <div class="p-3.5 rounded-input bg-primary-soft border-2 border-primary flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-primary text-white flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">play_arrow</span></span>
+              <div>
+                <p class="text-[13px] font-bold text-primary">1. Influence Line Diagrams</p>
+                <p class="text-[11px] font-medium text-ink/80">42 min · Playing</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-input bg-surface-muted border border-border flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-info-soft text-info-ink flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">play_circle</span></span>
+              <div>
+                <p class="text-[13px] font-bold text-ink">2. Rolling Loads on Girders</p>
+                <p class="text-[11px] font-medium text-muted">38 min · Up next</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-input bg-surface-muted border border-border flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-success-soft text-success-ink flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">check_circle</span></span>
+              <div>
+                <p class="text-[13px] font-bold text-ink">3. Truss Determinacy</p>
+                <p class="text-[11px] font-medium text-muted">31 min · Completed</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Center/Right: Video Player + Notes + Assignment Upload -->
+          <section class="col-span-8 flex flex-col gap-5">
+            <!-- Video Player -->
+            <div class="rounded-card bg-ink text-white overflow-hidden border border-border">
+              <div class="h-[320px] flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-ink via-player-end to-primary/40">
+                <button type="button" aria-label="Play lecture" class="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center shadow-lg">
+                  <span class="material-symbols-outlined text-[34px]">play_arrow</span>
+                </button>
+                <p class="text-[15px] font-bold">Influence Line Diagrams for Simply Supported Beams</p>
+                <span class="text-[12px] text-white/70 font-mono">14:22 / 42:10</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-5">
+              <div class="p-5 rounded-card bg-surface border border-border flex flex-col gap-2">
+                <h3 class="text-[15px] font-bold text-ink">Lecture Summary Notes</h3>
+                <p class="text-[13px] text-muted leading-relaxed">
+                  Müller–Breslau Principle states that the influence line for any force function is obtained by removing the restraint and applying a unit displacement.
+                </p>
+              </div>
+
+              <!-- Assignment Upload Panel -->
+              <div class="p-5 rounded-card bg-surface border border-border flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-[15px] font-bold text-ink">Assignment #4 Upload</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent-ink text-[11px] font-bold">Due Fri</span>
+                </div>
+                <div class="p-4 rounded-input border-2 border-dashed border-primary-border bg-primary-soft/40 text-center">
+                  <span class="material-symbols-outlined text-[24px] text-primary">upload_file</span>
+                  <p class="text-[12px] font-semibold text-ink mt-1">Drop your PDF solution here or browse</p>
+                </div>
+                <button type="button" class="min-h-[44px] rounded-input bg-primary hover:bg-primary-hover text-white text-[13px] font-semibold">Upload Assignment</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

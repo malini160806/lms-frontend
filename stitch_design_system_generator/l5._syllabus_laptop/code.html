@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syllabus (Laptop) — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', shell: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-hover': '#4128C4', 'primary-soft': '#EEEAFF', 'success-ink': '#027A48', 'accent-ink': '#B45309', 'info-ink': '#175CD3', 'danger-ink': '#B42318', 'course-ink': '#9E1F63', 'course-soft': '#FCEAF5', 'notes-soft': '#FEECEB', 'notes-ink': '#C62828', 'player-end': '#1B1933', 'primary-mid': '#E5DEFF', 'primary-border': '#D5C6FF',
+            accent: '#F59E0B', 'accent-soft': '#FEF3C7', success: '#12B76A', 'success-soft': '#E7F8F0', info: '#2E90FA', course: '#D6409F',
+            background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B', faint: '#A0A0AE',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased p-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1408px] mx-auto min-h-[calc(1024px-32px)] bg-surface rounded-shell border border-border flex overflow-hidden" data-stitch-vh="min-h-[calc(1024px-32px)]===min-h-[calc(100vh-32px)]">
+    <!-- Narrow Icon Rail -->
+    <aside aria-label="Primary navigation" class="w-[72px] shrink-0 bg-surface border-r border-border py-5 flex flex-col items-center justify-between">
+      <div class="flex flex-col items-center gap-6 w-full px-2">
+        <div class="w-11 h-11 rounded-input bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">architecture</span></div>
+        <nav class="flex flex-col items-center gap-1.5 w-full">
+          <a href="#home" class="w-full py-2 rounded-input text-muted hover:text-ink hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">home</span><span class="text-[10px] font-semibold">Home</span></a>
+          <a href="#study" aria-current="page" class="w-full py-2 rounded-input bg-primary-soft text-primary flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="text-[10px] font-bold">Study</span></a>
+          <a href="#tests" class="w-full py-2 rounded-input text-muted hover:text-ink hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="text-[10px] font-semibold">Tests</span></a>
+          <a href="#daily" class="w-full py-2 rounded-input text-muted hover:text-ink hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">bolt</span><span class="text-[10px] font-semibold">Daily</span></a>
+          <a href="#lectures" class="w-full py-2 rounded-input text-muted hover:text-ink hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">play_circle</span><span class="text-[10px] font-semibold">Lectures</span></a>
+          <a href="#chat" class="w-full py-2 rounded-input text-muted hover:text-ink hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">forum</span><span class="text-[10px] font-semibold">Chat</span></a>
+          <a href="#profile" class="w-full py-2 rounded-input text-muted hover:text-ink hover:bg-surface-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">person</span><span class="text-[10px] font-semibold">Profile</span></a>
+        </nav>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        <a href="#bookmarks" aria-label="Bookmarks" class="w-10 h-10 rounded-input text-muted hover:bg-surface-muted flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">bookmark</span></a>
+        <a href="#notifications" aria-label="Notifications" class="w-10 h-10 rounded-input text-muted hover:bg-surface-muted flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">notifications</span></a>
+      </div>
+    </aside>
+
+    <!-- Grey Secondary Sidebar -->
+    <aside aria-label="Subjects and favorites" class="w-[248px] shrink-0 bg-surface-muted border-r border-border p-4 flex flex-col gap-6">
+      <div class="flex items-center justify-between"><h2 class="text-[13px] font-bold">Subjects</h2><span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary text-[11px] font-bold">GATE Civil</span></div>
+      <div class="flex flex-col gap-3">
+        <div class="p-2.5 rounded-input bg-surface border-2 border-primary flex flex-col gap-1.5"><div class="flex justify-between"><span class="text-[12px] font-bold">Strength of Materials</span><span class="text-[11px] font-bold text-primary">78%</span></div><div class="h-1.5 rounded-full bg-surface-muted"><div class="h-full w-[78%] rounded-full bg-primary"></div></div></div>
+        <div class="p-2.5 rounded-input bg-surface border border-border flex flex-col gap-1.5"><div class="flex justify-between"><span class="text-[12px] font-bold">Structural Analysis</span><span class="text-[11px] font-bold text-info-ink">64%</span></div><div class="h-1.5 rounded-full bg-surface-muted"><div class="h-full w-[64%] rounded-full bg-info"></div></div></div>
+        <div class="p-2.5 rounded-input bg-surface border border-border flex flex-col gap-1.5"><div class="flex justify-between"><span class="text-[12px] font-bold">Fluid Mechanics</span><span class="text-[11px] font-bold text-success-ink">52%</span></div><div class="h-1.5 rounded-full bg-surface-muted"><div class="h-full w-[52%] rounded-full bg-success"></div></div></div>
+        <div class="p-2.5 rounded-input bg-surface border border-border flex flex-col gap-1.5"><div class="flex justify-between"><span class="text-[12px] font-bold">Surveying</span><span class="text-[11px] font-bold text-accent-ink">45%</span></div><div class="h-1.5 rounded-full bg-surface-muted"><div class="h-full w-[45%] rounded-full bg-accent"></div></div></div>
+      </div>
+      <div class="pt-3 border-t border-border flex flex-col gap-2.5">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-muted">Favorites</p>
+        <a href="#fav1" class="flex items-center gap-2.5 p-2 rounded-input hover:bg-surface"><span class="w-7 h-7 rounded-lg bg-notes-soft text-notes-ink flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">description</span></span><span class="text-[12px] font-semibold">Mohr&#39;s Circle Notes</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <header class="h-16 px-7 border-b border-border flex items-center justify-between gap-4 shrink-0">
+        <div class="relative w-full max-w-[360px]">
+          <span class="material-symbols-outlined text-[19px] text-muted absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+          <input type="search" placeholder="Filter syllabus topics..." class="w-full min-h-[42px] pl-10 pr-4 rounded-full border border-border bg-surface-muted text-[13px] font-medium placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-3.5 py-1.5 rounded-full bg-primary-soft text-primary text-[12px] font-bold">January 2026 Batch</span>
+          <button type="button" aria-label="Notifications" class="w-10 h-10 rounded-full bg-surface-muted border border-border flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">notifications</span></button>
+          <div class="w-10 h-10 rounded-full bg-primary text-white text-[13px] font-bold flex items-center justify-center">AK</div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-7 bg-surface-muted/40">
+        <div class="max-w-[1100px] mx-auto flex flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[12px] font-bold text-primary">Syllabus · Strength of Materials</p>
+              <h1 class="text-[24px] font-extrabold tracking-tight text-ink">Subject &gt; Unit &gt; Topic &gt; Subtopic</h1>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-success-soft text-success-ink text-[12px] font-bold">18 / 28 Subtopics Cleared</span>
+          </div>
+
+          <div class="grid grid-cols-12 gap-6 items-start">
+            <!-- Left: Tree -->
+            <section class="col-span-5 p-5 rounded-card bg-surface border border-border flex flex-col gap-4">
+              <div class="p-3 rounded-input bg-primary-soft/60 border border-primary-border">
+                <p class="text-[11px] font-bold text-primary uppercase">Unit 3</p>
+                <p class="text-[14px] font-bold text-ink">Shear Force &amp; Bending Moment</p>
+              </div>
+
+              <div class="pl-3 border-l-2 border-primary-border flex flex-col gap-3">
+                <div>
+                  <p class="text-[13px] font-bold text-ink mb-2">Topic 3.1: Statically Determinate Beams</p>
+                  <div class="flex flex-col gap-2">
+                    <div class="p-3 rounded-input bg-success-soft/60 border border-success/20 flex items-center justify-between">
+                      <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[18px] text-success-ink">check_circle</span>
+                        <span class="text-[13px] font-semibold text-ink">3.1.1 Types of Supports &amp; Loads</span>
+                      </div>
+                      <span class="text-[11px] font-bold text-success-ink">Cleared</span>
+                    </div>
+
+                    <div class="p-3 rounded-input bg-primary-soft border border-primary flex items-center justify-between">
+                      <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[18px] text-primary">play_circle</span>
+                        <span class="text-[13px] font-bold text-primary">3.1.2 SFD &amp; BMD for Cantilevers</span>
+                      </div>
+                      <span class="text-[11px] font-bold text-primary">Active</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="text-[13px] font-bold text-ink mb-2">Topic 3.2: Point of Contraflexure</p>
+                  <div class="flex flex-col gap-2">
+                    <div class="p-3 rounded-input bg-surface-muted border border-border flex items-center justify-between">
+                      <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[18px] text-muted">lock</span>
+                        <span class="text-[13px] font-semibold text-ink/75">3.2.1 Overhanging Beams</span>
+                      </div>
+                      <span class="text-[11px] font-bold text-ink/75">Locked</span>
+                    </div>
+                    <div class="p-3 rounded-input bg-surface-muted border border-border flex items-center justify-between">
+                      <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[18px] text-muted">lock</span>
+                        <span class="text-[13px] font-semibold text-ink/75">3.2.2 Combined Loading Cases</span>
+                      </div>
+                      <span class="text-[11px] font-bold text-ink/75">Locked</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Right: Selected Topic Details & Unlock Rule -->
+            <section class="col-span-7 flex flex-col gap-5">
+              <div class="p-6 rounded-card bg-surface border border-border flex flex-col gap-5">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-full bg-primary-soft text-primary text-[11px] font-bold">Subtopic 3.1.2</span>
+                    <h2 class="text-[20px] font-extrabold text-ink mt-2">SFD &amp; BMD for Cantilevers</h2>
+                    <p class="text-[13px] font-medium text-muted mt-1">Covers point loads, UDL, UVL, and applied moments on cantilever beams.</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                  <div class="p-3.5 rounded-input bg-surface-muted border border-border">
+                    <p class="text-[11px] font-semibold text-muted">Notes</p>
+                    <p class="text-[14px] font-bold text-ink mt-0.5">14 min read</p>
+                  </div>
+                  <div class="p-3.5 rounded-input bg-surface-muted border border-border">
+                    <p class="text-[11px] font-semibold text-muted">Practice</p>
+                    <p class="text-[14px] font-bold text-ink mt-0.5">15 Questions</p>
+                  </div>
+                  <div class="p-3.5 rounded-input bg-surface-muted border border-border">
+                    <p class="text-[11px] font-semibold text-muted">Unlock Target</p>
+                    <p class="text-[14px] font-bold text-primary mt-0.5">70% Accuracy</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <button type="button" class="min-h-[48px] px-6 rounded-input bg-primary hover:bg-primary-hover text-white text-[14px] font-semibold transition-colors">Read Study Notes</button>
+                  <button type="button" class="min-h-[48px] px-5 rounded-input border border-border bg-surface text-ink text-[14px] font-semibold hover:bg-surface-muted">Start Practice</button>
+                </div>
+              </div>
+
+              <!-- Locked Subtopic Rule Card -->
+              <div class="p-5 rounded-card bg-accent-soft/50 border border-accent/30 flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-input bg-accent-soft text-accent-ink flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">lock</span>
+                </div>
+                <div>
+                  <h3 class="text-[14px] font-bold text-ink">Unlock Rule for Topic 3.2 (Overhanging Beams)</h3>
+                  <p class="text-[13px] font-medium text-muted mt-0.5">Complete Subtopic 3.1.2 notes and score at least 70% in the 15-question practice set to unlock Topic 3.2.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

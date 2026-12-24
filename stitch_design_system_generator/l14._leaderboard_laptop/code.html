@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard (Laptop) — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', shell: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-soft': '#EEEAFF', 'success-ink': '#027A48', 'accent-ink': '#B45309', 'info-ink': '#175CD3', 'danger-ink': '#B42318', 'course-ink': '#9E1F63', 'course-soft': '#FCEAF5', 'notes-soft': '#FEECEB', 'notes-ink': '#C62828', 'player-end': '#1B1933', 'primary-border': '#D5C6FF',
+            accent: '#F59E0B', 'accent-soft': '#FEF3C7', success: '#12B76A', 'success-soft': '#E7F8F0',
+            background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased p-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1408px] mx-auto min-h-[calc(1024px-32px)] bg-surface rounded-shell border border-border flex overflow-hidden" data-stitch-vh="min-h-[calc(1024px-32px)]===min-h-[calc(100vh-32px)]">
+    <aside aria-label="Primary navigation" class="w-[72px] shrink-0 bg-surface border-r border-border py-5 flex flex-col items-center justify-between">
+      <div class="flex flex-col items-center gap-6 w-full px-2">
+        <div class="w-11 h-11 rounded-input bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">architecture</span></div>
+        <nav class="flex flex-col items-center gap-1.5 w-full">
+          <a href="#home" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">home</span><span class="text-[10px] font-semibold">Home</span></a>
+          <a href="#study" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="text-[10px] font-semibold">Study</span></a>
+          <a href="#tests" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="text-[10px] font-semibold">Tests</span></a>
+          <a href="#daily" aria-current="page" class="w-full py-2 rounded-input bg-primary-soft text-primary flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">bolt</span><span class="text-[10px] font-bold">Daily</span></a>
+          <a href="#lectures" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">play_circle</span><span class="text-[10px] font-semibold">Lectures</span></a>
+          <a href="#chat" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">forum</span><span class="text-[10px] font-semibold">Chat</span></a>
+          <a href="#profile" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">person</span><span class="text-[10px] font-semibold">Profile</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <header class="h-16 px-7 border-b border-border flex items-center justify-between">
+        <h1 class="text-[17px] font-extrabold text-ink">January 2026 Batch Leaderboard</h1>
+        <span class="px-3.5 py-1.5 rounded-full bg-primary-soft text-primary text-[12px] font-bold">142 Students</span>
+      </header>
+
+      <main class="flex-1 p-7 bg-surface-muted/40">
+        <div class="max-w-[1000px] mx-auto flex flex-col gap-6">
+          <!-- Top 3 Podium -->
+          <section class="grid grid-cols-3 gap-5 items-end">
+            <div class="p-5 rounded-card bg-surface border border-border text-center flex flex-col items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-muted text-muted text-[11px] font-bold">#2</span>
+              <div class="w-12 h-12 rounded-full bg-primary-soft text-primary font-bold flex items-center justify-center">PN</div>
+              <p class="text-[15px] font-bold text-ink">Priya Nair</p>
+              <p class="text-[13px] font-bold text-primary tabular-nums">2,480 XP</p>
+            </div>
+            <div class="p-6 rounded-card bg-gradient-to-b from-primary-soft to-surface border-2 border-primary text-center flex flex-col items-center gap-2">
+              <span class="px-3 py-0.5 rounded-full bg-accent-soft text-accent-ink text-[11px] font-bold">#1 Leader</span>
+              <div class="w-14 h-14 rounded-full bg-primary text-white font-bold text-[16px] flex items-center justify-center">RV</div>
+              <p class="text-[16px] font-extrabold text-ink">Rohan Verma</p>
+              <p class="text-[14px] font-extrabold text-primary tabular-nums">2,640 XP</p>
+            </div>
+            <div class="p-5 rounded-card bg-surface border border-border text-center flex flex-col items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-muted text-muted text-[11px] font-bold">#3</span>
+              <div class="w-12 h-12 rounded-full bg-success-soft text-success-ink font-bold flex items-center justify-center">SM</div>
+              <p class="text-[15px] font-bold text-ink">Sneha Menon</p>
+              <p class="text-[13px] font-bold text-primary tabular-nums">2,390 XP</p>
+            </div>
+          </section>
+
+          <!-- Ranking Table with My Row Pinned -->
+          <section class="rounded-card bg-surface border border-border overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-muted text-[12px] font-bold text-muted border-b border-border">
+                  <th class="px-6 py-3.5">Rank</th>
+                  <th class="px-6 py-3.5">Student</th>
+                  <th class="px-6 py-3.5">Streak</th>
+                  <th class="px-6 py-3.5">Accuracy</th>
+                  <th class="px-6 py-3.5 text-right">XP</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border text-[14px]">
+                <tr class="bg-primary-soft/60">
+                  <td class="px-6 py-4 font-extrabold text-primary tabular-nums">#14 (You)</td>
+                  <td class="px-6 py-4 font-bold text-ink">Aarav Kulkarni</td>
+                  <td class="px-6 py-4 font-semibold text-accent-ink">12 days</td>
+                  <td class="px-6 py-4 font-semibold text-success-ink tabular-nums">81.4%</td>
+                  <td class="px-6 py-4 text-right font-extrabold text-primary tabular-nums">1,980 XP</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 font-bold text-muted tabular-nums">#4</td>
+                  <td class="px-6 py-4 font-semibold text-ink">Kabir Sharma</td>
+                  <td class="px-6 py-4 text-muted">15 days</td>
+                  <td class="px-6 py-4 tabular-nums">84.0%</td>
+                  <td class="px-6 py-4 text-right font-bold tabular-nums">2,290 XP</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 font-bold text-muted tabular-nums">#5</td>
+                  <td class="px-6 py-4 font-semibold text-ink">Ananya Iyer</td>
+                  <td class="px-6 py-4 text-muted">10 days</td>
+                  <td class="px-6 py-4 tabular-nums">82.5%</td>
+                  <td class="px-6 py-4 text-right font-bold tabular-nums">2,210 XP</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

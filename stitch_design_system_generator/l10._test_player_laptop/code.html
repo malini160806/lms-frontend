@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Player (Laptop) — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', shell: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-hover': '#4128C4', 'primary-soft': '#EEEAFF', 'success-ink': '#027A48', 'accent-ink': '#B45309', 'info-ink': '#175CD3', 'danger-ink': '#B42318', 'course-ink': '#9E1F63', 'course-soft': '#FCEAF5', 'notes-soft': '#FEECEB', 'notes-ink': '#C62828', 'player-end': '#1B1933', 'primary-border': '#D5C6FF',
+            accent: '#F59E0B', 'accent-soft': '#FEF3C7', success: '#12B76A', 'success-soft': '#E7F8F0', danger: '#F04438', 'danger-soft': '#FEECEB', review: '#7C3AED',
+            background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B', faint: '#A0A0AE',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased p-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1408px] mx-auto min-h-[calc(1024px-32px)] bg-surface rounded-shell border border-border flex flex-col overflow-hidden" data-stitch-vh="min-h-[calc(1024px-32px)]===min-h-[calc(100vh-32px)]">
+    <!-- Top Bar with Timer -->
+    <header class="h-16 px-7 border-b border-border flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-input bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">architecture</span></div>
+        <div>
+          <h1 class="text-[15px] font-bold text-ink">GATE Civil Full Mock Test #5</h1>
+          <p class="text-[12px] font-medium text-muted">Section: Core Civil Engineering</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-muted text-muted text-[12px] font-bold">General Aptitude</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-muted text-muted text-[12px] font-bold">Engg Math</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-primary-soft text-primary text-[12px] font-bold">Core Civil</button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="px-4 py-2 rounded-full bg-accent-soft text-accent-ink font-mono text-[14px] font-bold tabular-nums flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]">timer</span>
+          02:14:38
+        </div>
+        <button type="button" class="min-h-[42px] px-5 rounded-input bg-danger-ink text-white text-[13px] font-bold">Submit Test</button>
+      </div>
+    </header>
+
+    <!-- Center Question + Right Palette -->
+    <div class="flex-1 flex min-h-0 bg-surface-muted/40">
+      <main class="flex-1 p-8 flex flex-col justify-between">
+        <div class="max-w-[780px] mx-auto w-full p-7 rounded-card bg-surface border border-border flex flex-col gap-5">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-primary-soft text-primary text-[12px] font-bold">Question 18 of 65</span>
+            <span class="text-[12px] font-bold text-muted">MCQ · +2 Marks / -0.66 Negative</span>
+          </div>
+
+          <h2 class="text-[18px] font-bold text-ink leading-relaxed">
+            At a point in a stressed structural member, the principal stresses are σ₁ = 120 MPa (tensile) and σ₂ = 40 MPa (compressive). What is the maximum shear stress τ_max at that point?
+          </h2>
+
+          <div class="flex flex-col gap-3 mt-1">
+            <button type="button" class="w-full p-4 rounded-input border border-border bg-surface text-left flex items-center gap-3.5 hover:border-primary-border">
+              <span class="w-8 h-8 rounded-full bg-surface-muted font-bold text-[13px] flex items-center justify-center">A</span>
+              <span class="text-[15px] font-semibold">40 MPa</span>
+            </button>
+            <button type="button" class="w-full p-4 rounded-input border-2 border-primary bg-primary-soft/50 text-left flex items-center gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-primary text-white font-bold text-[13px] flex items-center justify-center">B</span>
+              <span class="text-[15px] font-bold text-primary">80 MPa</span>
+            </button>
+            <button type="button" class="w-full p-4 rounded-input border border-border bg-surface text-left flex items-center gap-3.5 hover:border-primary-border">
+              <span class="w-8 h-8 rounded-full bg-surface-muted font-bold text-[13px] flex items-center justify-center">C</span>
+              <span class="text-[15px] font-semibold">100 MPa</span>
+            </button>
+            <button type="button" class="w-full p-4 rounded-input border border-border bg-surface text-left flex items-center gap-3.5 hover:border-primary-border">
+              <span class="w-8 h-8 rounded-full bg-surface-muted font-bold text-[13px] flex items-center justify-center">D</span>
+              <span class="text-[15px] font-semibold">160 MPa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="max-w-[780px] mx-auto w-full mt-6 p-4 rounded-card bg-surface border border-border flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <button type="button" class="min-h-[46px] px-5 rounded-input border border-border bg-surface text-ink text-[13px] font-semibold hover:bg-surface-muted">Previous</button>
+            <button type="button" class="min-h-[46px] px-5 rounded-input bg-primary-soft text-primary text-[13px] font-bold hover:bg-primary/15">Mark for Review</button>
+          </div>
+          <button type="button" class="min-h-[46px] px-7 rounded-input bg-primary hover:bg-primary-hover text-white text-[13px] font-semibold">Save and Next</button>
+        </div>
+      </main>
+
+      <!-- Fixed Right Question Palette -->
+      <aside aria-label="Question palette" class="w-80 shrink-0 bg-surface border-l border-border p-5 flex flex-col gap-5">
+        <div>
+          <h2 class="text-[15px] font-bold text-ink">Question Palette</h2>
+          <p class="text-[12px] font-medium text-muted">Core Civil Engineering (Q1–Q44)</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-[11px] font-semibold">
+          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-success"></span><span>Answered (14)</span></div>
+          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-danger"></span><span>Not Answered (2)</span></div>
+          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-review"></span><span>Marked (2)</span></div>
+          <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-surface-muted border border-border"></span><span>Not Visited (26)</span></div>
+        </div>
+
+        <div class="grid grid-cols-5 gap-2">
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">1</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">2</button>
+          <button type="button" class="h-10 rounded-lg bg-danger-ink text-white font-bold text-[13px]">3</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">4</button>
+          <button type="button" class="h-10 rounded-lg bg-review text-white font-bold text-[13px]">5</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">6</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">7</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">8</button>
+          <button type="button" class="h-10 rounded-lg bg-danger-ink text-white font-bold text-[13px]">9</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">10</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">11</button>
+          <button type="button" class="h-10 rounded-lg bg-review text-white font-bold text-[13px]">12</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">13</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">14</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">15</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">16</button>
+          <button type="button" class="h-10 rounded-lg bg-success-ink text-white font-bold text-[13px]">17</button>
+          <button type="button" class="h-10 rounded-lg bg-primary text-white font-bold text-[13px] ring-2 ring-primary ring-offset-2">18</button>
+          <button type="button" class="h-10 rounded-lg bg-surface-muted border border-border text-ink font-bold text-[13px]">19</button>
+          <button type="button" class="h-10 rounded-lg bg-surface-muted border border-border text-ink font-bold text-[13px]">20</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+</body></html>

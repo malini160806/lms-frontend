@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Home — C3 One Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'review': '#7C3AED',
+        'on-review': '#FFFFFF',
+        'light-primary': '#1F4FD8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E3EAFF',
+        'light-on-primary-container': '#12162B',
+        'light-accent': '#F59E0B',
+        'light-on-accent': '#12162B',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-danger': '#DC2626',
+        'light-on-danger': '#FFFFFF',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#12162B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12162B',
+        'light-border': '#E2E5EF',
+        'light-text': '#12162B',
+        'light-text-muted': '#5B6180',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#0F1220',
+        'dark-primary-container': '#1B2A5C',
+        'dark-on-primary-container': '#ECEEF8',
+        'dark-accent': '#FBBF24',
+        'dark-on-accent': '#0F1220',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#0F1220',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#0F1220',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#0F1220',
+        'dark-background': '#0F1220',
+        'dark-on-background': '#ECEEF8',
+        'dark-surface': '#181C2F',
+        'dark-on-surface': '#ECEEF8',
+        'dark-border': '#2A2F47',
+        'dark-text': '#ECEEF8',
+        'dark-text-muted': '#9AA0BD',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'input': '8px',
+        'chip': '8px',
+        'card': '12px',
+        'sheet': '16px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'screen-mobile': '16px',
+        'screen-web': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'surface-exit': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text antialiased">
+
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="px-screen-mobile pt-lg pb-md flex items-center justify-between gap-sm">
+      <div class="min-w-0">
+        <h1 data-design-text-token="title" class="font-title text-title text-light-text dark:text-dark-text text-balance">Good morning, Aarav</h1>
+        <p data-design-text-token="caption" class="font-caption text-caption text-light-text-muted dark:text-dark-text-muted mt-xs">GATE Civil 2026 · January Batch</p>
+      </div>
+      <div class="flex items-center gap-xs shrink-0">
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center min-w-[48px] min-h-[48px] rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications, 2 unread" class="relative inline-flex items-center justify-center min-w-[48px] min-h-[48px] rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-text dark:text-dark-text transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" aria-hidden="true" class="absolute top-md right-md w-2.5 h-2.5 rounded-full bg-light-danger dark:bg-dark-danger"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-screen-mobile pb-3xl flex flex-col gap-lg">
+
+      <!-- Course Progress Ring & Streak -->
+      <section aria-label="Course progress">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-lg flex items-center gap-lg">
+          <div class="relative w-[68px] h-[68px] shrink-0 flex items-center justify-center">
+            <svg class="w-[68px] h-[68px] -rotate-90" viewBox="0 0 68 68" aria-hidden="true">
+              <circle cx="34" cy="34" r="28" fill="none" stroke="currentColor" stroke-width="6" class="text-light-border dark:text-dark-border"></circle>
+              <circle cx="34" cy="34" r="28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="63.33" class="text-light-primary dark:text-dark-primary"></circle>
+            </svg>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-text dark:text-dark-text tabular-nums">64%</span>
+          </div>
+
+          <div class="min-w-0 flex-1 flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="heading" class="font-heading text-heading text-light-text dark:text-dark-text">Course progress</h2>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-chip bg-light-accent/15 dark:bg-dark-accent/15 text-light-text dark:text-dark-text">
+                <span class="material-symbols-outlined text-[16px] text-light-accent dark:text-dark-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+                <span data-design-text-token="caption" class="font-caption text-caption tabular-nums">7d</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted tabular-nums">42 of 65 subtopics cleared</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Today's Daily Challenge (Primary Action) -->
+      <section aria-label="Today&#39;s Daily Challenge">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-lg flex flex-col gap-md">
+          <header class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="caption" class="font-caption text-caption text-light-primary dark:text-dark-primary">Today&#39;s Daily Challenge</span>
+              <h2 data-design-text-token="heading" class="font-heading text-heading text-light-text dark:text-dark-text text-balance">Shear Force &amp; Bending Moment</h2>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-chip bg-light-accent text-light-on-accent dark:bg-dark-accent dark:text-dark-on-accent shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">timer</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">04:18:22</span>
+            </span>
+          </header>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted">5 questions · 10 mins · 1 attempt left today</p>
+
+          <footer>
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-body-sm transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="body-sm">Start Daily Challenge</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Continue Studying -->
+      <section aria-label="Continue studying" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="heading" class="font-heading text-heading text-light-text dark:text-dark-text">Continue studying</h2>
+          <a href="#syllabus" data-design-text-token="body-sm" class="font-body text-body-sm font-medium text-light-primary dark:text-dark-primary py-xs">View syllabus</a>
+        </div>
+
+        <a href="#notes-reader" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-lg flex flex-col gap-md transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <header class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="caption" class="font-caption text-caption text-light-text-muted dark:text-dark-text-muted">Strength of Materials · Unit 2</span>
+              <h3 data-design-text-token="heading" class="font-heading text-heading text-light-text dark:text-dark-text">Mohr&#39;s Circle &amp; Principal Stresses</h3>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-light-text-muted dark:text-dark-text-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </header>
+
+          <div class="flex flex-col gap-xs">
+            <div class="w-full h-2 rounded-full bg-light-background dark:bg-dark-background overflow-hidden">
+              <div class="h-full w-2/3 rounded-full bg-light-primary dark:bg-dark-primary"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="caption" class="font-caption text-caption text-light-text-muted dark:text-dark-text-muted">Section 3 of 5 · Reading notes</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">67%</span>
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <!-- Upcoming Test -->
+      <section aria-label="Upcoming test" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="heading" class="font-heading text-heading text-light-text dark:text-dark-text">Upcoming test</h2>
+          <a href="#tests" data-design-text-token="body-sm" class="font-body text-body-sm font-medium text-light-primary dark:text-dark-primary py-xs">All tests</a>
+        </div>
+
+        <a href="#test-instructions" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-lg flex flex-col gap-sm transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="heading" class="font-heading text-heading text-light-text dark:text-dark-text">GATE Civil Mock Test #4</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-muted dark:text-dark-text-muted">Structural Analysis &amp; Fluid Mechanics</p>
+            </div>
+            <span data-component-id="badge-upcoming" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-caption text-caption shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">event</span>
+              <span data-design-text-token="caption">Tomorrow</span>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md pt-xs text-light-text-muted dark:text-dark-text-muted">
+            <span data-design-text-token="caption" class="font-caption text-caption tabular-nums">180 mins</span>
+            <span aria-hidden="true">·</span>
+            <span data-design-text-token="caption" class="font-caption text-caption tabular-nums">65 questions</span>
+            <span aria-hidden="true">·</span>
+            <span data-design-text-token="caption" class="font-caption text-caption tabular-nums">100 marks</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Quick Tiles -->
+      <section aria-label="Quick navigation" class="flex flex-col gap-sm">
+        <h2 data-design-text-token="heading" class="font-heading text-heading text-light-text dark:text-dark-text">Quick access</h2>
+        <div class="grid grid-cols-3 gap-md items-stretch">
+          <a href="#syllabus" class="h-full min-h-[76px] p-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card flex flex-col items-center justify-center gap-xs transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-light-text dark:text-dark-text">Syllabus</span>
+          </a>
+
+          <a href="#practice" class="h-full min-h-[76px] p-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card flex flex-col items-center justify-center gap-xs transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">quiz</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-light-text dark:text-dark-text">Practice</span>
+          </a>
+
+          <a href="#tests" class="h-full min-h-[76px] p-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card flex flex-col items-center justify-center gap-xs transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">assignment</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-light-text dark:text-dark-text">Tests</span>
+          </a>
+
+          <a href="#lectures" class="h-full min-h-[76px] p-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card flex flex-col items-center justify-center gap-xs transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-light-text dark:text-dark-text">Lectures</span>
+          </a>
+
+          <a href="#bookmarks" class="h-full min-h-[76px] p-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card flex flex-col items-center justify-center gap-xs transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">bookmarks</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-light-text dark:text-dark-text">Bookmarks</span>
+          </a>
+
+          <a href="#chat" class="h-full min-h-[76px] p-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card flex flex-col items-center justify-center gap-xs transition-colors duration-state-change ease-state-change hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary" aria-hidden="true">forum</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-light-text dark:text-dark-text">Chat</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav aria-label="Primary" class="sticky bottom-0 z-20 bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border px-sm py-xs">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="caption" class="font-caption text-caption">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#study" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="caption" class="font-caption text-caption">Study</span>
+          </a>
+        </li>
+        <li>
+          <a href="#tests" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="caption" class="font-caption text-caption">Tests</span>
+          </a>
+        </li>
+        <li>
+          <a href="#chat" aria-label="Chat, 3 unread messages" class="relative min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-xs right-md inline-flex items-center justify-center min-w-4 h-4 px-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-caption text-caption leading-none">3</span>
+            <span data-design-text-token="caption" class="font-caption text-caption">Chat</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span data-design-text-token="caption" class="font-caption text-caption">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      var icon = document.getElementById('theme-icon');
+      if (!toggle || !icon) return;
+      toggle.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Challenge Scheduler — C3 One Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'review': '#7C3AED',
+        'on-review': '#FFFFFF',
+        'light-primary': '#1F4FD8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E3EAFF',
+        'light-on-primary-container': '#12162B',
+        'light-accent': '#F59E0B',
+        'light-on-accent': '#12162B',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-danger': '#DC2626',
+        'light-on-danger': '#FFFFFF',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#12162B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12162B',
+        'light-border': '#E2E5EF',
+        'light-text': '#12162B',
+        'light-text-muted': '#5B6180',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#0F1220',
+        'dark-primary-container': '#1B2A5C',
+        'dark-on-primary-container': '#ECEEF8',
+        'dark-accent': '#FBBF24',
+        'dark-on-accent': '#0F1220',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#0F1220',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#0F1220',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#0F1220',
+        'dark-background': '#0F1220',
+        'dark-on-background': '#ECEEF8',
+        'dark-surface': '#181C2F',
+        'dark-on-surface': '#ECEEF8',
+        'dark-border': '#2A2F47',
+        'dark-text': '#ECEEF8',
+        'dark-text-muted': '#9AA0BD',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'input': '8px',
+        'chip': '8px',
+        'card': '12px',
+        'sheet': '16px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'screen-mobile': '16px',
+        'screen-web': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'surface-exit': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}[hidden]{display:none!important;}</style>
+</head>
+<body class="bg-light-background text-light-text antialiased">
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[240px] shrink-0 bg-light-surface border-r border-light-border p-lg flex flex-col gap-lg">
+      <div class="flex items-center gap-sm px-sm"><div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">architecture</span></div><div><p class="font-heading text-heading">C3 One Admin</p><p class="font-caption text-caption text-light-text-muted">Role: Admin</p></div></div>
+      <nav aria-label="Admin navigation" class="flex flex-col gap-xs">
+        <a href="#dashboard" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">dashboard</span>Dashboard</a>
+        <a href="#users" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">group</span>Users</a>
+        <a href="#courses" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">school</span>Courses</a>
+        <a href="#batches" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">date_range</span>Batches</a>
+        <a href="#syllabus" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">account_tree</span>Syllabus</a>
+        <a href="#content" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">article</span>Content</a>
+        <a href="#questions" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">quiz</span>Questions</a>
+        <a href="#review" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">rate_review</span>Review</a>
+        <a href="#tests" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">fact_check</span>Tests</a>
+        <a href="#daily" aria-current="page" class="min-h-[40px] px-md rounded bg-light-primary-container text-light-on-primary-container flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">bolt</span>Daily Challenge</a>
+        <a href="#results" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">bar_chart</span>Results</a>
+        <a href="#feedback" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">inbox</span>Feedback</a>
+        <a href="#chat" class="min-h-[40px] px-md rounded text-light-text-muted flex items-center gap-sm font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">forum</span>Chat</a>
+      </nav>
+    </aside>
+
+    <main class="flex-1 p-screen-web flex flex-col gap-xl">
+      <header class="flex items-center justify-between">
+        <div>
+          <h1 data-design-text-token="title" class="font-title text-title">Daily Challenge Scheduler</h1>
+          <p class="font-body text-body-sm text-light-text-muted">GATE Civil 2026 · Schedule, publish &amp; manage daily challenges</p>
+        </div>
+        <div class="flex items-center gap-md">
+          <button type="button" class="min-h-[40px] px-md rounded border border-light-danger text-light-danger font-body text-body-sm flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">cancel</span>Close today&#39;s early</button>
+          <button type="button" class="min-h-[40px] px-lg rounded bg-light-primary text-light-on-primary font-body text-body-sm flex items-center gap-xs"><span class="material-symbols-outlined text-[18px]">notifications_active</span>Publish &amp; notify</button>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-12 gap-lg">
+        <!-- Calendar View -->
+        <section class="col-span-7 bg-light-surface border border-light-border rounded-card p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-heading text-heading">December 2026</h2>
+            <div class="flex items-center gap-xs">
+              <button type="button" aria-label="Previous month" class="min-h-[36px] min-w-[36px] rounded border border-light-border flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+              <button type="button" aria-label="Next month" class="min-h-[36px] min-w-[36px] rounded border border-light-border flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 gap-xs text-center font-caption text-caption text-light-text-muted">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="grid grid-cols-7 gap-xs font-body text-body-sm">
+            <div class="min-h-[72px] p-xs rounded border border-light-border bg-light-background text-light-text-muted"><span class="font-mono text-caption">14</span><p class="mt-xs text-[11px] px-xs py-1 rounded bg-light-background border border-light-border truncate">Closed</p></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border bg-light-background text-light-text-muted"><span class="font-mono text-caption">15</span><p class="mt-xs text-[11px] px-xs py-1 rounded bg-light-background border border-light-border truncate">Closed</p></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border bg-light-background text-light-text-muted"><span class="font-mono text-caption">16</span><p class="mt-xs text-[11px] px-xs py-1 rounded bg-light-background border border-light-border truncate">Closed</p></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border bg-light-background text-light-text-muted"><span class="font-mono text-caption">17</span><p class="mt-xs text-[11px] px-xs py-1 rounded bg-light-background border border-light-border truncate">Closed</p></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border bg-light-background text-light-text-muted"><span class="font-mono text-caption">18</span><p class="mt-xs text-[11px] px-xs py-1 rounded bg-light-background border border-light-border truncate">Closed</p></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border bg-light-background text-light-text-muted"><span class="font-mono text-caption">19</span><p class="mt-xs text-[11px] px-xs py-1 rounded bg-light-background border border-light-border truncate">Closed</p></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border bg-light-background text-light-text-muted"><span class="font-mono text-caption">20</span><p class="mt-xs text-[11px] px-xs py-1 rounded bg-light-background border border-light-border truncate">Closed</p></div>
+
+            <div class="min-h-[72px] p-xs rounded border-2 border-light-primary bg-light-primary-container/40"><span class="font-mono text-caption font-semibold text-light-primary">21</span><p class="mt-xs text-[11px] px-xs py-1 rounded bg-light-success text-light-on-success font-medium truncate">Live · SFD/BMD</p></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border"><span class="font-mono text-caption">22</span><p class="mt-xs text-[11px] px-xs py-1 rounded bg-light-primary-container text-light-on-primary-container truncate">Scheduled</p></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border"><span class="font-mono text-caption">23</span><p class="mt-xs text-[11px] px-xs py-1 rounded bg-light-primary-container text-light-on-primary-container truncate">Scheduled</p></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border"><span class="font-mono text-caption">24</span><p class="mt-xs text-[11px] px-xs py-1 rounded bg-light-accent text-light-on-accent truncate">Draft</p></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border"><span class="font-mono text-caption">25</span></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border"><span class="font-mono text-caption">26</span></div>
+            <div class="min-h-[72px] p-xs rounded border border-light-border"><span class="font-mono text-caption">27</span></div>
+          </div>
+
+          <div class="pt-sm border-t border-light-border flex items-center justify-between">
+            <p class="font-body text-body-sm text-light-text-muted">Today&#39;s Challenge: <span class="font-medium text-light-text">Shear Force &amp; Bending Moment Sprint</span> · 142 attempts</p>
+            <span class="px-sm py-xs rounded-chip bg-light-success text-light-on-success font-caption text-caption flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">check_circle</span>Live</span>
+          </div>
+        </section>
+
+        <!-- Create / Edit Challenge Form -->
+        <section class="col-span-5 bg-light-surface border border-light-border rounded-card p-lg flex flex-col gap-md">
+          <h2 class="font-heading text-heading">Schedule Challenge · Dec 22</h2>
+          <div class="grid grid-cols-2 gap-md">
+            <label class="col-span-2 flex flex-col gap-xs"><span class="font-caption text-caption text-light-text-muted">Title</span><input type="text" value="Mohr&#39;s Circle &amp; Principal Stresses" class="min-h-[40px] px-sm rounded border border-light-border bg-light-background font-body text-body-sm"></label>
+            <label class="flex flex-col gap-xs"><span class="font-caption text-caption text-light-text-muted">Date</span><input type="date" value="2026-12-22" class="min-h-[40px] px-sm rounded border border-light-border bg-light-background font-mono text-mono-sm"></label>
+            <label class="flex flex-col gap-xs"><span class="font-caption text-caption text-light-text-muted">Max attempts</span><input type="number" value="2" class="min-h-[40px] px-sm rounded border border-light-border bg-light-background font-mono text-mono-sm"></label>
+            <label class="flex flex-col gap-xs"><span class="font-caption text-caption text-light-text-muted">Availability (days)</span><input type="number" value="1" class="min-h-[40px] px-sm rounded border border-light-border bg-light-background font-mono text-mono-sm"></label>
+            <label class="flex flex-col gap-xs"><span class="font-caption text-caption text-light-text-muted">Start &amp; Expiry</span><input type="text" value="06:00 – 23:59" class="min-h-[40px] px-sm rounded border border-light-border bg-light-background font-mono text-mono-sm"></label>
+          </div>
+
+          <div class="flex flex-col gap-xs pt-sm border-t border-light-border">
+            <div class="flex items-center justify-between">
+              <span class="font-caption text-caption text-light-text-muted">Picked questions (3 / 5)</span>
+              <button type="button" class="font-caption text-caption text-light-primary">+ Pick from bank</button>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="p-sm rounded border border-light-border bg-light-background flex items-center justify-between gap-sm"><span class="font-body text-body-sm truncate">Q-1042 · Principal stress on 2D element</span><span class="font-mono text-caption text-light-text-muted">MCQ · 2m</span></div>
+              <div class="p-sm rounded border border-light-border bg-light-background flex items-center justify-between gap-sm"><span class="font-body text-body-sm truncate">Q-1088 · Radius of Mohr&#39;s circle for pure shear</span><span class="font-mono text-caption text-light-text-muted">NAT · 2m</span></div>
+              <div class="p-sm rounded border border-light-border bg-light-background flex items-center justify-between gap-sm"><span class="font-body text-body-sm truncate">Q-1104 · Maximum shear stress plane angle</span><span class="font-mono text-caption text-light-text-muted">MSQ · 2m</span></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-sm pt-sm">
+            <button type="button" class="min-h-[40px] px-md rounded border border-light-border font-body text-body-sm">Save draft</button>
+            <button type="button" class="min-h-[40px] px-lg rounded bg-light-primary text-light-on-primary font-body text-body-sm">Schedule</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

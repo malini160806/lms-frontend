@@ -1,0 +1,47 @@
+import { toast } from 'react-toastify'
+import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { useFeedbackStore } from '@/store/feedbackStore'
+import { Button } from '@/components/ui/Button'
+import { cn } from '@/utils/cn'
+
+const STATUS_CLASS = { open: 'status-badge--warning', reviewed: 'status-badge--info', resolved: 'status-badge--success' }
+
+export default function FeedbackInboxPage() {
+  const { feedbackEntries, setStatus } = useFeedbackStore()
+
+  return (
+    <div className="stack stack-lg">
+      <AdminTopbar title="Feedback Inbox" subtitle={`${feedbackEntries.filter((f) => f.status === 'open').length} open items`} />
+
+      <div className="card">
+        <table className="data-table">
+          <thead>
+            <tr><th>Student</th><th>Category</th><th>Rating</th><th>Message</th><th>Date</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            {feedbackEntries.map((f) => (
+              <tr key={f.id}>
+                <td>{f.student}</td>
+                <td>{f.category}</td>
+                <td>{f.rating} / 5</td>
+                <td style={{ maxWidth: 320 }}>{f.message}</td>
+                <td>{new Date(f.date).toLocaleDateString()}</td>
+                <td><span className={cn('status-badge', STATUS_CLASS[f.status])}>{f.status}</span></td>
+                <td>
+                  <div className="row row-gap-sm">
+                    {f.status === 'open' && (
+                      <Button size="sm" variant="secondary" onClick={() => { setStatus(f.id, 'reviewed'); toast.success('Marked reviewed') }}>Mark reviewed</Button>
+                    )}
+                    {f.status !== 'resolved' && (
+                      <Button size="sm" onClick={() => { setStatus(f.id, 'resolved'); toast.success('Feedback resolved') }}>Resolve</Button>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}

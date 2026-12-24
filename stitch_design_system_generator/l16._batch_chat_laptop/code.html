@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch Chat (Laptop) — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          borderRadius: { input: '12px', card: '20px', shell: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-hover': '#4128C4', 'primary-soft': '#EEEAFF', 'success-ink': '#027A48', 'accent-ink': '#B45309', 'info-ink': '#175CD3', 'danger-ink': '#B42318', 'course-ink': '#9E1F63', 'course-soft': '#FCEAF5', 'notes-soft': '#FEECEB', 'notes-ink': '#C62828', 'player-end': '#1B1933', 'primary-border': '#D5C6FF',
+            accent: '#F59E0B', 'accent-soft': '#FEF3C7', success: '#12B76A',
+            background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B', faint: '#A0A0AE',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased p-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1408px] mx-auto min-h-[calc(1024px-32px)] bg-surface rounded-shell border border-border flex overflow-hidden" data-stitch-vh="min-h-[calc(1024px-32px)]===min-h-[calc(100vh-32px)]">
+    <aside aria-label="Primary navigation" class="w-[72px] shrink-0 bg-surface border-r border-border py-5 flex flex-col items-center justify-between">
+      <div class="flex flex-col items-center gap-6 w-full px-2">
+        <div class="w-11 h-11 rounded-input bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">architecture</span></div>
+        <nav class="flex flex-col items-center gap-1.5 w-full">
+          <a href="#home" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">home</span><span class="text-[10px] font-semibold">Home</span></a>
+          <a href="#study" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="text-[10px] font-semibold">Study</span></a>
+          <a href="#tests" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="text-[10px] font-semibold">Tests</span></a>
+          <a href="#daily" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">bolt</span><span class="text-[10px] font-semibold">Daily</span></a>
+          <a href="#lectures" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">play_circle</span><span class="text-[10px] font-semibold">Lectures</span></a>
+          <a href="#chat" aria-current="page" class="w-full py-2 rounded-input bg-primary-soft text-primary flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">forum</span><span class="text-[10px] font-bold">Chat</span></a>
+          <a href="#profile" class="w-full py-2 rounded-input text-muted flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-[20px]">person</span><span class="text-[10px] font-semibold">Profile</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Left: Batch Members List -->
+    <aside aria-label="Batch members" class="w-[260px] shrink-0 bg-surface-muted border-r border-border p-4 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[14px] font-bold text-ink">Batch Members</h2>
+        <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-primary text-[11px] font-bold">142</span>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <div class="p-2.5 rounded-input bg-surface border border-border flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-primary text-white text-[11px] font-bold flex items-center justify-center">AK</div>
+          <div><p class="text-[13px] font-bold">Aarav Kulkarni (You)</p><p class="text-[11px] text-success-ink font-semibold">Online</p></div>
+        </div>
+        <div class="p-2.5 rounded-input bg-surface border border-border flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-primary-soft text-primary text-[11px] font-bold flex items-center justify-center">PN</div>
+          <div><p class="text-[13px] font-bold">Priya Nair</p><p class="text-[11px] text-success-ink font-semibold">Online</p></div>
+        </div>
+        <div class="p-2.5 rounded-input bg-surface border border-border flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-accent-soft text-accent-ink text-[11px] font-bold flex items-center justify-center">RV</div>
+          <div><p class="text-[13px] font-bold">Rohan Verma</p><p class="text-[11px] text-muted">Active 5m ago</p></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center: Messages -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <header class="h-16 px-7 border-b border-border flex items-center justify-between">
+        <div>
+          <h1 class="text-[16px] font-extrabold text-ink">January 2026 Batch Chat</h1>
+          <p class="text-[12px] font-medium text-muted">142 members · 1 room per batch</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-primary-soft text-primary text-[12px] font-bold">GATE Civil</span>
+      </header>
+
+      <div class="flex-1 p-6 bg-surface-muted/40 flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-3.5">
+          <div class="self-start max-w-[70%] p-4 rounded-card bg-surface border border-border">
+            <p class="text-[12px] font-bold text-primary">Priya Nair</p>
+            <p class="text-[14px] font-medium text-ink mt-1">Anyone solved Q18 on Mohr&#39;s circle from Mock Test #3? My τ_max came out to 40 MPa.</p>
+            <span class="text-[11px] text-muted mt-1.5 block">10:14 AM</span>
+          </div>
+
+          <div class="flex items-center gap-3 my-1">
+            <div class="flex-1 h-px bg-primary-border"></div>
+            <span class="text-[11px] font-bold text-primary">Unread messages</span>
+            <div class="flex-1 h-px bg-primary-border"></div>
+          </div>
+
+          <div class="self-end max-w-[70%] p-4 rounded-card bg-primary text-white">
+            <p class="text-[14px] font-medium">Yes! Remember σ₂ is compressive so it is -40 MPa. τ_max = (120 - (-40))/2 = 80 MPa.</p>
+            <span class="text-[11px] text-white/80 mt-1.5 block text-right">10:18 AM</span>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-card bg-surface border border-border flex items-center gap-2.5">
+          <button type="button" aria-label="Attach file" class="w-10 h-10 rounded-full bg-surface-muted flex items-center justify-center text-muted"><span class="material-symbols-outlined text-[20px]">attach_file</span></button>
+          <input type="text" placeholder="Message January 2026 Batch..." class="flex-1 min-h-[44px] px-4 rounded-full border border-border bg-surface-muted text-[14px] placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button type="button" class="min-h-[44px] px-5 rounded-full bg-primary hover:bg-primary-hover text-white text-[13px] font-semibold flex items-center gap-1.5">
+            <span>Send</span>
+            <span class="material-symbols-outlined text-[18px]">send</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Pinned Info -->
+    <aside aria-label="Pinned batch info" class="w-[270px] shrink-0 bg-surface border-l border-border p-5 flex flex-col gap-4">
+      <h2 class="text-[14px] font-bold text-ink">Pinned Info</h2>
+      <div class="p-4 rounded-card bg-primary-soft/60 border border-primary-border flex flex-col gap-2">
+        <span class="text-[11px] font-bold text-primary uppercase">Pinned Announcement</span>
+        <p class="text-[13px] font-semibold text-ink">GATE Civil Mock Test #5 opens tomorrow at 10:00 AM. Revise SFD/BMD &amp; Mohr&#39;s Circle.</p>
+      </div>
+      <div class="p-4 rounded-card bg-surface-muted border border-border flex flex-col gap-2">
+        <span class="text-[11px] font-bold text-muted uppercase">Shared Formula Sheet</span>
+        <p class="text-[13px] font-bold text-ink">SOM_Unit3_Formulas.pdf</p>
+        <span class="text-[11px] text-muted">Shared by Priya Nair</span>
+      </div>
+    </aside>
+  </div>
+
+
+</body></html>

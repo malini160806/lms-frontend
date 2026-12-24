@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch Chat — C3 One</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          borderRadius: { input: '12px', card: '20px', sheet: '28px' },
+          colors: {
+            primary: '#4F35DD', 'primary-soft': '#EEEAFF', 'primary-mid': '#E5DEFF', 'primary-end': '#D8CEFF', 'primary-border': '#D5C6FF',
+            background: '#F3F3F5', surface: '#FFFFFF', 'surface-muted': '#F7F7F9', border: '#E7E7EC', ink: '#0E0E1A', muted: '#6B6B7B', faint: '#A0A0AE',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle;}</style>
+</head>
+<body class="bg-background text-ink font-sans antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-gradient-to-b from-primary-soft via-primary-mid to-primary-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-5 pt-6 pb-4 flex items-center justify-between">
+      <div>
+        <p class="text-[12px] font-semibold text-primary">142 members · 1 room per batch</p>
+        <h1 class="text-[22px] font-extrabold tracking-tight text-ink">January Batch Chat</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" aria-label="Mute chat" class="w-10 h-10 rounded-full bg-surface border border-primary-border flex items-center justify-center text-ink"><span class="material-symbols-outlined text-[20px]">notifications_off</span></button>
+        <button type="button" aria-label="Members" class="w-10 h-10 rounded-full bg-surface border border-primary-border flex items-center justify-center text-ink"><span class="material-symbols-outlined text-[20px]">group</span></button>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface rounded-t-sheet border-t border-border px-5 pt-5 pb-36 flex flex-col gap-3">
+      <div class="self-start max-w-[82%] p-3.5 rounded-card bg-surface-muted border border-border">
+        <p class="text-[12px] font-bold text-primary">Priya Nair</p>
+        <p class="text-[14px] font-medium text-ink mt-0.5">Anyone solved Q18 on Mohr&#39;s circle from Mock Test #3?</p>
+        <span class="text-[11px] text-muted mt-1 block">10:14 AM</span>
+      </div>
+
+      <div class="flex items-center gap-2 my-1">
+        <div class="flex-1 h-px bg-primary-border"></div>
+        <span class="text-[11px] font-semibold text-primary">Unread messages</span>
+        <div class="flex-1 h-px bg-primary-border"></div>
+      </div>
+
+      <div class="self-end max-w-[82%] p-3.5 rounded-card bg-primary text-white">
+        <p class="text-[14px] font-medium">Yes! Remember σ₂ is compressive so it is -40 MPa. τ_max = (120 - (-40))/2 = 80 MPa.</p>
+        <span class="text-[11px] text-white/80 mt-1 block text-right">10:18 AM</span>
+      </div>
+    </main>
+
+    <!-- Composer + Bottom Tabs -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-border">
+      <div class="px-4 py-2.5 flex items-center gap-2 border-b border-border">
+        <button type="button" aria-label="Attach file" class="w-10 h-10 rounded-full bg-surface-muted flex items-center justify-center text-muted"><span class="material-symbols-outlined text-[20px]">attach_file</span></button>
+        <input type="text" placeholder="Message January Batch..." class="flex-1 min-h-[44px] px-3.5 rounded-full border border-border bg-surface-muted text-[14px] placeholder:text-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <button type="button" aria-label="Send message" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">send</span></button>
+      </div>
+      <nav aria-label="Main navigation" class="px-3 py-2 grid grid-cols-5 gap-1">
+        <a href="#home" class="min-h-[48px] rounded-full text-muted flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[20px]">home</span><span class="text-[11px] font-semibold">Home</span></a>
+        <a href="#study" class="min-h-[48px] rounded-full text-muted flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="text-[11px] font-semibold">Study</span></a>
+        <a href="#tests" class="min-h-[48px] rounded-full text-muted flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="text-[11px] font-semibold">Tests</span></a>
+        <a href="#chat" aria-current="page" class="min-h-[48px] rounded-full bg-primary-soft text-primary flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[20px]">forum</span><span class="text-[11px] font-semibold">Chat</span></a>
+        <a href="#profile" class="min-h-[48px] rounded-full text-muted flex flex-col items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[20px]">person</span><span class="text-[11px] font-semibold">Profile</span></a>
+      </nav>
+    </div>
+  </div>
+
+
+</body></html>

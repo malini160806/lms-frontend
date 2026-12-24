@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batch Chat — C3 One Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'review': '#7C3AED',
+        'on-review': '#FFFFFF',
+        'light-primary': '#1F4FD8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E3EAFF',
+        'light-on-primary-container': '#12162B',
+        'light-accent': '#F59E0B',
+        'light-on-accent': '#12162B',
+        'light-success': '#16A34A',
+        'light-on-success': '#272727',
+        'light-danger': '#DC2626',
+        'light-on-danger': '#FFFFFF',
+        'light-info': '#0284C7',
+        'light-on-info': '#131313',
+        'light-background': '#F7F8FC',
+        'light-on-background': '#12162B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#12162B',
+        'light-border': '#E2E5EF',
+        'light-text': '#12162B',
+        'light-text-muted': '#5B6180',
+        'dark-primary': '#7C9BFF',
+        'dark-on-primary': '#0F1220',
+        'dark-primary-container': '#1B2A5C',
+        'dark-on-primary-container': '#ECEEF8',
+        'dark-accent': '#FBBF24',
+        'dark-on-accent': '#0F1220',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#0F1220',
+        'dark-danger': '#F87171',
+        'dark-on-danger': '#0F1220',
+        'dark-info': '#38BDF8',
+        'dark-on-info': '#0F1220',
+        'dark-background': '#0F1220',
+        'dark-on-background': '#ECEEF8',
+        'dark-surface': '#181C2F',
+        'dark-on-surface': '#ECEEF8',
+        'dark-border': '#2A2F47',
+        'dark-text': '#ECEEF8',
+        'dark-text-muted': '#9AA0BD',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'input': '8px',
+        'chip': '8px',
+        'card': '12px',
+        'sheet': '16px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'screen-mobile': '16px',
+        'screen-web': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'heading': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'heading': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'mono-sm': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'surface-exit': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}[hidden]{display:none!important;}</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-screen-mobile pt-lg pb-md flex items-center justify-between gap-sm bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="min-w-0">
+        <h1 data-design-text-token="title" class="font-title text-title truncate">January Batch Chat</h1>
+        <p data-design-text-token="caption" class="font-caption text-caption text-light-text-muted">184 batchmates · 1 group room</p>
+      </div>
+      <div class="flex items-center gap-xs shrink-0">
+        <button id="mute-btn" type="button" aria-label="Mute notifications" class="min-w-[48px] min-h-[48px] flex items-center justify-center rounded border border-light-border dark:border-dark-border"><span class="material-symbols-outlined text-[20px]">notifications_active</span></button>
+        <button id="members-btn" type="button" aria-label="Batch members" class="min-w-[48px] min-h-[48px] flex items-center justify-center rounded border border-light-border dark:border-dark-border"><span class="material-symbols-outlined text-[20px]">group</span></button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-screen-mobile py-md flex flex-col gap-md">
+      <!-- Other's Message with PDF Attachment -->
+      <div class="max-w-[85%] self-start bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-md flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-md">
+          <span class="font-caption text-caption text-light-primary">Priya Nair</span>
+          <span class="font-caption text-caption text-light-text-muted">09:14 AM</span>
+        </div>
+        <p class="font-body text-body-sm">Shared my handwritten Mohr&#39;s circle shortcut sheet for Unit 2.</p>
+        <div class="px-sm py-xs rounded bg-light-background dark:bg-dark-background border border-light-border flex items-center gap-xs font-caption text-caption">
+          <span class="material-symbols-outlined text-[16px] text-light-danger" aria-hidden="true">picture_as_pdf</span>
+          <span>Mohr_Circle_Notes.pdf</span>
+        </div>
+      </div>
+
+      <!-- Unread Divider -->
+      <div class="flex items-center gap-sm my-xs">
+        <div class="flex-1 h-px bg-light-primary/40"></div>
+        <span class="font-caption text-caption text-light-primary">3 unread messages</span>
+        <div class="flex-1 h-px bg-light-primary/40"></div>
+      </div>
+
+      <!-- Other's Message with Reply Preview -->
+      <div class="max-w-[85%] self-start bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-card p-md flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-md">
+          <span class="font-caption text-caption text-light-primary">Rohan Kulkarni</span>
+          <button type="button" aria-label="Report message" class="text-light-text-muted hover:text-light-danger"><span class="material-symbols-outlined text-[16px]">flag</span></button>
+        </div>
+        <div class="p-xs rounded bg-light-background dark:bg-dark-background border-l-2 border-light-primary text-light-text-muted font-caption text-caption">
+          Priya: Shared my handwritten Mohr&#39;s circle shortcut...
+        </div>
+        <p class="font-body text-body-sm">Thanks Priya! Does anyone have the sign convention for clockwise shear?</p>
+      </div>
+
+      <!-- Own Message -->
+      <div class="max-w-[85%] self-end bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded-card p-md flex flex-col gap-xs">
+        <p class="font-body text-body-sm">Yes—clockwise shear on a vertical face is plotted above the σ-axis in standard GATE convention.</p>
+        <span class="font-caption text-caption opacity-80 self-end">09:22 AM</span>
+      </div>
+    </main>
+
+    <!-- Composer + Bottom Tabs -->
+    <div class="sticky bottom-0 z-20 bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border">
+      <form class="px-screen-mobile py-sm flex items-center gap-xs border-b border-light-border dark:border-dark-border">
+        <button type="button" aria-label="Attach image or PDF" class="min-w-[48px] min-h-[48px] flex items-center justify-center rounded text-light-text-muted"><span class="material-symbols-outlined text-[22px]">attach_file</span></button>
+        <input type="text" placeholder="Message January Batch…" class="flex-1 min-h-[44px] px-md rounded-full border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background font-body text-body-sm">
+        <button type="button" aria-label="Send message" class="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full bg-light-primary text-light-on-primary"><span class="material-symbols-outlined text-[20px]">send</span></button>
+      </form>
+      <nav aria-label="Primary" class="px-sm py-xs">
+        <ul class="grid grid-cols-5 items-center">
+          <li><a href="#home" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span><span class="font-caption text-caption">Home</span></a></li>
+          <li><a href="#study" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span><span class="font-caption text-caption">Study</span></a></li>
+          <li><a href="#tests" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span><span class="font-caption text-caption">Tests</span></a></li>
+          <li><a href="#chat" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-primary dark:text-dark-primary"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:&#39;FILL&#39; 1;" aria-hidden="true">chat_bubble</span><span class="font-caption text-caption">Chat</span></a></li>
+          <li><a href="#profile" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-text-muted"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span><span class="font-caption text-caption">Profile</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+
+</body></html>
