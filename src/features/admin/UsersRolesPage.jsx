@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react'
 import { toast } from 'react-toastify'
 import { Search, Trash2 } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { Pagination } from '@/components/ui/Pagination'
 import { useAdminStore } from '@/store/adminStore'
 import { permissionModules, permissionActions } from '@/data/mock/admin'
+import { usePagination } from '@/utils/usePagination'
 import { cn } from '@/utils/cn'
 
 const ROLES = ['STUDENT', 'EMPLOYEE', 'ADMIN']
@@ -26,6 +28,7 @@ export default function UsersRolesPage() {
   }, [users, search, roleFilter, statusFilter])
 
   const selected = users.find((u) => u.id === selectedId)
+  const { pageItems, ...pagination } = usePagination(filtered, 10)
 
   return (
     <div className="stack stack-lg">
@@ -48,12 +51,13 @@ export default function UsersRolesPage() {
       </div>
 
       <div className="card">
+        <div className="table-scroll">
         <table className="data-table">
           <thead>
             <tr><th>User</th><th>Role</th><th>Batch</th><th>Status</th><th></th></tr>
           </thead>
           <tbody>
-            {filtered.map((u) => (
+            {pageItems.map((u) => (
               <tr key={u.id} className="card-interactive" style={{ cursor: 'pointer' }} onClick={() => setSelectedId(u.id)}>
                 <td>
                   <div className="table-user-cell">
@@ -90,12 +94,18 @@ export default function UsersRolesPage() {
             ))}
           </tbody>
         </table>
+        </div>
+        <Pagination
+          {...pagination}
+          onPageChange={pagination.setPage}
+          onPageSizeChange={pagination.setPageSize}
+        />
       </div>
 
       {selected && (
         <div className="card stack stack-md">
           <h2 className="heading-sm">Permissions matrix — {selected.name} ({selected.role})</h2>
-          <div style={{ overflowX: 'auto' }}>
+          <div className="table-scroll">
             <table className="data-table">
               <thead>
                 <tr>

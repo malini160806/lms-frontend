@@ -2,12 +2,15 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { Trash2, UserX, CheckCircle2 } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { Pagination } from '@/components/ui/Pagination'
 import { useChatStore } from '@/store/chatStore'
 import { Button } from '@/components/ui/Button'
+import { usePagination } from '@/utils/usePagination'
 
 export default function ChatModerationPage() {
   const { messages, reports, removeMessage, removeMember, resolveReport } = useChatStore()
   const [confirmAction, setConfirmAction] = useState(null) // { type: 'message'|'member', id, label }
+  const { pageItems, ...pagination } = usePagination(reports, 10)
 
   function runConfirmed() {
     if (confirmAction.type === 'message') removeMessage(confirmAction.id)
@@ -23,10 +26,11 @@ export default function ChatModerationPage() {
       <AdminTopbar title="Chat Moderation" subtitle={`${openReports.length} open reports`} />
 
       <div className="card">
+        <div className="table-scroll">
         <table className="data-table">
           <thead><tr><th>Reported by</th><th>Message</th><th>Reason</th><th>Status</th><th></th></tr></thead>
           <tbody>
-            {reports.map((r) => {
+            {pageItems.map((r) => {
               const message = messages.find((m) => m.id === r.messageId)
               return (
                 <tr key={r.id}>
@@ -60,6 +64,8 @@ export default function ChatModerationPage() {
             })}
           </tbody>
         </table>
+        </div>
+        <Pagination {...pagination} onPageChange={pagination.setPage} onPageSizeChange={pagination.setPageSize} />
       </div>
 
       {confirmAction && (

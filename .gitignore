@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 .visual-audit
+.admin-layout-audit
 
 # Editor directories and files
 .vscode/*

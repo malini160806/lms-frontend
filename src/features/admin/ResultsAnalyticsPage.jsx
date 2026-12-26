@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react'
 import { toast } from 'react-toastify'
 import { Download } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { Pagination } from '@/components/ui/Pagination'
 import { tests } from '@/data/mock/tests'
 import { generateAttempts, generateQuestionAccuracy, generateTestSummary } from '@/data/mock/resultsAnalytics'
 import { Button } from '@/components/ui/Button'
+import { usePagination } from '@/utils/usePagination'
 
 export default function ResultsAnalyticsPage() {
   const completedTests = tests.filter((t) => t.status === 'completed')
@@ -18,6 +20,8 @@ export default function ResultsAnalyticsPage() {
   const accuracyData = useMemo(() => generateQuestionAccuracy(testId), [testId])
   const summary = useMemo(() => generateTestSummary(testId), [testId])
   const visibleAttempts = attempts.filter((a) => a.studentName.toLowerCase().includes(search.toLowerCase()))
+  const { pageItems: accuracyPage, ...accuracyPagination } = usePagination(accuracyData, 10)
+  const { pageItems: attemptsPage, ...attemptsPagination } = usePagination(visibleAttempts, 10)
 
   function confirmVoid() {
     if (!voidReason.trim()) return
@@ -85,10 +89,11 @@ export default function ResultsAnalyticsPage() {
       <div className="admin-results-grid">
         <div className="card stack stack-md">
           <h2 className="heading-sm">Question-wise accuracy</h2>
+          <div className="table-scroll">
           <table className="data-table">
             <thead><tr><th>Q#</th><th>Topic</th><th>Accuracy</th></tr></thead>
             <tbody>
-              {accuracyData.map((q) => (
+              {accuracyPage.map((q) => (
                 <tr key={q.question}>
                   <td className="text-mono">{q.question}</td>
                   <td>{q.topic}</td>
@@ -101,6 +106,8 @@ export default function ResultsAnalyticsPage() {
               ))}
             </tbody>
           </table>
+          </div>
+          <Pagination {...accuracyPagination} onPageChange={accuracyPagination.setPage} onPageSizeChange={accuracyPagination.setPageSize} />
         </div>
 
         <div className="card stack stack-md">
@@ -114,10 +121,11 @@ export default function ResultsAnalyticsPage() {
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
+          <div className="table-scroll">
           <table className="data-table">
             <thead><tr><th>Student</th><th>Score</th><th>Status</th><th></th></tr></thead>
             <tbody>
-              {visibleAttempts.map((a) => {
+              {attemptsPage.map((a) => {
                 const isVoided = voidedIds.includes(a.id) || a.voidReason
                 return (
                   <tr key={a.id}>
@@ -141,6 +149,8 @@ export default function ResultsAnalyticsPage() {
               })}
             </tbody>
           </table>
+          </div>
+          <Pagination {...attemptsPagination} onPageChange={attemptsPagination.setPage} onPageSizeChange={attemptsPagination.setPageSize} />
         </div>
       </div>
 

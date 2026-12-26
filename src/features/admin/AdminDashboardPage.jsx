@@ -27,6 +27,7 @@ export default function AdminDashboardPage() {
 
       <div className="card">
         <h2 className="heading-sm" style={{ marginBottom: 'var(--space-4)' }}>Active batches</h2>
+        <div className="table-scroll">
         <table className="data-table">
           <thead>
             <tr>
@@ -49,6 +50,7 @@ export default function AdminDashboardPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   )

@@ -1,13 +1,12 @@
 import { useState } from 'react'
-import { Eye, EyeOff, Lock } from 'lucide-react'
+import { Eye, EyeOff } from 'lucide-react'
 import { cn } from '@/utils/cn'
 
 export function PasswordInput({ className, hasError, ...props }) {
   const [visible, setVisible] = useState(false)
 
   return (
-    <div className="input-group">
-      <Lock className="input-group__icon" size={18} strokeWidth={1.75} />
+    <div className="input-group input-group--no-leading-icon">
       <input
         type={visible ? 'text' : 'password'}
         className={cn('input', hasError && 'has-error', className)}

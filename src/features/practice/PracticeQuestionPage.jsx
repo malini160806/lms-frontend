@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Bookmark, Flag, ChevronRight, CheckCircle2, XCircle, ArrowLeft } from 'lucide-react'
 import { getQuestionsByTopic, isAnswerCorrect } from '@/data/mock/questions'
+import { QUESTION_TYPE_ORDER, QUESTION_TYPE_LABELS } from '@/constants/questionTypes'
 import { getAllTopics } from '@/data/mock/subjects'
 import { useBookmarkStore } from '@/store/bookmarkStore'
 import { usePracticeStore } from '@/store/practiceStore'
@@ -185,6 +186,18 @@ export default function PracticeQuestionPage() {
             </button>
           </div>
           <h1 className="heading-sm">Practice &middot; {topic?.name}</h1>
+          <div role="tablist" aria-label="Question type" className="segmented-control practice-qtype-toggle">
+            {QUESTION_TYPE_ORDER.map((type) => (
+              <span
+                key={type}
+                role="tab"
+                aria-selected={type === question.type}
+                className={cn('segmented-control__option', type === question.type && 'is-active')}
+              >
+                {QUESTION_TYPE_LABELS[type]}
+              </span>
+            ))}
+          </div>
         </header>
         <main className="practice-mobile__sheet">{questionCard}</main>
         <footer className="practice-mobile__footer">{checkOrNextBar}</footer>

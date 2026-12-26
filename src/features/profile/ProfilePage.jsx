@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'react-toastify'
-import { Flame, Award, LogOut, Moon, Sun, Monitor, KeyRound, Star } from 'lucide-react'
+import { Flame, Award, LogOut, Moon, Sun, Monitor, KeyRound, Star, Pencil } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { useUiStore } from '@/store/uiStore'
 import { useFeedbackStore } from '@/store/feedbackStore'
@@ -61,7 +61,65 @@ export default function ProfilePage() {
           <h1 className="heading-lg">{user?.name}</h1>
           <p className="text-secondary">{course?.name} · {batch?.name}</p>
         </div>
-        <Button variant="secondary" onClick={() => toast.info('Profile editing is a demo-only control.')}>Edit profile</Button>
+        <span className="chip chip--streak">
+          <Flame size={14} strokeWidth={1.75} className="text-warning" /> {user?.studyStreak ?? 0}d streak
+        </span>
+      </div>
+
+      <div className="profile-top-grid">
+      <div className="card stack stack-md">
+        <h2 className="heading-sm">Topic mastery map</h2>
+        <div className="mastery-grid">
+          {subjectProgress.slice(0, 4).map((s) => (
+            <div key={s.subjectId} className={cn('mastery-tile', s.percent >= 80 && 'mastery-tile--mastered')}>
+              <span className="text-secondary">{s.name}</span>
+              <span className="text-body" style={{ fontWeight: 700 }}>
+                {s.percent >= 80 ? 'Mastered' : `${s.percent}%`}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="card stack stack-md">
+        <h2 className="heading-sm">Send feedback</h2>
+        <form className="stack stack-md" onSubmit={handleSubmit(onSubmitFeedback)} noValidate>
+          <FormField label="Category" error={errors.category?.message}>
+            <select className="select" {...register('category')}>
+              <option value="">Select category</option>
+              {FEEDBACK_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </FormField>
+
+          <FormField label="Rating" error={errors.rating?.message}>
+            <div className="row row-gap-sm">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  className="btn btn-icon btn-ghost"
+                  onClick={() => { setRating(n); setValue('rating', n, { shouldValidate: true }) }}
+                >
+                  <Star size={20} fill={n <= rating ? 'currentColor' : 'none'} className={n <= rating ? 'text-warning' : 'text-secondary'} />
+                </button>
+              ))}
+            </div>
+          </FormField>
+
+          <FormField label="Platform" error={errors.platform?.message}>
+            <div className="row row-gap-sm">
+              <label className="checkbox-row"><input type="radio" value="web" {...register('platform')} /> Web</label>
+              <label className="checkbox-row"><input type="radio" value="mobile" {...register('platform')} /> Mobile</label>
+            </div>
+          </FormField>
+
+          <FormField label="Message" error={errors.message?.message}>
+            <textarea className="textarea" placeholder="Tell us what's working well or what could be better…" {...register('message')} />
+          </FormField>
+
+          <Button type="submit">Submit feedback</Button>
+        </form>
+      </div>
       </div>
 
       <div className="profile-stat-grid">
@@ -121,51 +179,17 @@ export default function ProfilePage() {
           </Button>
         </div>
         <div className="row-between row-wrap">
+          <span className="text-body">Profile</span>
+          <Button variant="secondary" size="sm" onClick={() => toast.info('Profile editing is a demo-only control.')}>
+            <Pencil size={14} /> Edit profile
+          </Button>
+        </div>
+        <div className="row-between row-wrap">
           <span className="text-body">Session</span>
           <Button variant="danger" size="sm" onClick={handleLogout}>
             <LogOut size={14} /> Logout
           </Button>
         </div>
-      </div>
-
-      <div className="card stack stack-md">
-        <h2 className="heading-sm">Send feedback</h2>
-        <form className="stack stack-md" onSubmit={handleSubmit(onSubmitFeedback)} noValidate>
-          <FormField label="Category" error={errors.category?.message}>
-            <select className="select" {...register('category')}>
-              <option value="">Select category</option>
-              {FEEDBACK_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
-          </FormField>
-
-          <FormField label="Rating" error={errors.rating?.message}>
-            <div className="row row-gap-sm">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  className="btn btn-icon btn-ghost"
-                  onClick={() => { setRating(n); setValue('rating', n, { shouldValidate: true }) }}
-                >
-                  <Star size={20} fill={n <= rating ? 'currentColor' : 'none'} className={n <= rating ? 'text-warning' : 'text-secondary'} />
-                </button>
-              ))}
-            </div>
-          </FormField>
-
-          <FormField label="Platform" error={errors.platform?.message}>
-            <div className="row row-gap-sm">
-              <label className="checkbox-row"><input type="radio" value="web" {...register('platform')} /> Web</label>
-              <label className="checkbox-row"><input type="radio" value="mobile" {...register('platform')} /> Mobile</label>
-            </div>
-          </FormField>
-
-          <FormField label="Message" error={errors.message?.message}>
-            <textarea className="textarea" placeholder="Tell us what's working well or what could be better…" {...register('message')} />
-          </FormField>
-
-          <Button type="submit">Submit feedback</Button>
-        </form>
       </div>
     </div>
   )

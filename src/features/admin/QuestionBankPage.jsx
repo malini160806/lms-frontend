@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react'
 import { toast } from 'react-toastify'
 import { Copy, Trash2, History } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { Pagination } from '@/components/ui/Pagination'
 import { useQuestionBankStore } from '@/store/questionBankStore'
 import { auditLogs } from '@/data/mock/admin'
 import { Button } from '@/components/ui/Button'
+import { usePagination } from '@/utils/usePagination'
 import { cn } from '@/utils/cn'
 
 const DIFFICULTIES = ['easy', 'medium', 'hard']
@@ -28,6 +30,7 @@ export default function QuestionBankPage() {
   }, [bank, difficultyFilter, statusFilter, publishedFilter])
 
   const selected = bank.find((q) => q.id === selectedId)
+  const { pageItems, ...pagination } = usePagination(filtered, 10)
 
   return (
     <div className="stack stack-lg">
@@ -50,12 +53,13 @@ export default function QuestionBankPage() {
       </div>
 
       <div className="card">
+        <div className="table-scroll">
         <table className="data-table">
           <thead>
             <tr><th>Question</th><th>Type</th><th>Difficulty</th><th>Status</th><th>Published</th><th></th></tr>
           </thead>
           <tbody>
-            {filtered.map((q) => (
+            {pageItems.map((q) => (
               <tr key={q.id} className="card-interactive" style={{ cursor: 'pointer' }} onClick={() => setSelectedId(q.id)}>
                 <td style={{ maxWidth: 420 }}>{q.text.slice(0, 70)}{q.text.length > 70 ? '…' : ''}</td>
                 <td>{q.type.toUpperCase()}</td>
@@ -72,6 +76,12 @@ export default function QuestionBankPage() {
             ))}
           </tbody>
         </table>
+        </div>
+        <Pagination
+          {...pagination}
+          onPageChange={pagination.setPage}
+          onPageSizeChange={pagination.setPageSize}
+        />
       </div>
 
       {selected && (

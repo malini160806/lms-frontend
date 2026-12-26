@@ -13,9 +13,14 @@ import {
   BarChart3,
   MessageSquareWarning,
   MessagesSquare,
+  PanelLeftClose,
+  PanelLeftOpen,
+  LogOut,
 } from 'lucide-react'
 import { cn } from '@/utils/cn'
 import { BrandLogo } from '@/components/common/BrandLogo'
+import { useUiStore } from '@/store/uiStore'
+import { useAuthStore } from '@/store/authStore'
 
 const ITEMS = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -33,20 +38,44 @@ const ITEMS = [
   { to: '/admin/chat', label: 'Chat', icon: MessagesSquare },
 ]
 
-export function AdminSidebar() {
+export function AdminSidebar({ onNavigate }) {
+  const isCollapsed = useUiStore((s) => s.isAdminSidebarCollapsed)
+  const toggleCollapsed = useUiStore((s) => s.toggleAdminSidebarCollapsed)
+  const user = useAuthStore((s) => s.user)
+  const logout = useAuthStore((s) => s.logout)
+
   return (
     <aside className="admin-sidebar">
       <div className="admin-sidebar__brand">
-        <BrandLogo />
+        <BrandLogo withText={!isCollapsed} />
       </div>
       <nav className="admin-sidebar__nav">
         {ITEMS.map(({ to, label, icon: Icon }) => (
-          <NavLink key={to} to={to} className={({ isActive }) => cn('admin-sidebar__link', isActive && 'is-active')}>
+          <NavLink
+            key={to}
+            to={to}
+            onClick={onNavigate}
+            className={({ isActive }) => cn('admin-sidebar__link', isActive && 'is-active')}
+          >
             <Icon size={18} strokeWidth={1.75} />
-            {label}
+            <span>{label}</span>
           </NavLink>
         ))}
       </nav>
+      <div className="admin-sidebar__footer">
+        <button type="button" className="btn btn-ghost btn-full" onClick={logout} aria-label="Log out">
+          <LogOut size={16} strokeWidth={1.75} /> <span>{user?.name ? `Log out (${user.name.split(' ')[0]})` : 'Log out'}</span>
+        </button>
+        <button
+          type="button"
+          className="admin-sidebar__collapse-btn"
+          onClick={toggleCollapsed}
+          aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        >
+          {isCollapsed ? <PanelLeftOpen size={16} strokeWidth={1.75} /> : <PanelLeftClose size={16} strokeWidth={1.75} />}
+          <span>Collapse</span>
+        </button>
+      </div>
     </aside>
   )
 }

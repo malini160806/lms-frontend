@@ -8,6 +8,13 @@ export const useAuthStore = create(
       user: null,
       isAuthenticated: false,
       hasCompletedProfile: false,
+      // zustand/persist rehydrates from localStorage asynchronously, so on a
+      // hard page load the store briefly holds its initial (logged-out)
+      // state before the persisted session loads. Routes must wait for this
+      // flag before deciding to redirect, or a page refresh while logged in
+      // incorrectly bounces to /login.
+      hasHydrated: false,
+      setHasHydrated: (value) => set({ hasHydrated: value }),
 
       login: (user) =>
         set({
@@ -44,6 +51,9 @@ export const useAuthStore = create(
         isAuthenticated: state.isAuthenticated,
         hasCompletedProfile: state.hasCompletedProfile,
       }),
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true)
+      },
     },
   ),
 )

@@ -5,6 +5,7 @@ import { ArrowLeft, Upload, FileCheck2, MessageSquareText } from 'lucide-react'
 import { assignments } from '@/data/mock/lectures'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/utils/cn'
+import { formatShortDate } from '@/utils/time'
 
 const STATUS_LABEL = { pending: 'Pending', submitted: 'Submitted', reviewed: 'Reviewed', resubmit: 'Resubmit' }
 const STATUS_CLASS = { pending: 'status-badge--warning', submitted: 'status-badge--info', reviewed: 'status-badge--success', resubmit: 'status-badge--danger' }
@@ -47,7 +48,7 @@ export default function AssignmentsPage() {
       <div className="card stack stack-md">
         <span className="text-caption">Description</span>
         <p className="text-secondary">{assignment.description}</p>
-        <span className="text-secondary">Due {assignment.dueDate}</span>
+        <span className="text-secondary">Due {formatShortDate(assignment.dueDate)}</span>
       </div>
 
       <div className="card stack stack-md">

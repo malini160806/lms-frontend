@@ -190,6 +190,10 @@ async function main() {
         if (pwFields[0]) await pwFields[0].fill('Student@123')
         if (pwFields[1]) await pwFields[1].fill('Student@123')
         await page.locator('button[type="submit"]:visible').first().click()
+        // The mock signupRequest has its own ~600ms artificial delay (a
+        // setTimeout, invisible to Playwright's networkidle detection), so
+        // wait for the actual client-side redirect rather than racing it.
+        await page.waitForURL(/\/onboarding$/, { timeout: 10000 })
         await page.waitForLoadState('networkidle')
       } else {
         const ctx = await getContext(authKey === 'none' ? 'none' : authKey)

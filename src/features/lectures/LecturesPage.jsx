@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { PlayCircle, CheckCircle2, Play, UploadCloud } from 'lucide-react'
+import { ArrowLeft, PlayCircle, CheckCircle2, Play, UploadCloud, FileText, Download } from 'lucide-react'
 import { lectureModules, assignments } from '@/data/mock/lectures'
+import { formatShortDate } from '@/utils/time'
 import { cn } from '@/utils/cn'
 
 const STATUS_LABEL = { pending: 'Pending', submitted: 'Submitted', reviewed: 'Reviewed', resubmit: 'Resubmit' }
@@ -9,12 +10,118 @@ const STATUS_CLASS = { pending: 'status-badge--warning', submitted: 'status-badg
 
 export default function LecturesPage() {
   const [selectedId, setSelectedId] = useState(lectureModules[0].lectures[0].id)
+  const [mobileView, setMobileView] = useState('detail')
   const allLectures = lectureModules.flatMap((m) => m.lectures)
   const selected = allLectures.find((l) => l.id === selectedId)
+  const selectedModule = lectureModules.find((m) => m.lectures.some((l) => l.id === selectedId))
   const relatedAssignment = assignments.find((a) => a.lectureId === selected?.id)
 
+  function openLecture(id) {
+    setSelectedId(id)
+    setMobileView('detail')
+  }
+
   return (
-    <div className="stack stack-lg">
+    <>
+      {/* ---------- MOBILE (flat single-lecture detail, matching the reference;
+          the list below is an inferred screen - the export has no separate
+          "pick a lecture" screen for this feature) ---------- */}
+      <div className="lectures-mobile mobile-only">
+        {mobileView === 'list' ? (
+          <>
+            <div className="lectures-mobile__hero">
+              <h1 className="heading-md">Lectures &amp; Assignments</h1>
+            </div>
+            <div className="lectures-mobile__sheet">
+              {lectureModules.map((module) => (
+                <div key={module.id}>
+                  <span className="text-caption">{module.name}</span>
+                  <div className="stack stack-sm" style={{ marginTop: 'var(--space-2)' }}>
+                    {module.lectures.map((lec) => (
+                      <button key={lec.id} className="lecture-row" onClick={() => openLecture(lec.id)}>
+                        <div className="icon-tile icon-tile--video" style={{ width: 32, height: 32 }}>
+                          <PlayCircle size={16} strokeWidth={1.75} />
+                        </div>
+                        <div style={{ flex: 1 }}>
+                          <div className="text-body">{lec.title}</div>
+                          <div className="text-secondary">{lec.durationMinutes} min</div>
+                        </div>
+                        {lec.completed && <CheckCircle2 size={16} className="text-success" />}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="lectures-mobile__hero">
+              <button type="button" className="btn btn-icon btn-secondary" aria-label="Back" onClick={() => setMobileView('list')}>
+                <ArrowLeft size={20} strokeWidth={1.75} />
+              </button>
+              <div>
+                <h1 className="heading-sm">Lectures &amp; Assignments</h1>
+                <p className="text-caption text-caption--plain text-caption--primary">{selectedModule?.name}</p>
+              </div>
+            </div>
+            <div className="lectures-mobile__sheet">
+              <div className="lecture-resource-row">
+                <div className="row row-gap-md">
+                  <div className="icon-tile icon-tile--video">
+                    <Play size={20} strokeWidth={1.75} />
+                  </div>
+                  <div>
+                    <div className="text-body" style={{ fontWeight: 700 }}>{selected?.title}</div>
+                    <div className="text-secondary">Video · {selected?.durationMinutes} mins</div>
+                  </div>
+                </div>
+                {selected?.completed && <span className="status-badge status-badge--success">Watched</span>}
+              </div>
+
+              {selectedModule?.handout && (
+                <div className="lecture-resource-row">
+                  <div className="row row-gap-md">
+                    <div className="icon-tile icon-tile--notes">
+                      <FileText size={20} strokeWidth={1.75} />
+                    </div>
+                    <div>
+                      <div className="text-body" style={{ fontWeight: 700 }}>{selectedModule.handout.title}</div>
+                      <div className="text-secondary">PDF · {selectedModule.handout.sizeLabel}</div>
+                    </div>
+                  </div>
+                  <Download size={20} className="text-secondary" />
+                </div>
+              )}
+
+              {relatedAssignment && (
+                <div className="lecture-assignment-card">
+                  <div className="row-between">
+                    <span className={cn('status-badge', STATUS_CLASS[relatedAssignment.status])}>
+                      {STATUS_LABEL[relatedAssignment.status]}
+                    </span>
+                    <span className="text-secondary">Due {formatShortDate(relatedAssignment.dueDate)}</span>
+                  </div>
+                  <div>
+                    <h2 className="heading-sm">{relatedAssignment.title}</h2>
+                    {relatedAssignment.feedback && (
+                      <p className="text-secondary" style={{ marginTop: 'var(--space-1)' }}>
+                        Feedback: &ldquo;{relatedAssignment.feedback}&rdquo;
+                      </p>
+                    )}
+                  </div>
+                  <Link to={`/app/lectures/${selected.id}/assignment`} className="btn btn-primary btn-full">
+                    {relatedAssignment.status === 'pending' ? 'Upload assignment' : 'Upload new submission'}
+                  </Link>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* ---------- LAPTOP ---------- */}
+      <div className="laptop-only stack stack-lg">
       <h1 className="heading-lg">Lectures &amp; Assignments</h1>
 
       <div className="lectures-layout">
@@ -76,7 +183,7 @@ export default function LecturesPage() {
                   <UploadCloud size={20} strokeWidth={1.75} />
                   <div>
                     <div className="text-body">Drop your PDF solution here or browse</div>
-                    <div className="text-secondary">Due {relatedAssignment.dueDate}</div>
+                    <div className="text-secondary">Due {formatShortDate(relatedAssignment.dueDate)}</div>
                   </div>
                 </div>
                 <span className="btn btn-primary btn-full">Upload assignment</span>
@@ -92,12 +199,13 @@ export default function LecturesPage() {
           <Link key={a.id} to={`/app/lectures/${a.lectureId}/assignment`} className="row-between assignment-row">
             <div>
               <div className="text-body" style={{ fontWeight: 700 }}>{a.title}</div>
-              <div className="text-secondary">Due {a.dueDate}</div>
+              <div className="text-secondary">Due {formatShortDate(a.dueDate)}</div>
             </div>
             <span className={cn('status-badge', STATUS_CLASS[a.status])}>{STATUS_LABEL[a.status]}</span>
           </Link>
         ))}
       </div>
-    </div>
+      </div>
+    </>
   )
 }

@@ -12,6 +12,21 @@ import { cn } from '@/utils/cn'
 const FONT_STEPS = [14, 16, 18, 20]
 const FONT_LABELS = ['S', 'M', 'L', 'XL']
 
+// Groups a flat content-block array into sub-sections at each 'heading' block,
+// so mobile can show them as the reference's "1. Sign Convention / 2. Point
+// Load / 3. UDL" pill tabs (one section visible at a time) without requiring
+// a content-model change - the heading blocks already mark section starts.
+function splitIntoSections(blocks) {
+  const sections = []
+  for (const block of blocks) {
+    if (block.type === 'heading' || sections.length === 0) {
+      sections.push({ title: block.type === 'heading' ? block.text : 'Overview', blocks: [] })
+    }
+    sections[sections.length - 1].blocks.push(block)
+  }
+  return sections
+}
+
 export default function NotesReaderPage() {
   const { subjectId, topicId } = useParams()
   const navigate = useNavigate()
@@ -20,7 +35,16 @@ export default function NotesReaderPage() {
   const [fontStep, setFontStep] = useState(1)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [done, setDone] = useState(false)
+  const [activeSection, setActiveSection] = useState(0)
+  const [sectionsTopicId, setSectionsTopicId] = useState(topicId)
   const { isNoteBookmarked, toggleNote } = useBookmarkStore()
+
+  const sections = useMemo(() => splitIntoSections(blocks), [blocks])
+
+  if (sectionsTopicId !== topicId) {
+    setSectionsTopicId(topicId)
+    setActiveSection(0)
+  }
 
   const flatTopics = useMemo(
     () => subject?.units.flatMap((u) => u.topics.map((t) => ({ ...t, unitName: u.name }))) ?? [],
@@ -118,7 +142,23 @@ export default function NotesReaderPage() {
             <h1 className="heading-sm">{currentTopic?.name}</h1>
           </div>
         </header>
-        <main className="reader-mobile__sheet">{article}</main>
+        <main className="reader-mobile__sheet" style={{ fontSize: `${FONT_STEPS[fontStep]}px` }}>
+          {sections.length > 1 && (
+            <div className="pill-tab-row">
+              {sections.map((section, i) => (
+                <button
+                  key={section.title}
+                  type="button"
+                  className={cn('pill-tab', i === activeSection && 'is-active')}
+                  onClick={() => setActiveSection(i)}
+                >
+                  {i + 1}. {section.title}
+                </button>
+              ))}
+            </div>
+          )}
+          <ContentBlockRenderer blocks={sections[activeSection]?.blocks ?? blocks} />
+        </main>
         <footer className="reader-mobile__footer">
           <button className="btn btn-secondary" onClick={() => toast.info('A tutor will respond to your doubt within 24 hours.')}>
             <MessageCircleQuestion size={16} strokeWidth={1.75} /> Doubt

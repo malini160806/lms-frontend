@@ -86,6 +86,10 @@ export const tests = [
       totalStudents: 25,
       accuracy: 81.8,
       timeTakenMinutes: 38,
+      sectionBreakdown: [
+        { name: 'Civil Engineering', scored: 14, max: 18 },
+        { name: 'General Aptitude', scored: 3, max: 3 },
+      ],
     },
   },
   {
@@ -110,6 +114,10 @@ export const tests = [
       totalStudents: 24,
       accuracy: 63.6,
       timeTakenMinutes: 42,
+      sectionBreakdown: [
+        { name: 'Civil Engineering', scored: 12, max: 18 },
+        { name: 'General Aptitude', scored: 2, max: 3 },
+      ],
     },
   },
 ]

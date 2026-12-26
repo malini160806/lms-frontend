@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Bell, Flame, Zap, BookOpen, FileClock, ChevronRight, ListChecks, Dumbbell, ClipboardList, Video, Bookmark, MessageCircle } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
+import { useNotificationStore } from '@/store/notificationStore'
 import { ProgressRing } from '@/components/cards/ProgressRing'
 import {
   dailyChallenge,
@@ -11,6 +12,7 @@ import {
   mainTopicMastery,
 } from '@/data/mock/dashboard'
 import { getBatchById, getCourseById } from '@/data/mock/courses'
+import { formatCountdownShort, formatCountdownClock } from '@/utils/time'
 
 const QUICK_ACCESS = [
   { to: '/app/syllabus', label: 'Syllabus', icon: ListChecks, tile: 'folder' },
@@ -18,7 +20,7 @@ const QUICK_ACCESS = [
   { to: '/app/tests', label: 'Tests', icon: ClipboardList, tile: 'test' },
   { to: '/app/lectures', label: 'Lectures', icon: Video, tile: 'video' },
   { to: '/app/bookmarks', label: 'Bookmarks', icon: Bookmark, tile: 'notes' },
-  { to: '/app/chat', label: 'Chat', icon: MessageCircle, tile: 'chat' },
+  { to: '/app/chat', label: 'Batch Chat', icon: MessageCircle, tile: 'chat' },
 ]
 
 function greeting() {
@@ -30,6 +32,7 @@ function greeting() {
 
 export default function HomePage() {
   const user = useAuthStore((s) => s.user)
+  const unreadNotifications = useNotificationStore((s) => s.getUnreadCount())
   const batch = getBatchById(user?.batchId)
   const course = getCourseById(user?.courseId)
   const firstName = user?.name?.split(' ')[0] ?? 'there'
@@ -51,12 +54,13 @@ export default function HomePage() {
                 {greeting()}, {firstName}
               </h1>
             </div>
-            <div className="stack stack-sm" style={{ alignItems: 'flex-end' }}>
-              <span className="chip chip--warning">
-                <Flame size={14} strokeWidth={1.75} /> {user?.studyStreak ?? 0}d streak
+            <div className="row row-gap-sm">
+              <span className="chip chip--streak">
+                <Flame size={14} strokeWidth={1.75} className="text-warning" /> {user?.studyStreak ?? 0}d
               </span>
-              <Link to="/app/notifications" className="btn btn-icon btn-secondary" aria-label="Notifications">
+              <Link to="/app/notifications" className="btn btn-icon btn-secondary home-bell" aria-label="Notifications">
                 <Bell size={18} strokeWidth={1.75} />
+                {unreadNotifications > 0 && <span className="icon-badge-dot" aria-hidden="true" />}
               </Link>
             </div>
           </div>
@@ -172,7 +176,9 @@ function DailyChallengeCard({ laptop }) {
         <span className="chip daily-challenge-card__pill">
           <Zap size={14} strokeWidth={1.75} /> Daily Challenge
         </span>
-        <span className="chip daily-challenge-card__pill text-mono">Ends 11:59 PM</span>
+        <span className="chip daily-challenge-card__pill text-mono">
+          {laptop ? formatCountdownClock(dailyChallenge.expiresAt()) : formatCountdownShort(dailyChallenge.expiresAt())}
+        </span>
       </div>
       <div className="stack stack-sm">
         <h3 className="heading-sm" style={{ color: '#fff' }}>{dailyChallenge.title}</h3>
@@ -197,17 +203,19 @@ function ContinueStudyingCard({ laptop }) {
       <div className="icon-tile icon-tile--soft">
         <BookOpen size={20} strokeWidth={1.75} />
       </div>
-      <div className="stack stack-sm" style={{ flex: 1 }}>
-        <span className="text-caption">Continue studying</span>
-        <span className="text-body" style={{ fontWeight: 700 }}>
+      <div className="stack stack-sm flex-1-minw0">
+        <span className={laptop ? 'text-caption' : 'text-caption text-caption--plain text-caption--primary'}>
+          Continue studying
+        </span>
+        <span className="text-body truncate" style={{ fontWeight: 700 }}>
           {laptop
             ? `${continueStudying.subjectName} · ${continueStudying.unitLabel}`
             : continueStudying.topicName}
         </span>
-        <span className="text-secondary">
+        <span className={laptop ? 'text-secondary' : 'text-secondary truncate'}>
           {laptop
             ? `${continueStudying.topicName} · ${continueStudying.subtopicLabel} · ${continueStudying.minutesLeft} min read left`
-            : `Notes progress at ${continueStudying.notesProgressPercent}%`}
+            : `Notes · ${continueStudying.notesProgressPercent}% completed`}
         </span>
       </div>
       <span className="btn btn-primary btn-sm">Resume</span>
@@ -221,11 +229,13 @@ function UpcomingTestCard() {
       <div className="icon-tile icon-tile--test">
         <FileClock size={20} strokeWidth={1.75} />
       </div>
-      <div className="stack stack-sm" style={{ flex: 1 }}>
-        <span className="text-caption">Upcoming · {upcomingTest.scheduledLabel}</span>
-        <span className="text-body" style={{ fontWeight: 700 }}>{upcomingTest.title}</span>
-        <span className="text-secondary">
-          {upcomingTest.questionCount} questions · {upcomingTest.durationMinutes} minutes · {upcomingTest.totalMarks} marks
+      <div className="stack stack-sm flex-1-minw0">
+        <span className="text-caption text-caption--plain">
+          Upcoming · {upcomingTest.scheduledLabel.replace(' · ', ' ')}
+        </span>
+        <span className="text-body truncate" style={{ fontWeight: 700 }}>{upcomingTest.title}</span>
+        <span className="text-secondary truncate">
+          {upcomingTest.questionCount} Qs · {upcomingTest.durationMinutes} mins · {upcomingTest.totalMarks} marks
         </span>
       </div>
       <ChevronRight size={20} className="text-secondary" />

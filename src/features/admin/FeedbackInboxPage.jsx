@@ -1,25 +1,29 @@
 import { toast } from 'react-toastify'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { Pagination } from '@/components/ui/Pagination'
 import { useFeedbackStore } from '@/store/feedbackStore'
 import { Button } from '@/components/ui/Button'
+import { usePagination } from '@/utils/usePagination'
 import { cn } from '@/utils/cn'
 
 const STATUS_CLASS = { open: 'status-badge--warning', reviewed: 'status-badge--info', resolved: 'status-badge--success' }
 
 export default function FeedbackInboxPage() {
   const { feedbackEntries, setStatus } = useFeedbackStore()
+  const { pageItems, ...pagination } = usePagination(feedbackEntries, 10)
 
   return (
     <div className="stack stack-lg">
       <AdminTopbar title="Feedback Inbox" subtitle={`${feedbackEntries.filter((f) => f.status === 'open').length} open items`} />
 
       <div className="card">
+        <div className="table-scroll">
         <table className="data-table">
           <thead>
             <tr><th>Student</th><th>Category</th><th>Rating</th><th>Message</th><th>Date</th><th>Status</th><th></th></tr>
           </thead>
           <tbody>
-            {feedbackEntries.map((f) => (
+            {pageItems.map((f) => (
               <tr key={f.id}>
                 <td>{f.student}</td>
                 <td>{f.category}</td>
@@ -41,6 +45,8 @@ export default function FeedbackInboxPage() {
             ))}
           </tbody>
         </table>
+        </div>
+        <Pagination {...pagination} onPageChange={pagination.setPage} onPageSizeChange={pagination.setPageSize} />
       </div>
     </div>
   )

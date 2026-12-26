@@ -2,6 +2,7 @@ export const lectureModules = [
   {
     id: 'mod-1',
     name: 'Strength of Materials - Unit 2',
+    handout: { title: 'SFD & BMD Formula Sheet', sizeLabel: '1.8 MB' },
     lectures: [
       { id: 'lec-1', title: 'Shear Force & Bending Moment - Concepts', durationMinutes: 42, completed: true },
       { id: 'lec-2', title: 'Cantilever Beam Problems (Worked Examples)', durationMinutes: 35, completed: true },
@@ -11,6 +12,7 @@ export const lectureModules = [
   {
     id: 'mod-2',
     name: 'Fluid Mechanics - Unit 1',
+    handout: { title: 'Bernoulli & Pipe Flow Formula Sheet', sizeLabel: '1.2 MB' },
     lectures: [
       { id: 'lec-4', title: "Bernoulli's Equation Derivation", durationMinutes: 45, completed: false },
       { id: 'lec-5', title: 'Flow Through Pipes - Darcy-Weisbach', durationMinutes: 40, completed: false },

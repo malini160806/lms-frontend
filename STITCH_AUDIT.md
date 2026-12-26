@@ -5,6 +5,45 @@ screens, 3 design-system markdown files) into the live React/Vite/Tailwind
 frontend. See `STITCH_VISUAL_REPORT.md` for the automated pixel-diff results
 produced by `scripts/visual-audit.mjs`.
 
+## Second pass (maximum-fidelity re-audit)
+
+A second pass re-verified every screen against its reference `code.html`/`screen.png` (not just the
+pixel-diff score), fixed every genuine discrepancy found, and re-measured. Overall average moved
+93.85%→94.51% (mobile `_pro` 90.26%→91.95%, laptop 95.15%→95.18%, admin unchanged at 97.47%), but the
+average understates the work: several of the fixes were **root-cause CSS/architecture bugs each affecting
+multiple screens at once**, and two were **real functional bugs** (not visual) that would have affected real
+users. Full detail in the "What changed in this pass" and "Remaining discrepancies" sections of
+`STITCH_VISUAL_REPORT.md`; the highlights:
+
+- **Root-cause fixes (multi-screen impact):** the full-bleed mobile wrapper pattern (gradient hero + white
+  sheet) was compounding its own padding with the shared layout's padding, rendering ~40px narrower than the
+  reference on Home, Notes Reader, Practice Question, Test Instructions, Daily Challenge, Test Result, and
+  Lectures simultaneously - fixed once, centrally. Icon buttons were rendering as 44×52px ovals instead of
+  44×44px circles on mobile sitewide - fixed once. The login illustration was hardcoded 80px narrower than
+  spec, which cascaded into the whole mobile login page rendering 47px short - the single largest individual
+  fix (mobile login 85%→94%).
+- **Real functional bugs fixed:** `AuthPage` shared one `useForm()` instance across its mobile and laptop
+  trees (both always mounted, CSS-toggled) - the second tree's field registration silently overwrote the
+  first's, so logging in from the currently-"unregistered" breakpoint could silently submit empty values.
+  `authStore`'s `isAuthenticated` was read before zustand's `persist` rehydration completed, so a hard page
+  refresh on any protected route could briefly bounce an already-logged-in user to `/login`.
+- **Test harness bug found and fixed:** the visual-audit script's fresh-signup flow didn't wait for the mock
+  API's artificial delay before navigating to `/onboarding`, so it was actually screenshotting the login page
+  and scoring onboarding against it - the previously-reported 87-88% for onboarding was itself wrong; the true
+  score is 95-98%.
+- **Structural rebuilds:** Lectures & Assignments (mobile) - the prior pass's one documented 🔴 gap - rebuilt
+  to the reference's flat per-lecture layout (82%→95.5%). Test Result (both breakpoints) rebuilt from the
+  shared ring/trophy composition to each reference's actual, different composition. Progress & Profile
+  reordered to match the reference's header→mastery-map→feedback priority and given a 2-column desktop layout.
+  Notes reader sub-section tabs and Practice question type-indicators (previously documented as not
+  implemented) are now implemented.
+- **Honestly documented, not chased:** Home (mobile)'s remaining gap is a Stitch capture artifact (its fixed
+  nav is frozen at the original device viewport while the export reveals overflow content below it); Batch
+  chat (mobile)'s is a content-length difference (our demo thread is longer than the reference's, so a
+  correctly-functioning scroll-to-latest leaves the top message partially out of frame); Lectures & Assignments
+  (laptop)'s reference uses a one-off simplified page chrome inconsistent with every other laptop screen's
+  shared shell.
+
 ## Reference selection
 
 - **Mobile (390px, 20 screens):** every `*_pro` folder (`1._login_sign_up_pro` … `20._progress_profile_pro`).

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Flag, X } from 'lucide-react'
+import { Flag, X, LayoutGrid } from 'lucide-react'
 import { getTestById, getQuestionsForTest } from '@/data/mock/tests'
 import { isAnswerCorrect } from '@/data/mock/questions'
 import { useExamStore } from '@/store/examStore'
@@ -174,8 +174,8 @@ export default function TestPlayerPage() {
   return (
     <div className="exam-player">
       <div className="exam-topbar">
-        <span className="text-body" style={{ fontWeight: 700 }}>{test.title}</span>
-        <div className="row row-gap-sm">
+        <span className="text-body laptop-only" style={{ fontWeight: 700 }}>{test.title}</span>
+        <div className="exam-topbar__sections row row-gap-sm">
           {test.sections.map((s) => (
             <button
               key={s.id}
@@ -186,8 +186,11 @@ export default function TestPlayerPage() {
             </button>
           ))}
         </div>
-        <div className="row row-gap-md">
+        <div className="exam-topbar__actions row row-gap-md">
           <span className={cn('exam-timer text-mono', isLowTime && 'exam-timer--low')}>{formatTime(remaining)}</span>
+          <button type="button" className="btn btn-icon btn-secondary mobile-only" aria-label="Question palette" onClick={() => setShowPalette(true)}>
+            <LayoutGrid size={18} strokeWidth={1.75} />
+          </button>
           <Button variant="danger" size="sm" onClick={() => setShowSubmitConfirm(true)}>Submit Test</Button>
         </div>
       </div>
@@ -241,8 +244,6 @@ export default function TestPlayerPage() {
               Clear response
             </button>
           </div>
-
-          <button className="btn btn-secondary mobile-only" onClick={() => setShowPalette(true)}>View question palette</button>
 
           <div className="exam-bottom-bar">
             <Button variant="secondary" disabled={index === 0} onClick={() => setIndex(index - 1)}>Previous</Button>

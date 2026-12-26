@@ -20,6 +20,10 @@ const MODES = [
   { value: 'signup', label: 'Sign up' },
 ]
 
+function useAuthFormInstance(schema) {
+  return useForm({ resolver: zodResolver(schema) })
+}
+
 export default function AuthPage() {
   const [mode, setMode] = useState('signin')
   const navigate = useNavigate()
@@ -27,23 +31,26 @@ export default function AuthPage() {
   const [submitting, setSubmitting] = useState(false)
 
   const schema = mode === 'signin' ? loginSchema : signupSchema
-  const {
-    register,
-    handleSubmit,
-    reset,
-    setValue,
-    formState: { errors },
-  } = useForm({ resolver: zodResolver(schema) })
+  // Mobile and laptop render independent (CSS-toggled, both-mounted) trees of the
+  // same form, so each needs its own react-hook-form instance - sharing one
+  // instance across two simultaneously-mounted <form> DOM trees means the second
+  // tree's registration silently overwrites the first's field refs, and whichever
+  // tree isn't "currently registered" submits stale/empty values.
+  const mobileForm = useAuthFormInstance(schema)
+  const laptopForm = useAuthFormInstance(schema)
 
   function switchMode(next) {
     setMode(next)
-    reset()
+    mobileForm.reset()
+    laptopForm.reset()
   }
 
   function onDemoAccount(account) {
     setMode('signin')
-    setValue('email', account.email)
-    setValue('password', account.password)
+    mobileForm.setValue('email', account.email)
+    mobileForm.setValue('password', account.password)
+    laptopForm.setValue('email', account.email)
+    laptopForm.setValue('password', account.password)
   }
 
   async function onSubmit(values) {
@@ -65,62 +72,69 @@ export default function AuthPage() {
     }
   }
 
-  const formBody = (
-    <form className="stack stack-md" onSubmit={handleSubmit(onSubmit)} noValidate>
-      <SegmentedControl options={MODES} value={mode} onChange={switchMode} />
+  function renderForm(form, idPrefix) {
+    const { register, handleSubmit, formState: { errors } } = form
+    return (
+      <form className="stack stack-md" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <SegmentedControl options={MODES} value={mode} onChange={switchMode} />
 
-      {mode === 'signup' && (
-        <FormField label="Full name" htmlFor="name" error={errors.name?.message}>
-          <Input id="name" placeholder="Your full name" hasError={!!errors.name} {...register('name')} />
-        </FormField>
-      )}
+        {mode === 'signup' && (
+          <FormField label="Full name" htmlFor={`${idPrefix}-name`} error={errors.name?.message}>
+            <Input id={`${idPrefix}-name`} placeholder="Your full name" hasError={!!errors.name} {...register('name')} />
+          </FormField>
+        )}
 
-      <FormField label="Email" htmlFor="email" error={errors.email?.message}>
-        <Input
-          id="email"
-          type="email"
-          placeholder="you@example.com"
-          hasError={!!errors.email}
-          {...register('email')}
-        />
-      </FormField>
-
-      <FormField
-        label="Password"
-        htmlFor="password"
-        error={errors.password?.message}
-        labelExtra={
-          mode === 'signin' && (
-            <Link to="/forgot-password" className="field__label-link">
-              Forgot password?
-            </Link>
-          )
-        }
-      >
-        <PasswordInput
-          id="password"
-          placeholder="Enter your password"
-          hasError={!!errors.password}
-          {...register('password')}
-        />
-      </FormField>
-
-      {mode === 'signup' && (
-        <FormField label="Confirm password" htmlFor="confirmPassword" error={errors.confirmPassword?.message}>
-          <PasswordInput
-            id="confirmPassword"
-            placeholder="Re-enter your password"
-            hasError={!!errors.confirmPassword}
-            {...register('confirmPassword')}
+        <FormField label="Email" htmlFor={`${idPrefix}-email`} error={errors.email?.message}>
+          <Input
+            id={`${idPrefix}-email`}
+            type="email"
+            placeholder="you@example.com"
+            hasError={!!errors.email}
+            {...register('email')}
           />
         </FormField>
-      )}
 
-      <Button type="submit" fullWidth disabled={submitting}>
-        {submitting ? 'Please wait…' : mode === 'signin' ? 'Sign in' : 'Create account'}
-      </Button>
-    </form>
-  )
+        <FormField
+          label="Password"
+          htmlFor={`${idPrefix}-password`}
+          error={errors.password?.message}
+          labelExtra={
+            mode === 'signin' && (
+              <Link to="/forgot-password" className="field__label-link">
+                Forgot password?
+              </Link>
+            )
+          }
+        >
+          <PasswordInput
+            id={`${idPrefix}-password`}
+            placeholder="Enter your password"
+            hasError={!!errors.password}
+            {...register('password')}
+          />
+        </FormField>
+
+        {mode === 'signup' && (
+          <FormField
+            label="Confirm password"
+            htmlFor={`${idPrefix}-confirmPassword`}
+            error={errors.confirmPassword?.message}
+          >
+            <PasswordInput
+              id={`${idPrefix}-confirmPassword`}
+              placeholder="Re-enter your password"
+              hasError={!!errors.confirmPassword}
+              {...register('confirmPassword')}
+            />
+          </FormField>
+        )}
+
+        <Button type="submit" fullWidth disabled={submitting}>
+          {submitting ? 'Please wait…' : mode === 'signin' ? 'Sign in' : 'Create account'}
+        </Button>
+      </form>
+    )
+  }
 
   return (
     <>
@@ -136,11 +150,11 @@ export default function AuthPage() {
           <h1 className="heading-lg">Learn civil engineering the smart way</h1>
         </div>
         <div className="auth-mobile__sheet stack stack-lg">
-          {formBody}
+          {renderForm(mobileForm, 'mobile')}
           <p className="text-secondary text-center">
             Need help? Contact <span className="auth-footer-email">support@c3one.in</span>
           </p>
-          <DemoAccountsRow onSelect={onDemoAccount} />
+          {import.meta.env.DEV && <DemoAccountsRow onSelect={onDemoAccount} />}
         </div>
       </div>
 
@@ -168,11 +182,11 @@ export default function AuthPage() {
                 <h2 className="heading-md">Welcome back</h2>
                 <p className="text-secondary">Sign in to continue your study streak and batch tests.</p>
               </div>
-              {formBody}
+              {renderForm(laptopForm, 'laptop')}
               <p className="text-secondary text-center auth-laptop__footer">
                 Need help? Contact <span className="auth-footer-email">support@c3one.in</span>
               </p>
-              <DemoAccountsRow onSelect={onDemoAccount} />
+              {import.meta.env.DEV && <DemoAccountsRow onSelect={onDemoAccount} />}
             </div>
           </div>
         </div>

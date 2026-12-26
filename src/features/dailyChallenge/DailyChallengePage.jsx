@@ -8,14 +8,10 @@ import { useChallengeStore } from '@/store/challengeStore'
 import { useAuthStore } from '@/store/authStore'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/utils/cn'
+import { formatCountdownShort } from '@/utils/time'
 
 function timeLeftLabel() {
-  const now = new Date()
-  const end = new Date(dailyChallenge.expiresAt())
-  const diffMs = Math.max(0, end - now)
-  const h = Math.floor(diffMs / 3_600_000)
-  const m = Math.floor((diffMs % 3_600_000) / 60_000)
-  return `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m left`
+  return formatCountdownShort(dailyChallenge.expiresAt())
 }
 
 const TABS = [

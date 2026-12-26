@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { Plus, Trash2, ArrowRight, ArrowLeft, Search } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { Pagination } from '@/components/ui/Pagination'
 import { useAdminStore } from '@/store/adminStore'
 import { useQuestionBankStore } from '@/store/questionBankStore'
 import { tests } from '@/data/mock/tests'
 import { Button } from '@/components/ui/Button'
 import { FormField, Input } from '@/components/ui/FormField'
+import { usePagination } from '@/utils/usePagination'
 import { cn } from '@/utils/cn'
 
 const STEPS = ['Overview', 'Sections', 'Add questions', 'Review & publish']
@@ -24,6 +26,8 @@ export default function TestBuilderPage() {
   const totalMarks = sections.reduce((sum, s) => sum + s.questionIds.length * s.marksPerQuestion, 0)
   const totalQuestions = sections.reduce((sum, s) => sum + s.questionIds.length, 0)
   const filteredBank = bank.filter((q) => q.text.toLowerCase().includes(search.toLowerCase()))
+  const allTests = [...tests, ...builtTests]
+  const { pageItems: testsPage, ...testsPagination } = usePagination(allTests, 10)
 
   function resetWizard() {
     setStep(0)
@@ -66,10 +70,11 @@ export default function TestBuilderPage() {
           <Button onClick={() => setShowWizard(true)}><Plus size={16} /> Create test</Button>
         </div>
         <div className="card">
+          <div className="table-scroll">
           <table className="data-table">
             <thead><tr><th>Test</th><th>Questions</th><th>Marks</th><th>Status</th><th></th></tr></thead>
             <tbody>
-              {[...tests, ...builtTests].map((t) => (
+              {testsPage.map((t) => (
                 <tr key={t.id}>
                   <td>{t.title}</td>
                   <td>{t.sections?.reduce((s, sec) => s + sec.questionIds.length, 0)}</td>
@@ -84,6 +89,8 @@ export default function TestBuilderPage() {
               ))}
             </tbody>
           </table>
+          </div>
+          <Pagination {...testsPagination} onPageChange={testsPagination.setPage} onPageSizeChange={testsPagination.setPageSize} />
         </div>
       </div>
     )
@@ -118,6 +125,7 @@ export default function TestBuilderPage() {
 
       {step === 1 && (
         <div className="card">
+          <div className="table-scroll">
           <table className="data-table">
             <thead><tr><th>Part name</th><th>Questions</th><th>Marks/Q</th><th>Negative</th><th></th></tr></thead>
             <tbody>
@@ -132,6 +140,7 @@ export default function TestBuilderPage() {
               ))}
             </tbody>
           </table>
+          </div>
           <Button variant="secondary" style={{ marginTop: 'var(--space-3)' }} onClick={() => setSections((s) => [...s, { id: `sec-${Date.now()}`, name: 'New section', marksPerQuestion: 1, negativeMarkingFraction: 0.33, questionIds: [] }])}>
             <Plus size={14} /> Add section
           </Button>
@@ -149,9 +158,9 @@ export default function TestBuilderPage() {
               <input className="input" placeholder="Search question bank…" value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>
           </div>
-          <div className="card stack stack-sm" style={{ maxHeight: 400, overflowY: 'auto' }}>
+          <div className="card stack stack-sm question-picker-list">
             {filteredBank.map((q) => (
-              <label key={q.id} className="checkbox-row" style={{ padding: 'var(--space-2)', borderBottom: '1px solid var(--color-border)' }}>
+              <label key={q.id} className="checkbox-row question-picker-list__item">
                 <input type="checkbox" checked={sections[activeSection].questionIds.includes(q.id)} onChange={() => toggleQuestion(q.id)} />
                 {q.text.slice(0, 80)}
               </label>
@@ -164,6 +173,7 @@ export default function TestBuilderPage() {
         <div className="card stack stack-md">
           <h2 className="heading-sm">{overview.name || 'Untitled Test'}</h2>
           <p className="text-secondary">{overview.durationMinutes} min · {totalQuestions} questions · {totalMarks} marks</p>
+          <div className="table-scroll">
           <table className="data-table">
             <thead><tr><th>Section</th><th>Questions</th><th>Marks</th></tr></thead>
             <tbody>
@@ -172,6 +182,7 @@ export default function TestBuilderPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 

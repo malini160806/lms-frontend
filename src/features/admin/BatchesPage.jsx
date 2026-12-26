@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { Plus, MessageCircle } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { Pagination } from '@/components/ui/Pagination'
 import { useAdminStore } from '@/store/adminStore'
 import { students } from '@/data/mock/users'
 import { Button } from '@/components/ui/Button'
 import { FormField, Input } from '@/components/ui/FormField'
+import { usePagination } from '@/utils/usePagination'
 import { cn } from '@/utils/cn'
 
 export default function BatchesPage() {
@@ -19,9 +21,10 @@ export default function BatchesPage() {
   const filteredBatches = courseFilter === 'All' ? batches : batches.filter((b) => b.courseId === courseFilter)
   const selectedBatch = batches.find((b) => b.id === selectedBatchId)
   const roster = useMemo(
-    () => students.filter((s) => s.batchId === selectedBatch?.id).slice(0, 15),
+    () => students.filter((s) => s.batchId === selectedBatch?.id),
     [selectedBatch],
   )
+  const { pageItems: rosterPage, ...rosterPagination } = usePagination(roster, 10)
 
   function createBatch() {
     addBatch(form)
@@ -60,12 +63,13 @@ export default function BatchesPage() {
               <Button size="sm" onClick={() => toast.info('Add-student picker is a demo-only control.')}>Add student</Button>
             </div>
           </div>
+          <div className="table-scroll">
           <table className="data-table">
             <thead>
               <tr><th>Student</th><th>Fee agreed</th><th>Status</th><th></th></tr>
             </thead>
             <tbody>
-              {roster.map((s) => {
+              {rosterPage.map((s) => {
                 const enrollment = enrollments[s.id] ?? { feeAgreed: true, dropped: false }
                 return (
                   <tr key={s.id}>
@@ -88,6 +92,12 @@ export default function BatchesPage() {
               })}
             </tbody>
           </table>
+          </div>
+          <Pagination
+            {...rosterPagination}
+            onPageChange={rosterPagination.setPage}
+            onPageSizeChange={rosterPagination.setPageSize}
+          />
         </div>
       )}
 

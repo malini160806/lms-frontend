@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { Plus, Bell, Square } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { Pagination } from '@/components/ui/Pagination'
 import { useChallengeAdminStore } from '@/store/challengeAdminStore'
 import { Button } from '@/components/ui/Button'
 import { FormField, Input } from '@/components/ui/FormField'
+import { usePagination } from '@/utils/usePagination'
 import { cn } from '@/utils/cn'
 
 const STATUS_CLASS = { live: 'status-badge--success', scheduled: 'status-badge--info', closed: 'status-badge--neutral' }
@@ -13,6 +15,7 @@ export default function ChallengeSchedulerPage() {
   const { schedule, addChallenge, closeEarly } = useChallengeAdminStore()
   const [showForm, setShowForm] = useState(false)
   const [form, setForm] = useState({ date: '', title: '', maxAttempts: 2, startTime: '00:00', expiryTime: '23:59' })
+  const { pageItems, ...pagination } = usePagination(schedule, 10)
 
   function create() {
     addChallenge(form)
@@ -30,10 +33,11 @@ export default function ChallengeSchedulerPage() {
       </div>
 
       <div className="card">
+        <div className="table-scroll">
         <table className="data-table">
           <thead><tr><th>Date</th><th>Title</th><th>Max attempts</th><th>Window</th><th>Status</th><th></th></tr></thead>
           <tbody>
-            {schedule.map((s) => (
+            {pageItems.map((s) => (
               <tr key={s.id}>
                 <td>{s.date}</td>
                 <td>{s.title}</td>
@@ -51,6 +55,8 @@ export default function ChallengeSchedulerPage() {
             ))}
           </tbody>
         </table>
+        </div>
+        <Pagination {...pagination} onPageChange={pagination.setPage} onPageSizeChange={pagination.setPageSize} />
       </div>
 
       {showForm && (
