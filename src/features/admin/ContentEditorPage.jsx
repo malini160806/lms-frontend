@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Plus, Trash2, ArrowUp, ArrowDown, Eye, EyeOff, History, Save } from 'lucide-react'
+import { Plus, Trash2, ArrowUp, ArrowDown, Eye, EyeOff, History, Save, FileText } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { useContentStore, BLOCK_TYPES } from '@/store/contentStore'
@@ -25,7 +25,7 @@ export default function ContentEditorPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Study Content Editor" subtitle="Author and review structured lesson content" />
+      <AdminTopbar icon={FileText} title="Study Content Editor" subtitle="Author and review structured lesson content" />
 
       <div className="row row-gap-md row-wrap">
         <select className="select admin-content-topic-select" value={topicId} onChange={(e) => setTopicId(e.target.value)}>

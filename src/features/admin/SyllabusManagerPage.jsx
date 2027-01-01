@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { ChevronDown, ChevronRight, ArrowUp, ArrowDown, Plus, CheckCircle2 } from 'lucide-react'
+import { ChevronDown, ChevronRight, ArrowUp, ArrowDown, Plus, CheckCircle2, ListTree } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { useSyllabusStore } from '@/store/syllabusStore'
 import { Button } from '@/components/ui/Button'
@@ -16,7 +16,7 @@ export default function SyllabusManagerPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Syllabus Manager" subtitle="Subject → Unit → Topic → Subtopic hierarchy" />
+      <AdminTopbar icon={ListTree} title="Syllabus Manager" subtitle="Subject → Unit → Topic → Subtopic hierarchy" />
 
       <div className="stack stack-md">
         {subjects.map((subject) => (

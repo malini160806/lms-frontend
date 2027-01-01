@@ -3,7 +3,7 @@ import { useAuthStore } from '@/store/authStore'
 import { useUiStore } from '@/store/uiStore'
 import { Avatar } from '@/components/common/Avatar'
 
-export function AdminTopbar({ title, subtitle }) {
+export function AdminTopbar({ title, subtitle, icon: Icon }) {
   const user = useAuthStore((s) => s.user)
   const openDrawer = useUiStore((s) => s.openMobileNavDrawer)
 
@@ -18,6 +18,11 @@ export function AdminTopbar({ title, subtitle }) {
         >
           <Menu size={20} strokeWidth={1.75} />
         </button>
+        {Icon && (
+          <div className="admin-topbar__icon" aria-hidden="true">
+            <Icon size={20} strokeWidth={1.75} />
+          </div>
+        )}
         <div>
           <h1 className="heading-md">{title}</h1>
           {subtitle && <p className="text-secondary">{subtitle}</p>}

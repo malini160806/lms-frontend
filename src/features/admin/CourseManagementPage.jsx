@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Plus, Copy, Trash2 } from 'lucide-react'
+import { Plus, Copy, Trash2, BookOpen } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { useAdminStore } from '@/store/adminStore'
@@ -47,7 +47,7 @@ export default function CourseManagementPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Courses" subtitle="Manage platform courses, pricing and subject assignment" />
+      <AdminTopbar icon={BookOpen} title="Courses" subtitle="Manage platform courses, pricing and subject assignment" />
 
       <div className="row-end">
         <Button onClick={openCreate}><Plus size={16} /> Create course</Button>

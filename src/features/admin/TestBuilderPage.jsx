@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Plus, Trash2, ArrowRight, ArrowLeft, Search } from 'lucide-react'
+import { Plus, Trash2, ArrowRight, ArrowLeft, Search, ClipboardList } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
@@ -67,7 +67,7 @@ export default function TestBuilderPage() {
   if (!showWizard) {
     return (
       <div className="stack stack-lg">
-        <AdminTopbar title="Test Builder" subtitle="Create and publish mock tests" />
+        <AdminTopbar icon={ClipboardList} title="Test Builder" subtitle="Create and publish mock tests" />
         <div className="row-end">
           <Button onClick={() => setShowWizard(true)}><Plus size={16} /> Create test</Button>
         </div>
@@ -113,7 +113,7 @@ export default function TestBuilderPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Test Builder" subtitle={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step]}`} />
+      <AdminTopbar icon={ClipboardList} title="Test Builder" subtitle={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step]}`} />
 
       <div className="row row-gap-sm">
         {STEPS.map((s, i) => (

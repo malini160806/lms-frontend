@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Trash2, UserX, CheckCircle2 } from 'lucide-react'
+import { Trash2, UserX, CheckCircle2, MessagesSquare } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
@@ -23,7 +23,7 @@ export default function ChatModerationPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Chat Moderation" subtitle={`${openReports.length} open reports`} />
+      <AdminTopbar icon={MessagesSquare} title="Chat Moderation" subtitle={`${openReports.length} open reports`} />
 
       <div className="card">
         <div className="table-scroll">

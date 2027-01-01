@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { toast } from 'react-toastify'
-import { Download } from 'lucide-react'
+import { Download, BarChart3 } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
 import { tests } from '@/data/mock/tests'
@@ -55,7 +55,7 @@ export default function ResultsAnalyticsPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Results & Analytics" subtitle="Per-test performance breakdown" />
+      <AdminTopbar icon={BarChart3} title="Results & Analytics" subtitle="Per-test performance breakdown" />
 
       <div className="row row-gap-md row-wrap">
         <select className="select admin-results-test-select" value={testId} onChange={(e) => setTestId(e.target.value)}>

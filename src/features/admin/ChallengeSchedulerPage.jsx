@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { Plus, Bell, Square } from 'lucide-react'
+import { Plus, Bell, Square, Zap } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
@@ -54,7 +54,7 @@ export default function ChallengeSchedulerPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Daily Challenge Scheduler" subtitle="Plan and publish upcoming daily challenges" />
+      <AdminTopbar icon={Zap} title="Daily Challenge Scheduler" subtitle="Plan and publish upcoming daily challenges" />
 
       <div className="row-end">
         <Button onClick={openCreateForm}><Plus size={16} /> Create challenge</Button>

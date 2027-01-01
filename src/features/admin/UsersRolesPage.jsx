@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { toast } from 'react-toastify'
-import { Search, Trash2 } from 'lucide-react'
+import { Search, Trash2, Users } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
@@ -35,7 +35,7 @@ export default function UsersRolesPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Users & Roles" subtitle="Manage platform access across students, employees and admins" />
+      <AdminTopbar icon={Users} title="Users & Roles" subtitle="Manage platform access across students, employees and admins" />
 
       <div className="row row-gap-md row-wrap">
         <div className="input-group admin-search-group">

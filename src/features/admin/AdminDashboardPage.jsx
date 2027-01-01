@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import { LayoutDashboard } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { adminMetrics, batchesTable } from '@/data/mock/admin'
 import { Button } from '@/components/ui/Button'
@@ -11,7 +12,7 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Dashboard" subtitle="GATE Civil & SSC JE operations overview" />
+      <AdminTopbar icon={LayoutDashboard} title="Dashboard" subtitle="GATE Civil & SSC JE operations overview" />
 
       <div className="row-end">
         <Button onClick={() => navigate('/admin/tests')}>Publish new test</Button>

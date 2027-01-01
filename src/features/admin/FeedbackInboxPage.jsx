@@ -1,4 +1,5 @@
 import { toast } from 'react-toastify'
+import { MessageSquareWarning } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
 import { useFeedbackStore } from '@/store/feedbackStore'
@@ -14,7 +15,7 @@ export default function FeedbackInboxPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Feedback Inbox" subtitle={`${feedbackEntries.filter((f) => f.status === 'open').length} open items`} />
+      <AdminTopbar icon={MessageSquareWarning} title="Feedback Inbox" subtitle={`${feedbackEntries.filter((f) => f.status === 'open').length} open items`} />
 
       <div className="card">
         {feedbackEntries.length > 0 ? (

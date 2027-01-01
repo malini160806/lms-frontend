@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { CheckCircle2, XCircle } from 'lucide-react'
+import { CheckCircle2, XCircle, CheckSquare } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { useQuestionBankStore } from '@/store/questionBankStore'
 import { Button } from '@/components/ui/Button'
@@ -24,7 +24,7 @@ export default function ReviewQueuePage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Review Queue" subtitle={`${pending.length} questions pending verification`} />
+      <AdminTopbar icon={CheckSquare} title="Review Queue" subtitle={`${pending.length} questions pending verification`} />
 
       <div className="review-layout">
         <div className="stack stack-sm review-layout__list">

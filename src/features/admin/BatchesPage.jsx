@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify'
-import { Plus, MessageCircle } from 'lucide-react'
+import { Plus, MessageCircle, Layers } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
 import { useAdminStore } from '@/store/adminStore'
@@ -88,7 +88,7 @@ export default function BatchesPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Batches & Enrolments" subtitle="Manage cohorts and student enrolment per batch" />
+      <AdminTopbar icon={Layers} title="Batches & Enrolments" subtitle="Manage cohorts and student enrolment per batch" />
 
       <div className="row-between row-wrap">
         <select className="select admin-batches-filter" value={courseFilter} onChange={(e) => handleCourseFilterChange(e.target.value)}>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { toast } from 'react-toastify'
-import { Copy, Trash2, History } from 'lucide-react'
+import { Copy, Trash2, History, HelpCircle } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
@@ -36,7 +36,7 @@ export default function QuestionBankPage() {
 
   return (
     <div className="stack stack-lg">
-      <AdminTopbar title="Question Bank" subtitle={`${bank.length} questions across all subjects`} />
+      <AdminTopbar icon={HelpCircle} title="Question Bank" subtitle={`${bank.length} questions across all subjects`} />
 
       <div className="row row-gap-md row-wrap">
         <select className="select admin-filter-select" value={difficultyFilter} onChange={(e) => setDifficultyFilter(e.target.value)}>
