@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { Plus, Trash2, ArrowUp, ArrowDown, Eye, EyeOff, History, Save } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { useContentStore, BLOCK_TYPES } from '@/store/contentStore'
 import { getAllTopics, getSubjectById } from '@/data/mock/subjects'
 import { ContentBlockRenderer } from '@/components/common/ContentBlockRenderer'
@@ -12,6 +13,7 @@ export default function ContentEditorPage() {
   const [topicId, setTopicId] = useState(topics[0]?.id)
   const [showPreview, setShowPreview] = useState(false)
   const [showHistory, setShowHistory] = useState(false)
+  const [pendingRemoveKey, setPendingRemoveKey] = useState(null)
   const {
     getBlocks, addBlock, removeBlock, updateBlockText, updateBlockItems, reorderBlock,
     isVisible, toggleVisibility, saveVersion, restoreVersion, history,
@@ -26,7 +28,7 @@ export default function ContentEditorPage() {
       <AdminTopbar title="Study Content Editor" subtitle="Author and review structured lesson content" />
 
       <div className="row row-gap-md row-wrap">
-        <select className="select" style={{ width: 320 }} value={topicId} onChange={(e) => setTopicId(e.target.value)}>
+        <select className="select admin-content-topic-select" value={topicId} onChange={(e) => setTopicId(e.target.value)}>
           {topics.map((t) => <option key={t.id} value={t.id}>{getSubjectById(t.subjectId)?.name} · {t.name}</option>)}
         </select>
         <label className="checkbox-row">
@@ -69,7 +71,7 @@ export default function ContentEditorPage() {
                 <div className="row row-gap-sm">
                   <button className="btn btn-icon btn-ghost" onClick={() => reorderBlock(topicId, i, -1)}><ArrowUp size={14} /></button>
                   <button className="btn btn-icon btn-ghost" onClick={() => reorderBlock(topicId, i, 1)}><ArrowDown size={14} /></button>
-                  <button className="btn btn-icon btn-ghost" onClick={() => removeBlock(topicId, `${block.id ?? i}`)}><Trash2 size={14} /></button>
+                  <button className="btn btn-icon btn-ghost" onClick={() => setPendingRemoveKey(`${block.id ?? i}`)}><Trash2 size={14} /></button>
                 </div>
               </div>
               {['text', 'formula', 'heading', 'paragraph'].includes(block.type) ? (
@@ -102,6 +104,18 @@ export default function ContentEditorPage() {
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        open={!!pendingRemoveKey}
+        title="Remove this content block?"
+        description="This cannot be undone."
+        confirmLabel="Remove block"
+        onCancel={() => setPendingRemoveKey(null)}
+        onConfirm={() => {
+          removeBlock(topicId, pendingRemoveKey)
+          setPendingRemoveKey(null)
+        }}
+      />
     </div>
   )
 }

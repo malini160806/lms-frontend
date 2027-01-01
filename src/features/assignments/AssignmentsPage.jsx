@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { ArrowLeft, Upload, FileCheck2, MessageSquareText } from 'lucide-react'
 import { assignments } from '@/data/mock/lectures'
+import { useAssignmentStore } from '@/store/assignmentStore'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/utils/cn'
 import { formatShortDate } from '@/utils/time'
@@ -12,9 +13,9 @@ const STATUS_CLASS = { pending: 'status-badge--warning', submitted: 'status-badg
 
 export default function AssignmentsPage() {
   const { lectureId } = useParams()
-  const assignment = assignments.find((a) => a.lectureId === lectureId)
-  const [status, setStatus] = useState(assignment?.status)
-  const [fileName, setFileName] = useState(assignment?.submittedFile)
+  const getAssignmentState = useAssignmentStore((s) => s.getAssignmentState)
+  const submitAssignment = useAssignmentStore((s) => s.submitAssignment)
+  const assignment = getAssignmentState(assignments.find((a) => a.lectureId === lectureId))
   const inputRef = useRef(null)
 
   if (!assignment) {
@@ -26,11 +27,12 @@ export default function AssignmentsPage() {
     )
   }
 
+  const { status, submittedFile: fileName } = assignment
+
   function handleFile(e) {
     const file = e.target.files?.[0]
     if (!file) return
-    setFileName(file.name)
-    setStatus('submitted')
+    submitAssignment(lectureId, file.name)
     toast.success('Assignment submitted!')
   }
 
@@ -58,6 +60,12 @@ export default function AssignmentsPage() {
           role="button"
           tabIndex={0}
           onClick={() => inputRef.current?.click()}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              inputRef.current?.click()
+            }
+          }}
         >
           {fileName ? <FileCheck2 size={20} strokeWidth={1.75} /> : <Upload size={20} strokeWidth={1.75} />}
           <div>

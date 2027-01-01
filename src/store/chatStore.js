@@ -14,6 +14,7 @@ export const useChatStore = create(
       mutedMemberIds: [],
       removedMemberIds: [],
       reports: SEED_REPORTS,
+      isChatMutedForSelf: false,
 
       sendMessage: (senderId, senderName, text) =>
         set((state) => ({
@@ -44,6 +45,16 @@ export const useChatStore = create(
         set((state) => ({ removedMemberIds: [...state.removedMemberIds, memberId] })),
       resolveReport: (reportId) =>
         set((state) => ({ reports: state.reports.map((r) => (r.id === reportId ? { ...r, resolved: true } : r)) })),
+      reportMessage: (messageId, reportedBy, reason) =>
+        set((state) => ({
+          reports: [...state.reports, { id: `report-${Date.now()}`, messageId, reportedBy, reason, resolved: false }],
+        })),
+      toggleChatMutedForSelf: () => set((state) => ({ isChatMutedForSelf: !state.isChatMutedForSelf })),
+
+      // Only this account's own chat preferences - messages, reports and
+      // removed-member state are shared batch-room data and correctly
+      // persist across whoever is logged in, the same as a real chat room.
+      resetPersonalPrefs: () => set({ mutedMemberIds: [], isChatMutedForSelf: false }),
     }),
     { name: 'c3one-chat' },
   ),

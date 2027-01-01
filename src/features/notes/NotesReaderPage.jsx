@@ -3,14 +3,16 @@ import { useNavigate, useParams, Link } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { ChevronLeft, ChevronRight, Bookmark, MessageCircleQuestion, CheckCircle2, Menu, ArrowLeft } from 'lucide-react'
 import { getSubjectById } from '@/data/mock/subjects'
-import { getNotesByTopic } from '@/data/mock/notes'
 import { ContentBlockRenderer } from '@/components/common/ContentBlockRenderer'
 import { useBookmarkStore } from '@/store/bookmarkStore'
+import { useNotesProgressStore } from '@/store/notesProgressStore'
+import { useContentStore } from '@/store/contentStore'
 import { Button } from '@/components/ui/Button'
+import { useDismissableOverlay } from '@/utils/useDismissableOverlay'
 import { cn } from '@/utils/cn'
 
-const FONT_STEPS = [14, 16, 18, 20]
 const FONT_LABELS = ['S', 'M', 'L', 'XL']
+const FONT_CLASSES = ['reader-font-s', 'reader-font-m', 'reader-font-l', 'reader-font-xl']
 
 // Groups a flat content-block array into sub-sections at each 'heading' block,
 // so mobile can show them as the reference's "1. Sign Convention / 2. Point
@@ -31,13 +33,16 @@ export default function NotesReaderPage() {
   const { subjectId, topicId } = useParams()
   const navigate = useNavigate()
   const subject = getSubjectById(subjectId)
-  const blocks = getNotesByTopic(topicId)
+  const blocks = useContentStore((s) => s.getBlocks(topicId))
+  const topicVisible = useContentStore((s) => s.isVisible(topicId))
   const [fontStep, setFontStep] = useState(1)
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [done, setDone] = useState(false)
   const [activeSection, setActiveSection] = useState(0)
   const [sectionsTopicId, setSectionsTopicId] = useState(topicId)
   const { isNoteBookmarked, toggleNote } = useBookmarkStore()
+  const { isTopicRead, markTopicRead } = useNotesProgressStore()
+  const done = isTopicRead(topicId)
+  const outlineDrawerRef = useDismissableOverlay(drawerOpen, () => setDrawerOpen(false))
 
   const sections = useMemo(() => splitIntoSections(blocks), [blocks])
 
@@ -57,7 +62,7 @@ export default function NotesReaderPage() {
   const bookmarked = isNoteBookmarked(topicId)
 
   function markDone() {
-    setDone(true)
+    markTopicRead(topicId)
     toast.success('Marked as read!')
   }
 
@@ -92,11 +97,21 @@ export default function NotesReaderPage() {
     </div>
   )
 
+  if (!topicVisible) {
+    return (
+      <div className="empty-state">
+        <h2 className="heading-sm">This topic isn't available yet</h2>
+        <p className="text-secondary">Your instructor hasn't published these notes. Check back soon.</p>
+        <Button variant="secondary" onClick={() => navigate('/app/syllabus')}>Back to syllabus</Button>
+      </div>
+    )
+  }
+
   const article = (
-    <div style={{ fontSize: `${FONT_STEPS[fontStep]}px` }}>
+    <div className={FONT_CLASSES[fontStep]}>
       <ContentBlockRenderer blocks={blocks} />
 
-      <div className="row-between laptop-only" style={{ marginTop: 'var(--space-7)', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
+      <div className="row-between laptop-only reader-nav-row">
         <Button
           variant="secondary"
           disabled={!prevTopic}
@@ -142,7 +157,7 @@ export default function NotesReaderPage() {
             <h1 className="heading-sm">{currentTopic?.name}</h1>
           </div>
         </header>
-        <main className="reader-mobile__sheet" style={{ fontSize: `${FONT_STEPS[fontStep]}px` }}>
+        <main className={cn('reader-mobile__sheet', FONT_CLASSES[fontStep])}>
           {sections.length > 1 && (
             <div className="pill-tab-row">
               {sections.map((section, i) => (
@@ -163,7 +178,7 @@ export default function NotesReaderPage() {
           <button className="btn btn-secondary" onClick={() => toast.info('A tutor will respond to your doubt within 24 hours.')}>
             <MessageCircleQuestion size={16} strokeWidth={1.75} /> Doubt
           </button>
-          <button className="btn btn-primary" style={{ flex: 1 }} onClick={markDone} disabled={done}>
+          <button className="btn btn-primary flex-1-minw0" onClick={markDone} disabled={done}>
             <CheckCircle2 size={16} strokeWidth={1.75} /> {done ? 'Marked as done' : 'Mark section as done'}
           </button>
         </footer>
@@ -204,7 +219,14 @@ export default function NotesReaderPage() {
 
       {drawerOpen && (
         <div className="modal-overlay" onClick={() => setDrawerOpen(false)}>
-          <div className="sheet-content" onClick={(e) => e.stopPropagation()} style={{ position: 'fixed', inset: '0 20% 0 0', overflowY: 'auto' }}>
+          <div
+            ref={outlineDrawerRef}
+            className="sheet-content reader-mobile__drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Chapters"
+            onClick={(e) => e.stopPropagation()}
+          >
             {outline}
           </div>
         </div>

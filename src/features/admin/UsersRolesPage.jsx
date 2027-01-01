@@ -3,6 +3,7 @@ import { toast } from 'react-toastify'
 import { Search, Trash2 } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { useAdminStore } from '@/store/adminStore'
 import { permissionModules, permissionActions } from '@/data/mock/admin'
 import { usePagination } from '@/utils/usePagination'
@@ -17,6 +18,7 @@ export default function UsersRolesPage() {
   const [roleFilter, setRoleFilter] = useState('All')
   const [statusFilter, setStatusFilter] = useState('All')
   const [selectedId, setSelectedId] = useState(null)
+  const [pendingDeleteId, setPendingDeleteId] = useState(null)
 
   const filtered = useMemo(() => {
     return users.filter((u) => {
@@ -28,22 +30,23 @@ export default function UsersRolesPage() {
   }, [users, search, roleFilter, statusFilter])
 
   const selected = users.find((u) => u.id === selectedId)
-  const { pageItems, ...pagination } = usePagination(filtered, 10)
+  const pendingDeleteUser = users.find((u) => u.id === pendingDeleteId)
+  const { pageItems, ...pagination } = usePagination(filtered, 10, `${search}|${roleFilter}|${statusFilter}`)
 
   return (
     <div className="stack stack-lg">
       <AdminTopbar title="Users & Roles" subtitle="Manage platform access across students, employees and admins" />
 
       <div className="row row-gap-md row-wrap">
-        <div className="input-group" style={{ flex: 1, minWidth: 220 }}>
+        <div className="input-group admin-search-group">
           <Search className="input-group__icon" size={18} />
           <input className="input" placeholder="Search by name or email…" value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
-        <select className="select" style={{ width: 160 }} value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)}>
+        <select className="select admin-filter-select" value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)}>
           <option>All</option>
           {ROLES.map((r) => <option key={r}>{r}</option>)}
         </select>
-        <select className="select" style={{ width: 160 }} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+        <select className="select admin-filter-select" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option>All</option>
           <option>Active</option>
           <option>Inactive</option>
@@ -58,10 +61,10 @@ export default function UsersRolesPage() {
           </thead>
           <tbody>
             {pageItems.map((u) => (
-              <tr key={u.id} className="card-interactive" style={{ cursor: 'pointer' }} onClick={() => setSelectedId(u.id)}>
+              <tr key={u.id} className="card-interactive" onClick={() => setSelectedId(u.id)}>
                 <td>
                   <div className="table-user-cell">
-                    <div className="text-body" style={{ fontWeight: 700 }}>{u.name}</div>
+                    <div className="text-body text-strong">{u.name}</div>
                     <div className="text-secondary">{u.email}</div>
                   </div>
                 </td>
@@ -85,7 +88,7 @@ export default function UsersRolesPage() {
                     >
                       {u.status === 'Active' ? 'Deactivate' : 'Activate'}
                     </button>
-                    <button className="btn btn-icon btn-ghost" onClick={() => { deleteUser(u.id); toast.success('User removed') }}>
+                    <button className="btn btn-icon btn-ghost" onClick={() => setPendingDeleteId(u.id)}>
                       <Trash2 size={16} />
                     </button>
                   </div>
@@ -95,12 +98,31 @@ export default function UsersRolesPage() {
           </tbody>
         </table>
         </div>
+        {filtered.length === 0 && (
+          <div className="empty-state">
+            <h2 className="heading-sm">No users match these filters</h2>
+            <p className="text-secondary">Try a different search term or clear the role/status filters.</p>
+          </div>
+        )}
         <Pagination
           {...pagination}
           onPageChange={pagination.setPage}
           onPageSizeChange={pagination.setPageSize}
         />
       </div>
+
+      <ConfirmDialog
+        open={!!pendingDeleteId}
+        title="Remove this user?"
+        description={pendingDeleteUser ? `${pendingDeleteUser.name} will lose platform access. This cannot be undone.` : undefined}
+        confirmLabel="Remove user"
+        onCancel={() => setPendingDeleteId(null)}
+        onConfirm={() => {
+          deleteUser(pendingDeleteId)
+          toast.success('User removed')
+          setPendingDeleteId(null)
+        }}
+      />
 
       {selected && (
         <div className="card stack stack-md">

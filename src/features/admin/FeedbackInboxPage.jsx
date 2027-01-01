@@ -17,36 +17,45 @@ export default function FeedbackInboxPage() {
       <AdminTopbar title="Feedback Inbox" subtitle={`${feedbackEntries.filter((f) => f.status === 'open').length} open items`} />
 
       <div className="card">
-        <div className="table-scroll">
-        <table className="data-table">
-          <thead>
-            <tr><th>Student</th><th>Category</th><th>Rating</th><th>Message</th><th>Date</th><th>Status</th><th></th></tr>
-          </thead>
-          <tbody>
-            {pageItems.map((f) => (
-              <tr key={f.id}>
-                <td>{f.student}</td>
-                <td>{f.category}</td>
-                <td>{f.rating} / 5</td>
-                <td style={{ maxWidth: 320 }}>{f.message}</td>
-                <td>{new Date(f.date).toLocaleDateString()}</td>
-                <td><span className={cn('status-badge', STATUS_CLASS[f.status])}>{f.status}</span></td>
-                <td>
-                  <div className="row row-gap-sm">
-                    {f.status === 'open' && (
-                      <Button size="sm" variant="secondary" onClick={() => { setStatus(f.id, 'reviewed'); toast.success('Marked reviewed') }}>Mark reviewed</Button>
-                    )}
-                    {f.status !== 'resolved' && (
-                      <Button size="sm" onClick={() => { setStatus(f.id, 'resolved'); toast.success('Feedback resolved') }}>Resolve</Button>
-                    )}
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        </div>
-        <Pagination {...pagination} onPageChange={pagination.setPage} onPageSizeChange={pagination.setPageSize} />
+        {feedbackEntries.length > 0 ? (
+          <>
+            <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr><th>Student</th><th>Category</th><th>Rating</th><th>Message</th><th>Date</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody>
+                {pageItems.map((f) => (
+                  <tr key={f.id}>
+                    <td>{f.student}</td>
+                    <td>{f.category}</td>
+                    <td>{f.rating} / 5</td>
+                    <td className="admin-feedback-message">{f.message}</td>
+                    <td>{new Date(f.date).toLocaleDateString()}</td>
+                    <td><span className={cn('status-badge', STATUS_CLASS[f.status])}>{f.status}</span></td>
+                    <td>
+                      <div className="row row-gap-sm">
+                        {f.status === 'open' && (
+                          <Button size="sm" variant="secondary" onClick={() => { setStatus(f.id, 'reviewed'); toast.success('Marked reviewed') }}>Mark reviewed</Button>
+                        )}
+                        {f.status !== 'resolved' && (
+                          <Button size="sm" onClick={() => { setStatus(f.id, 'resolved'); toast.success('Feedback resolved') }}>Resolve</Button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            </div>
+            <Pagination {...pagination} onPageChange={pagination.setPage} onPageSizeChange={pagination.setPageSize} />
+          </>
+        ) : (
+          <div className="empty-state">
+            <h2 className="heading-sm">No feedback yet</h2>
+            <p className="text-secondary">Student feedback will show up here once submitted.</p>
+          </div>
+        )}
       </div>
     </div>
   )

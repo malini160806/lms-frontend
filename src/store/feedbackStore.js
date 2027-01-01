@@ -14,7 +14,7 @@ export const useFeedbackStore = create(
       submitFeedback: (entry) =>
         set((state) => ({
           feedbackEntries: [
-            { id: `fb-${Date.now()}`, date: new Date().toISOString(), status: 'open', student: 'Aarav Mehta', linkedQuestion: null, ...entry },
+            { id: `fb-${Date.now()}`, date: new Date().toISOString(), status: 'open', student: 'Unknown student', linkedQuestion: null, ...entry },
             ...state.feedbackEntries,
           ],
         })),

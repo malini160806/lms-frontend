@@ -23,6 +23,7 @@ export const useBookmarkStore = create(
         })),
       isQuestionBookmarked: (id) => get().questionIds.includes(id),
       isNoteBookmarked: (topicId) => get().noteTopicIds.includes(topicId),
+      reset: () => set({ questionIds: ['q-som-1'], noteTopicIds: ['topic-som-1-2'] }),
     }),
     { name: 'c3one-bookmarks' },
   ),

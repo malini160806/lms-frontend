@@ -14,6 +14,7 @@ export const useNotificationStore = create(
       markAllAsRead: () =>
         set((state) => ({ notifications: state.notifications.map((n) => ({ ...n, read: true })) })),
       getUnreadCount: () => get().notifications.filter((n) => !n.read).length,
+      reset: () => set({ notifications: notificationsSeed }),
     }),
     { name: 'c3one-notifications' },
   ),

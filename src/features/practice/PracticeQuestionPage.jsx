@@ -50,14 +50,24 @@ export default function PracticeQuestionPage() {
   function checkAnswer() {
     setChecked(true)
     const correct = isAnswerCorrect(question, response)
-    setResults((prev) => [...prev, { questionId: question.id, correct, response }])
+    setResults((prev) => [...prev.filter((r) => r.questionId !== question.id), { questionId: question.id, correct, response }])
+  }
+
+  // Moving to a question you've already checked should show your locked-in
+  // answer and its correct/incorrect feedback again, not a blank slate -
+  // otherwise "Prev" (or "Next" back to one you reviewed) looks like it
+  // erased your answer even though it's still recorded in `results`.
+  function goToIndex(newIndex) {
+    const targetQuestion = questions[newIndex]
+    const prior = results.find((r) => r.questionId === targetQuestion.id)
+    setIndex(newIndex)
+    setResponse(prior ? prior.response : null)
+    setChecked(!!prior)
   }
 
   function goNext() {
     if (index + 1 < total) {
-      setIndex(index + 1)
-      setResponse(null)
-      setChecked(false)
+      goToIndex(index + 1)
     } else {
       finish()
     }
@@ -65,9 +75,7 @@ export default function PracticeQuestionPage() {
 
   function goPrevious() {
     if (index > 0) {
-      setIndex(index - 1)
-      setResponse(null)
-      setChecked(false)
+      goToIndex(index - 1)
     }
   }
 
@@ -90,13 +98,12 @@ export default function PracticeQuestionPage() {
 
   const questionCard = (
     <div className="card stack stack-lg">
-      <p className="text-body" style={{ fontSize: 'var(--text-lg)' }}>{question.text}</p>
+      <p className="text-body question-text">{question.text}</p>
 
       <div className="stack stack-sm">
         {question.type === 'numerical' ? (
           <input
-            className="input text-mono"
-            style={{ maxWidth: 240 }}
+            className="input text-mono numerical-answer-input"
             placeholder="Enter numeric answer"
             value={response ?? ''}
             disabled={checked}
@@ -121,7 +128,7 @@ export default function PracticeQuestionPage() {
                 disabled={checked}
               >
                 <span className="option-card__badge">{option.key}</span>
-                <span style={{ flex: 1 }}>{option.text}</span>
+                <span className="option-card__label">{option.text}</span>
                 {checked && isCorrectOption && <CheckCircle2 size={18} className="text-success" />}
                 {checked && isSelected && !isCorrectOption && <XCircle size={18} className="text-danger" />}
               </button>
@@ -132,12 +139,12 @@ export default function PracticeQuestionPage() {
 
       {checked && (
         <div className={cn('card', answerCorrect ? 'explanation-card--correct' : 'explanation-card--incorrect')}>
-          <div className="row row-gap-sm" style={{ marginBottom: 'var(--space-2)' }}>
+          <div className="row row-gap-sm explanation-card__header">
             {answerCorrect ? <CheckCircle2 size={18} className="text-success" /> : <XCircle size={18} className="text-danger" />}
-            <span className="text-body" style={{ fontWeight: 700 }}>{answerCorrect ? 'Correct!' : 'Not quite'}</span>
+            <span className="text-body explanation-card__title">{answerCorrect ? 'Correct!' : 'Not quite'}</span>
           </div>
           <p className="text-secondary">{question.explanation}</p>
-          {question.formula && <div className="reader-formula text-mono" style={{ marginTop: 'var(--space-3)' }}>{question.formula}</div>}
+          {question.formula && <div className="reader-formula text-mono explanation-card__formula">{question.formula}</div>}
         </div>
       )}
 
@@ -147,7 +154,7 @@ export default function PracticeQuestionPage() {
         </button>
         <div className="row row-gap-sm">
           <button type="button" className="btn btn-secondary btn-sm" onClick={goPrevious} disabled={index === 0}>Prev</button>
-          <button type="button" className="btn btn-secondary btn-sm" onClick={() => !checked && goNext()} disabled={!checked || index + 1 >= total}>Next</button>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={goNext} disabled={!checked || index + 1 >= total}>Next</button>
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { toast } from 'react-toastify'
+import { useNavigate } from 'react-router-dom'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { adminMetrics, batchesTable } from '@/data/mock/admin'
 import { Button } from '@/components/ui/Button'
@@ -7,12 +7,14 @@ import { cn } from '@/utils/cn'
 const STATUS_CLASS = { Live: 'status-badge--success', Upcoming: 'status-badge--warning' }
 
 export default function AdminDashboardPage() {
+  const navigate = useNavigate()
+
   return (
     <div className="stack stack-lg">
       <AdminTopbar title="Dashboard" subtitle="GATE Civil & SSC JE operations overview" />
 
       <div className="row-end">
-        <Button onClick={() => toast.success('Opening test builder…')}>Publish new test</Button>
+        <Button onClick={() => navigate('/admin/tests')}>Publish new test</Button>
       </div>
 
       <div className="admin-metric-grid">
@@ -26,7 +28,7 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="card">
-        <h2 className="heading-sm" style={{ marginBottom: 'var(--space-4)' }}>Active batches</h2>
+        <h2 className="heading-sm admin-dashboard-section-title">Active batches</h2>
         <div className="table-scroll">
         <table className="data-table">
           <thead>

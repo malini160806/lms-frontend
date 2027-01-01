@@ -2,7 +2,8 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Trophy, RotateCcw, ArrowRight, ListChecks } from 'lucide-react'
 import { ProgressRing } from '@/components/cards/ProgressRing'
 import { Button } from '@/components/ui/Button'
-import { usePracticeStore, MASTERY_THRESHOLD } from '@/store/practiceStore'
+import { usePracticeStore, UNLOCK_THRESHOLD } from '@/store/practiceStore'
+import { getAllTopics } from '@/data/mock/subjects'
 
 export default function TopicResultPage() {
   const { topicId } = useParams()
@@ -11,6 +12,7 @@ export default function TopicResultPage() {
   const state = location.state
 
   const { isTopicMastered } = usePracticeStore()
+  const topic = getAllTopics().find((t) => t.id === topicId)
 
   if (!state) {
     return (
@@ -26,17 +28,19 @@ export default function TopicResultPage() {
   const unanswered = 0
   const incorrect = total - correctCount - unanswered
   const mastered = isTopicMastered(topicId)
-  const passed = percent >= MASTERY_THRESHOLD
+  // Matches practiceStore.isTopicUnlocked's own threshold - this is what
+  // actually gates the next subtopic, distinct from (lower than) mastery.
+  const unlocked = percent >= UNLOCK_THRESHOLD
 
   return (
     <div className="topic-result stack stack-lg">
-      <div className="card stack stack-lg text-center" style={{ alignItems: 'center' }}>
-        {passed && <div className="animate-pop"><Trophy size={32} className="text-warning" /></div>}
+      <div className="card stack stack-lg text-center challenge-result-card">
+        {unlocked && <div className="animate-pop"><Trophy size={32} className="text-warning" /></div>}
         <ProgressRing percent={percent} size={140} label="Score" />
         <div>
           <h1 className="heading-lg">{topicName}</h1>
           <p className="text-secondary">
-            {mastered ? "You've mastered this topic!" : passed ? 'Great work - almost there!' : 'Keep practicing to improve your score.'}
+            {mastered ? "You've mastered this topic!" : unlocked ? 'Great work - almost there!' : 'Keep practicing to improve your score.'}
           </p>
         </div>
 
@@ -59,21 +63,23 @@ export default function TopicResultPage() {
           </div>
         </div>
 
-        {passed ? (
+        {unlocked ? (
           <div className="chip chip--success">
             <ListChecks size={14} strokeWidth={1.75} /> Next topic unlocked
           </div>
         ) : (
-          <div className="chip chip--warning">Score 60% to unlock the next subtopic</div>
+          <div className="chip chip--warning">Score {UNLOCK_THRESHOLD}% to unlock the next subtopic</div>
         )}
 
         <div className="row row-gap-md row-wrap row-center">
           <Button variant="secondary" onClick={() => navigate(`/app/practice/${topicId}`)}>
             <RotateCcw size={16} /> Retry
           </Button>
-          <Button variant="secondary" onClick={() => navigate('/app/syllabus')}>
-            Review answers
-          </Button>
+          {topic && (
+            <Button variant="secondary" onClick={() => navigate(`/app/notes/${topic.subjectId}/${topicId}`)}>
+              Review notes
+            </Button>
+          )}
           <Button onClick={() => navigate('/app/syllabus')}>
             Continue <ArrowRight size={16} />
           </Button>

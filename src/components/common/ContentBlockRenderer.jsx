@@ -25,29 +25,31 @@ export function ContentBlockRenderer({ blocks }) {
             )
           case 'table':
             return (
-              <table key={i} className="reader-table">
-                <thead>
-                  <tr>
-                    {block.headers.map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {block.rows.map((row, r) => (
-                    <tr key={r}>
-                      {row.map((cell, c) => (
-                        <td key={c}>{cell}</td>
+              <div key={i} className="reader-table-scroll">
+                <table className="reader-table">
+                  <thead>
+                    <tr>
+                      {block.headers.map((h) => (
+                        <th key={h}>{h}</th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row, r) => (
+                      <tr key={r}>
+                        {row.map((cell, c) => (
+                          <td key={c}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )
           case 'diagram':
             return (
               <div key={i} className="reader-diagram stack stack-sm text-center">
-                <Waves size={48} strokeWidth={1.25} className="text-secondary" style={{ margin: '0 auto' }} />
+                <Waves size={48} strokeWidth={1.25} className="text-secondary" />
                 <span className="text-secondary">{block.caption}</span>
               </div>
             )

@@ -59,10 +59,10 @@ export default function NotificationsPage() {
                     <div className={`icon-tile icon-tile--${meta?.tile ?? 'notes'}`}>
                       <Icon size={18} strokeWidth={1.75} />
                     </div>
-                    <div style={{ flex: 1 }}>
-                      <div className="text-body" style={{ fontWeight: 700 }}>{n.title}</div>
+                    <div className="flex-1-minw0">
+                      <div className="text-body text-strong">{n.title}</div>
                       <div className="text-secondary">{n.description}</div>
-                      <div className="text-caption" style={{ marginTop: 'var(--space-1)' }}>{n.time}</div>
+                      <div className="text-caption notification-row__time">{n.time}</div>
                     </div>
                     {!n.read && <span className="notification-dot" />}
                   </Link>

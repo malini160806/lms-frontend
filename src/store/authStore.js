@@ -1,6 +1,31 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { ROLES } from '@/constants/roles'
+import { useOnboardingStore } from '@/store/onboardingStore'
+import { usePracticeStore } from '@/store/practiceStore'
+import { useExamStore } from '@/store/examStore'
+import { useBookmarkStore } from '@/store/bookmarkStore'
+import { useNotesProgressStore } from '@/store/notesProgressStore'
+import { useNotificationStore } from '@/store/notificationStore'
+import { useChatStore } from '@/store/chatStore'
+import { useAssignmentStore } from '@/store/assignmentStore'
+import { useChallengeStore } from '@/store/challengeStore'
+
+// Every piece of per-student progress/identity state that must never leak
+// from one logged-in account into the next (platform-wide mock data - admin
+// store, question bank, shared batch chat messages - correctly stays put,
+// the same way it would with a real multi-user backend).
+function resetPerStudentState() {
+  useOnboardingStore.getState().reset()
+  usePracticeStore.getState().reset()
+  useExamStore.getState().reset()
+  useBookmarkStore.getState().reset()
+  useNotesProgressStore.getState().reset()
+  useNotificationStore.getState().reset()
+  useChatStore.getState().resetPersonalPrefs()
+  useAssignmentStore.getState().reset()
+  useChallengeStore.getState().reset()
+}
 
 export const useAuthStore = create(
   persist(
@@ -23,7 +48,10 @@ export const useAuthStore = create(
           hasCompletedProfile: Boolean(user.profileCompletedAt),
         }),
 
-      logout: () => set({ user: null, isAuthenticated: false, hasCompletedProfile: false }),
+      logout: () => {
+        resetPerStudentState()
+        set({ user: null, isAuthenticated: false, hasCompletedProfile: false })
+      },
 
       completeProfile: (profileData) =>
         set((state) => ({

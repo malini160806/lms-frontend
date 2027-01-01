@@ -38,11 +38,11 @@ export default function ReviewQueuePage() {
 
         {selected ? (
           <div className="card stack stack-lg review-layout__detail">
-            <p className="text-body" style={{ fontSize: 'var(--text-lg)' }}>{selected.text}</p>
+            <p className="text-body question-text">{selected.text}</p>
             {selected.type !== 'numerical' && (
               <div className="stack stack-sm">
                 {selected.options.map((o) => (
-                  <div key={o.key} className={`option-card ${selected.correct.includes(o.key) ? 'is-correct' : ''}`} style={{ cursor: 'default' }}>
+                  <div key={o.key} className={`option-card option-card--static ${selected.correct.includes(o.key) ? 'is-correct' : ''}`}>
                     <span className="option-card__badge">{o.key}</span>
                     <span>{o.text}</span>
                   </div>

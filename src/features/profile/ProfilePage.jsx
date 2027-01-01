@@ -7,8 +7,9 @@ import { Flame, Award, LogOut, Moon, Sun, Monitor, KeyRound, Star, Pencil } from
 import { useAuthStore } from '@/store/authStore'
 import { useUiStore } from '@/store/uiStore'
 import { useFeedbackStore } from '@/store/feedbackStore'
+import { usePracticeStore } from '@/store/practiceStore'
 import { getCourseById, getBatchById } from '@/data/mock/courses'
-import { getSubjectProgress } from '@/data/mock/progress'
+import { subjects } from '@/data/mock/subjects'
 import { tests } from '@/data/mock/tests'
 import { feedbackSchema } from '@/schemas/feedbackSchema'
 import { Avatar } from '@/components/common/Avatar'
@@ -28,7 +29,8 @@ export default function ProfilePage() {
   const user = useAuthStore((s) => s.user)
   const logout = useAuthStore((s) => s.logout)
   const { theme, setTheme } = useUiStore()
-  const subjectProgress = getSubjectProgress(user?.id)
+  const getSubjectPercent = usePracticeStore((s) => s.getSubjectPercent)
+  const subjectProgress = subjects.map((s) => ({ subjectId: s.id, name: s.name, percent: getSubjectPercent(s.id) }))
   const course = getCourseById(user?.courseId)
   const batch = getBatchById(user?.batchId)
   const submitFeedback = useFeedbackStore((s) => s.submitFeedback)
@@ -42,7 +44,7 @@ export default function ProfilePage() {
   const { register, handleSubmit, reset, setValue, formState: { errors } } = useForm({ resolver: zodResolver(feedbackSchema) })
 
   function onSubmitFeedback(values) {
-    submitFeedback(values)
+    submitFeedback({ ...values, student: user?.name ?? 'Unknown student' })
     toast.success('Thanks for your feedback!')
     reset()
     setRating(0)
@@ -57,7 +59,7 @@ export default function ProfilePage() {
     <div className="stack stack-lg profile-page">
       <div className="card row row-gap-md row-wrap">
         <Avatar name={user?.name} size="lg" />
-        <div style={{ flex: 1 }}>
+        <div className="flex-1-minw0">
           <h1 className="heading-lg">{user?.name}</h1>
           <p className="text-secondary">{course?.name} · {batch?.name}</p>
         </div>
@@ -73,7 +75,7 @@ export default function ProfilePage() {
           {subjectProgress.slice(0, 4).map((s) => (
             <div key={s.subjectId} className={cn('mastery-tile', s.percent >= 80 && 'mastery-tile--mastered')}>
               <span className="text-secondary">{s.name}</span>
-              <span className="text-body" style={{ fontWeight: 700 }}>
+              <span className="text-body text-strong">
                 {s.percent >= 80 ? 'Mastered' : `${s.percent}%`}
               </span>
             </div>
@@ -160,7 +162,7 @@ export default function ProfilePage() {
         <h2 className="heading-sm">Settings</h2>
         <div className="row-between row-wrap">
           <span className="text-body">Theme</span>
-          <div className="segmented-control" style={{ maxWidth: 280 }}>
+          <div className="segmented-control segmented-control--narrow">
             {THEMES.map((t) => (
               <button
                 key={t.value}

@@ -174,6 +174,11 @@
      sticky offset every table header docks under, so the two never drift
      apart (see .admin-topbar and .data-table th). */
   --admin-topbar-height: 104px;
+  /* .admin-shell__content's current vertical padding. Shared by
+     .admin-topbar (its negative-margin/sticky-top escape) and .data-table
+     th (its sticky offset below the topbar) so both stay in sync with the
+     content padding at every breakpoint instead of drifting apart. */
+  --admin-content-pad-y: var(--space-7);
 }
 
 /* ==========================================================================
@@ -204,6 +209,12 @@ body {
 
 #root {
   min-height: 100dvh;
+}
+
+/* Applied to <body> while a modal-like overlay (e.g. the admin mobile nav
+   drawer) is open, so the page behind it can't be scrolled incidentally. */
+body.no-scroll {
+  overflow: hidden;
 }
 
 img,
@@ -367,6 +378,9 @@ ol {
 }
 .text-center {
   text-align: center;
+}
+.text-strong {
+  font-weight: 700;
 }
 .grid-auto {
   display: grid;
@@ -754,6 +768,87 @@ ol {
   cursor: pointer;
   padding: var(--space-2);
 }
+/* Shared sizing for the search box + filter selects repeated across admin
+   list/table toolbars (Users & Roles, Question Bank, etc.). */
+.admin-search-group {
+  flex: 1;
+  min-width: 220px;
+}
+.admin-filter-select {
+  width: 160px;
+  max-width: 100%;
+}
+.admin-filter-select--wide {
+  width: 180px;
+  max-width: 100%;
+}
+.admin-question-cell {
+  max-width: 420px;
+}
+.admin-filter-input--md {
+  width: 200px;
+  max-width: 100%;
+}
+.admin-filter-input--sm {
+  width: 120px;
+  max-width: 100%;
+}
+.admin-dashboard-section-title {
+  margin-bottom: var(--space-4);
+}
+.syllabus-tree-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex: 1;
+}
+.syllabus-tree-indent {
+  padding-left: var(--space-6);
+}
+.test-builder-overview-card {
+  max-width: 480px;
+}
+.test-builder-add-section-btn {
+  margin-top: var(--space-3);
+}
+.test-builder-section-select {
+  width: 240px;
+  max-width: 100%;
+}
+.home-quick-access-title {
+  margin-bottom: var(--space-3);
+}
+.home-greeting-banner__copy {
+  max-width: 440px;
+}
+.home-weekly-header {
+  margin-bottom: var(--space-5);
+}
+.home-weekly-total {
+  margin-top: var(--space-4);
+}
+.daily-challenge-card__title {
+  color: #fff;
+}
+.daily-challenge-card__subtitle {
+  opacity: 0.85;
+}
+.syllabus-tree__label {
+  font-weight: 700;
+  flex: 1;
+}
+.chip--align-start {
+  align-self: flex-start;
+}
+.topic-subtopic-list {
+  margin-top: var(--space-2);
+}
+.test-list-tabs {
+  max-width: 420px;
+}
+.exam-dot--inline {
+  margin-right: 4px;
+}
 .checkbox-row {
   display: flex;
   align-items: center;
@@ -761,12 +856,18 @@ ol {
   font-size: var(--text-sm);
   color: var(--color-text-body);
 }
+.checkbox-row--spaced {
+  margin-bottom: var(--space-3);
+}
 .segmented-control {
   display: flex;
   background: var(--color-chip-background);
   border-radius: var(--radius-button);
   padding: 4px;
   gap: 4px;
+}
+.segmented-control--narrow {
+  max-width: 280px;
 }
 .segmented-control__option {
   flex: 1;
@@ -835,6 +936,10 @@ ol {
   color: #fff;
   flex-shrink: 0;
 }
+.icon-tile--sm {
+  width: 32px;
+  height: 32px;
+}
 .icon-tile--notes { background: var(--tile-notes); }
 .icon-tile--test { background: var(--tile-test); }
 .icon-tile--video { background: var(--tile-video); }
@@ -882,7 +987,7 @@ ol {
   color: var(--color-primary);
 }
 
-.home-bell {
+.icon-badge-anchor {
   position: relative;
 }
 .icon-badge-dot {
@@ -952,7 +1057,7 @@ ol {
      second, nested scroll area, per "avoid unnecessary nested scrolling".
      Offset by -space-7 for the same reason as .admin-topbar's own top. */
   position: sticky;
-  top: calc(var(--admin-topbar-height) - var(--space-7));
+  top: calc(var(--admin-topbar-height) - var(--admin-content-pad-y));
   z-index: var(--z-sticky);
 }
 .data-table td {
@@ -1023,11 +1128,45 @@ ol {
   box-shadow: var(--shadow-modal);
   padding: var(--space-6);
 }
+/* Small centered confirmation/form dialog (replaces page-local inline
+   maxWidth/margin). Capped to the viewport so it never runs off-screen
+   and scrolls internally if its content is taller than the viewport. */
+.modal-content--sm,
+.modal-content--md,
+.modal-content--lg {
+  width: calc(100% - var(--space-8));
+  max-height: calc(100dvh - var(--space-8));
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.modal-content--sm { max-width: 400px; margin: 15vh auto; }
+.modal-content--md { max-width: 420px; margin: 15vh auto; }
+/* Taller forms (more fields) get less top margin so they fit without
+   immediately needing their own internal scroll on common laptop heights. */
+.modal-content--lg { max-width: 520px; margin: 8vh auto; }
+@media (max-width: 640px) {
+  .modal-content--sm,
+  .modal-content--md,
+  .modal-content--lg {
+    margin: var(--space-6) auto;
+  }
+}
 .sheet-content {
   background: var(--color-surface);
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   padding: var(--space-6) var(--mobile-padding);
   box-shadow: var(--shadow-modal);
+}
+/* Mobile bottom sheet - docked to the viewport's bottom edge, capped and
+   internally scrollable so long content (e.g. a member list) can't get
+   clipped below the fold or push buttons off-screen. */
+.sheet-content--bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 80vh;
+  overflow-y: auto;
 }
 
 /* ==========================================================================
@@ -1256,7 +1395,7 @@ ol {
 }
 .onboarding-steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
 }
 .onboarding-step {
@@ -1318,7 +1457,7 @@ ol {
   padding: var(--space-4) var(--mobile-padding);
   padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-3);
   z-index: var(--z-nav);
 }
@@ -1370,7 +1509,7 @@ ol {
   width: 100%;
   max-width: 680px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
 }
 .onboarding-laptop__step-card {
@@ -1432,17 +1571,17 @@ ol {
 
 .onboarding-grid-2 {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 @media (min-width: 640px) {
   .onboarding-grid-2 {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 .radio-option-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
 }
 .radio-option {
@@ -1564,7 +1703,7 @@ ol {
 
 .home-laptop-grid {
   display: grid;
-  grid-template-columns: 1fr var(--right-panel-width);
+  grid-template-columns: minmax(0, 1fr) var(--right-panel-width);
   gap: var(--space-6);
   align-items: flex-start;
 }
@@ -1608,7 +1747,7 @@ ol {
 
 .quick-access-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
 }
 .quick-access-item {
@@ -1621,7 +1760,7 @@ ol {
 
 @media (max-width: 1279px) {
   .home-laptop-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1772,7 +1911,9 @@ ol {
   position: fixed;
   inset: 0;
   background: rgba(15, 12, 40, 0.35);
-  z-index: var(--z-modal);
+  /* One below .admin-sidebar's own z-modal (drawer) so the backdrop never
+     paints over the drawer and intercept clicks meant for its nav links. */
+  z-index: calc(var(--z-modal) - 1);
 }
 
 .admin-topbar {
@@ -1781,7 +1922,7 @@ ol {
      scrollport offset here (the negative margin below only cancels the
      padding visually, it doesn't change where "top" is measured from) -
      so this must counter it by the same amount to dock flush at y=0. */
-  top: calc(var(--space-7) * -1);
+  top: calc(var(--admin-content-pad-y) * -1);
   z-index: var(--z-sticky);
   display: flex;
   align-items: center;
@@ -1790,8 +1931,8 @@ ol {
   flex-wrap: wrap;
   min-height: var(--admin-topbar-height);
   box-sizing: border-box;
-  margin: calc(var(--space-7) * -1) calc(var(--space-7) * -1) var(--space-6);
-  padding: var(--space-7) var(--space-7) var(--space-5);
+  margin: calc(var(--admin-content-pad-y) * -1) calc(var(--admin-content-pad-y) * -1) var(--space-6);
+  padding: var(--admin-content-pad-y) var(--admin-content-pad-y) var(--space-5);
   background: var(--color-background);
   border-bottom: 1px solid var(--color-border);
 }
@@ -1800,11 +1941,11 @@ ol {
 }
 .admin-metric-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
 }
 .admin-metric-grid--4 {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .admin-metric-card {
   background: var(--color-surface);
@@ -1814,6 +1955,13 @@ ol {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+.admin-metric-card__badge {
+  align-self: flex-start;
+}
+.admin-metric-card__unit {
+  font-size: var(--text-md);
+  font-weight: 500;
 }
 
 /* Tablet: sidebar becomes a collapsible off-canvas drawer (hidden by default,
@@ -1826,9 +1974,18 @@ ol {
     z-index: var(--z-modal);
     transform: translateX(-100%);
     box-shadow: var(--shadow-floating);
+    /* Closed drawer is visually off-canvas but still in the DOM - hide it
+       from the accessibility tree and tab order until opened, so its nav
+       links can't receive keyboard focus while invisible. The visibility
+       transition is delayed on close (and instant on open) so it stays
+       visible for the slide-out animation. */
+    visibility: hidden;
+    transition: transform var(--transition-normal), visibility 0s linear var(--transition-normal);
   }
   .admin-shell.is-drawer-open .admin-sidebar {
     transform: translateX(0);
+    visibility: visible;
+    transition: transform var(--transition-normal), visibility 0s linear 0s;
   }
   .admin-shell--collapsed .admin-sidebar {
     width: var(--sidebar-width);
@@ -1845,19 +2002,26 @@ ol {
     display: inline-flex;
   }
   .admin-metric-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 @media (max-width: 640px) {
+  .admin-theme {
+    --admin-content-pad-y: var(--space-5);
+  }
   .admin-shell__content {
     padding: var(--space-5) var(--mobile-padding);
   }
   .admin-topbar {
-    margin: calc(var(--space-5) * -1) calc(var(--mobile-padding) * -1) var(--space-5);
-    padding: var(--space-5) var(--mobile-padding) var(--space-4);
+    margin-left: calc(var(--mobile-padding) * -1);
+    margin-right: calc(var(--mobile-padding) * -1);
+    margin-bottom: var(--space-5);
+    padding-left: var(--mobile-padding);
+    padding-right: var(--mobile-padding);
+    padding-bottom: var(--space-4);
   }
   .admin-metric-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .table-user-cell {
@@ -1878,7 +2042,7 @@ ol {
 }
 .admin-question-editor {
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: var(--space-5);
   align-items: flex-start;
 }
@@ -1888,10 +2052,51 @@ ol {
   gap: var(--space-5);
   align-items: flex-start;
 }
+/* Grid items get an automatic content-based minimum width by default, same
+   as flex items - the minmax(0, …) tracks above only cap the *track*, so
+   without this the nowrap .data-table inside each card still forces the
+   card (and the whole row) wider than the viewport instead of scrolling
+   inside its own .table-scroll wrapper. */
+.admin-results-grid > .card {
+  min-width: 0;
+}
+.admin-results-test-select {
+  width: 280px;
+  max-width: 100%;
+}
+.admin-results-search {
+  max-width: 200px;
+  width: 100%;
+}
+.admin-batches-filter {
+  width: 240px;
+  max-width: 100%;
+}
+.admin-batch-card {
+  text-align: left;
+  cursor: pointer;
+}
+.admin-batch-card__name {
+  font-weight: 700;
+}
+.admin-batch-card.is-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+.admin-chat-report-message {
+  max-width: 320px;
+}
+.admin-feedback-message {
+  max-width: 320px;
+}
+.admin-content-topic-select {
+  width: 320px;
+  max-width: 100%;
+}
 @media (max-width: 1023px) {
   .admin-question-editor,
   .admin-results-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1902,13 +2107,17 @@ ol {
 
 .course-subject-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
 }
 @media (max-width: 1023px) {
   .course-subject-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+.course-subject-card__track {
+  flex: 1;
+  margin-right: var(--space-3);
 }
 
 .syllabus-tree {
@@ -1983,7 +2192,7 @@ ol {
 
 .syllabus-laptop-grid {
   display: grid;
-  grid-template-columns: 360px 1fr;
+  grid-template-columns: 360px minmax(0, 1fr);
   gap: var(--space-6);
   align-items: flex-start;
 }
@@ -1992,6 +2201,9 @@ ol {
   overflow-y: auto;
   position: sticky;
   top: var(--space-6);
+}
+.syllabus-laptop-grid__detail {
+  min-width: 0;
 }
 
 /* --- Study notes reader: mobile gradient shell --- */
@@ -2037,6 +2249,27 @@ ol {
 .reader-font-toggle {
   width: auto;
   padding: 3px;
+}
+/* Reader zoom steps (S/M/L/XL) - fixed discrete sizes, so these are plain
+   classes toggled by index rather than a computed inline font-size. */
+.reader-font-s { font-size: 14px; }
+.reader-font-m { font-size: 16px; }
+.reader-font-l { font-size: 18px; }
+.reader-font-xl { font-size: 20px; }
+.reader-nav-row {
+  margin-top: var(--space-7);
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.reader-mobile__drawer {
+  position: fixed;
+  inset: 0 20% 0 0;
+  overflow-y: auto;
+}
+@media (max-width: 640px) {
+  .reader-mobile__drawer {
+    inset: 0 10% 0 0;
+  }
 }
 .reader-font-toggle .segmented-control__option {
   height: 30px;
@@ -2086,7 +2319,7 @@ ol {
 /* --- Study notes reader --- */
 .reader-layout {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: var(--space-6);
   align-items: flex-start;
 }
@@ -2147,10 +2380,13 @@ ol {
   margin-bottom: var(--space-4);
   overflow-x: auto;
 }
+.reader-table-scroll {
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+}
 .reader-table {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: var(--space-4);
   font-size: var(--text-sm);
 }
 .reader-table th,
@@ -2181,7 +2417,7 @@ ol {
 @media (max-width: 1023px) {
   .syllabus-laptop-grid,
   .reader-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .reader-outline {
     position: static;
@@ -2196,7 +2432,7 @@ ol {
 
 .practice-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 .practice-main {
@@ -2255,6 +2491,9 @@ ol {
   color: var(--color-text-body);
   transition: border-color var(--transition-fast), background var(--transition-fast);
 }
+.option-card--static {
+  cursor: default;
+}
 .option-card:disabled {
   cursor: default;
 }
@@ -2285,6 +2524,18 @@ ol {
   font-weight: 700;
   font-size: var(--text-sm);
 }
+.option-card__label {
+  flex: 1;
+}
+
+/* Question/answer body text at a comfortably readable size (practice,
+   exam player, admin review queue all show the same kind of prompt). */
+.question-text {
+  font-size: var(--text-lg);
+}
+.numerical-answer-input {
+  max-width: 240px;
+}
 
 .explanation-card--correct {
   border-color: var(--color-success);
@@ -2294,14 +2545,26 @@ ol {
   border-color: var(--color-danger);
   background: var(--color-danger-soft);
 }
+.explanation-card__header {
+  margin-bottom: var(--space-2);
+}
+.explanation-card__title {
+  font-weight: 700;
+}
+.explanation-card__formula {
+  margin-top: var(--space-3);
+}
 
 .topic-result {
   max-width: 560px;
   margin-inline: auto;
 }
+.challenge-result-card {
+  align-items: center;
+}
 .result-stat-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-4);
   width: 100%;
 }
@@ -2321,11 +2584,11 @@ ol {
 }
 @media (max-width: 640px) {
   .result-stat-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .result-stat-grid--3 {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 /* --- Test result: mobile gradient shell (plain-number composition) --- */
@@ -2377,7 +2640,7 @@ ol {
 }
 .result-metric-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
 }
 .result-metric {
@@ -2463,7 +2726,7 @@ ol {
 }
 .result-laptop-metrics {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
 }
 .result-laptop-metric {
@@ -2538,7 +2801,7 @@ ol {
 }
 .instructions-stat-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
 }
 .instructions-stat {
@@ -2549,6 +2812,19 @@ ol {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+}
+.instructions-section-row {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-3);
+  margin-top: var(--space-3);
+}
+.instructions-rules-card {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+}
+.instructions-rules-list {
+  list-style: disc;
+  padding-left: var(--space-5);
 }
 
 /* --- Test player (dedicated exam shell, no app chrome) --- */
@@ -2690,7 +2966,7 @@ ol {
 .exam-dot--visited { background: var(--color-placeholder); }
 .exam-palette__grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-2);
 }
 .exam-palette__cell {
@@ -2729,7 +3005,7 @@ ol {
     order: 2;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .exam-topbar__sections .chip {
     justify-content: center;
@@ -2740,7 +3016,7 @@ ol {
 .text-primary { color: var(--color-primary); }
 .review-layout {
   display: grid;
-  grid-template-columns: 340px 1fr;
+  grid-template-columns: 340px minmax(0, 1fr);
   gap: var(--space-6);
   align-items: flex-start;
 }
@@ -2767,7 +3043,7 @@ ol {
 }
 @media (max-width: 1023px) {
   .review-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2810,7 +3086,7 @@ ol {
 }
 .challenge-mobile__tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
   border-radius: var(--radius-input);
@@ -2917,13 +3193,56 @@ ol {
   font-weight: 700;
   color: var(--color-text-secondary);
 }
+.leaderboard-row__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.leaderboard-row__score {
+  font-weight: 700;
+  flex-shrink: 0;
+}
+@media (max-width: 360px) {
+  /* Accuracy is supplementary next to rank/name/score - on the narrowest
+     phones there just isn't room for all four without the row overflowing
+     the card, so it's the one dropped rather than forcing horizontal
+     scroll on the whole page. */
+  .leaderboard-row__accuracy {
+    display: none;
+  }
+}
+.leaderboard-row__score--fixed {
+  width: 64px;
+  text-align: right;
+}
+.leaderboard-toolbar {
+  gap: var(--space-3);
+}
+.leaderboard-board-select {
+  width: 220px;
+}
+.leaderboard-podium__name {
+  font-weight: 700;
+  text-align: center;
+}
 
 /* --- Lectures & assignments --- */
 .lectures-layout {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: var(--space-6);
   align-items: flex-start;
+}
+.lectures-layout__detail {
+  min-width: 0;
+}
+.lecture-module-list {
+  margin-top: var(--space-2);
+}
+.lecture-feedback-quote {
+  margin-top: var(--space-1);
 }
 .lecture-row {
   display: flex;
@@ -2989,7 +3308,7 @@ ol {
 }
 .lectures-detail-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 @media (min-width: 1024px) {
@@ -2997,7 +3316,7 @@ ol {
     min-height: 280px;
   }
   .lectures-detail-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 @media (max-width: 1023px) {
@@ -3013,7 +3332,7 @@ ol {
 }
 @media (max-width: 1023px) {
   .lectures-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3067,18 +3386,20 @@ ol {
 /* --- Batch chat --- */
 .chat-layout {
   display: grid;
-  grid-template-columns: 240px 1fr 260px;
+  grid-template-columns: 240px minmax(0, 1fr) 260px;
   gap: var(--space-5);
   height: calc(100dvh - 140px);
 }
 .chat-layout__members,
 .chat-layout__info {
   overflow-y: auto;
+  min-width: 0;
 }
 .chat-layout__conversation {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
   gap: var(--space-3);
 }
 .chat-pinned {
@@ -3147,9 +3468,29 @@ ol {
   border-top: 1px solid var(--color-border);
   padding-top: var(--space-3);
 }
+.chat-header .btn-icon.is-active {
+  background: var(--color-primary);
+  color: #fff;
+}
+.chat-composer__input {
+  flex: 1;
+}
+.chat-pinned__icon {
+  flex-shrink: 0;
+}
+.report-link-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+/* Header row (title + close button) inside a bottom sheet's content. */
+.sheet-header-row {
+  margin-bottom: var(--space-3);
+}
 @media (max-width: 1023px) {
   .chat-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     height: calc(100dvh - 200px);
   }
   .chat-card {
@@ -3195,6 +3536,9 @@ ol {
   background: var(--color-primary-soft);
   border-color: var(--color-primary-border);
 }
+.notification-row__time {
+  margin-top: var(--space-1);
+}
 .notification-dot {
   width: 8px;
   height: 8px;
@@ -3210,12 +3554,12 @@ ol {
    ========================================================================== */
 .profile-stat-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-4);
 }
 @media (max-width: 1023px) {
   .profile-stat-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .profile-top-grid {
@@ -3235,7 +3579,7 @@ ol {
 }
 .mastery-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
 }
 .mastery-tile {
@@ -3261,6 +3605,13 @@ ol {
   animation: skeleton-wave 1.4s ease infinite;
   border-radius: var(--radius-input);
 }
+.route-fallback {
+  min-height: 40vh;
+}
+.route-fallback .skeleton {
+  width: 120px;
+  height: 32px;
+}
 @keyframes skeleton-wave {
   0% { background-position: 100% 50%; }
   100% { background-position: 0 50%; }
@@ -3283,6 +3634,9 @@ ol {
   align-items: center;
   justify-content: center;
   color: var(--color-placeholder);
+}
+.bookmark-card__title {
+  margin-top: var(--space-2);
 }
 .error-state {
   display: flex;

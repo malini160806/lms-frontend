@@ -6,6 +6,9 @@ import { useChatStore } from '@/store/chatStore'
 import { useAuthStore } from '@/store/authStore'
 import { getBatchById } from '@/data/mock/courses'
 import { Avatar } from '@/components/common/Avatar'
+import { Button } from '@/components/ui/Button'
+import { FormField } from '@/components/ui/FormField'
+import { useDismissableOverlay } from '@/utils/useDismissableOverlay'
 import { cn } from '@/utils/cn'
 
 function formatDate(dateStr) {
@@ -20,10 +23,33 @@ function formatDate(dateStr) {
 export default function ChatPage() {
   const user = useAuthStore((s) => s.user)
   const batch = getBatchById(user?.batchId)
-  const { messages, sendMessage, toggleMute, isMuted } = useChatStore()
+  const { messages, sendMessage, toggleMute, isMuted, isChatMutedForSelf, toggleChatMutedForSelf, reportMessage } = useChatStore()
   const [draft, setDraft] = useState('')
   const [showMembers, setShowMembers] = useState(false)
+  const [showReportForm, setShowReportForm] = useState(false)
+  const [reportMessageId, setReportMessageId] = useState('')
+  const [reportReason, setReportReason] = useState('')
   const messagesRef = useRef(null)
+  const membersDrawerRef = useDismissableOverlay(showMembers, () => setShowMembers(false))
+  const reportDialogRef = useDismissableOverlay(showReportForm, () => setShowReportForm(false))
+
+  function openReportForm() {
+    setReportMessageId(messages[messages.length - 1]?.id ?? '')
+    setReportReason('')
+    setShowReportForm(true)
+  }
+
+  function submitReport() {
+    if (!reportReason.trim() || !reportMessageId) return
+    reportMessage(reportMessageId, user.name, reportReason.trim())
+    toast.success('Message reported to moderators')
+    setShowReportForm(false)
+  }
+
+  function handleToggleChatMute() {
+    toggleChatMutedForSelf()
+    toast.success(isChatMutedForSelf ? 'Notifications unmuted for this chat' : 'Notifications muted for this chat')
+  }
 
   useEffect(() => {
     if (messagesRef.current) messagesRef.current.scrollTop = messagesRef.current.scrollHeight
@@ -53,7 +79,7 @@ export default function ChatPage() {
             <Avatar name={m.name} size="sm" />
             <div>
               <div className="text-body">{m.name}</div>
-              {m.online && <div className="text-secondary" style={{ color: 'var(--color-success)' }}>Online</div>}
+              {m.online && <div className="text-secondary text-success">Online</div>}
             </div>
           </div>
           <button className="btn btn-icon btn-ghost" onClick={() => toggleMute(m.id)} aria-label="Mute">
@@ -76,8 +102,12 @@ export default function ChatPage() {
             <span className="text-secondary laptop-only">{batchMembers.length} members · {batchMembers.filter((m) => m.online).length} online</span>
           </div>
           <div className="row row-gap-sm">
-            <button className="btn btn-icon btn-secondary mobile-only" aria-label="Mute notifications">
-              <VolumeX size={18} />
+            <button
+              className={cn('btn btn-icon btn-secondary mobile-only', isChatMutedForSelf && 'is-active')}
+              aria-label={isChatMutedForSelf ? 'Unmute notifications' : 'Mute notifications'}
+              onClick={handleToggleChatMute}
+            >
+              {isChatMutedForSelf ? <VolumeX size={18} /> : <Volume2 size={18} />}
             </button>
             <button className="btn btn-icon btn-secondary mobile-only" aria-label="Members" onClick={() => setShowMembers(true)}>
               <Users size={18} />
@@ -90,9 +120,9 @@ export default function ChatPage() {
 
         <div className="chat-body stack">
           <div className="chat-pinned row row-gap-sm">
-            <Pin size={16} className="text-primary" style={{ flexShrink: 0 }} />
+            <Pin size={16} className="text-primary chat-pinned__icon" />
             <div>
-              <span className="text-body" style={{ fontWeight: 700 }}>{pinnedAnnouncement.author}</span>
+              <span className="text-body text-strong">{pinnedAnnouncement.author}</span>
               <p className="text-secondary">{pinnedAnnouncement.text}</p>
             </div>
           </div>
@@ -132,8 +162,7 @@ export default function ChatPage() {
               <Paperclip size={18} />
             </button>
             <input
-              className="input"
-              style={{ flex: 1 }}
+              className="input chat-composer__input"
               placeholder={`Message ${batch?.name ?? ''}…`}
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
@@ -149,22 +178,67 @@ export default function ChatPage() {
       <div className="card chat-layout__info laptop-only stack stack-md">
         <span className="text-caption">Pinned announcements</span>
         <div className="stack stack-sm">
-          <div className="text-body" style={{ fontWeight: 700 }}>{pinnedAnnouncement.author}</div>
+          <div className="text-body text-strong">{pinnedAnnouncement.author}</div>
           <p className="text-secondary">{pinnedAnnouncement.text}</p>
         </div>
-        <button className="text-secondary row row-gap-sm" style={{ background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}>
+        <button className="text-secondary row row-gap-sm report-link-btn" onClick={openReportForm}>
           <Flag size={14} /> Report a message
         </button>
       </div>
 
       {showMembers && (
         <div className="modal-overlay mobile-only" onClick={() => setShowMembers(false)}>
-          <div className="sheet-content" style={{ position: 'fixed', left: 0, right: 0, bottom: 0 }} onClick={(e) => e.stopPropagation()}>
-            <div className="row-between" style={{ marginBottom: 'var(--space-3)' }}>
-              <h3 className="heading-sm">Members</h3>
-              <button className="btn btn-icon btn-ghost" onClick={() => setShowMembers(false)}><X size={18} /></button>
+          <div
+            ref={membersDrawerRef}
+            className="sheet-content sheet-content--bottom"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="chat-members-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="row-between sheet-header-row">
+              <h3 id="chat-members-title" className="heading-sm">Members</h3>
+              <button className="btn btn-icon btn-ghost" onClick={() => setShowMembers(false)} aria-label="Close">
+                <X size={18} />
+              </button>
             </div>
             {memberList}
+          </div>
+        </div>
+      )}
+
+      {showReportForm && (
+        <div className="modal-overlay" onClick={() => setShowReportForm(false)}>
+          <div
+            ref={reportDialogRef}
+            className="modal-content modal-content--sm stack stack-md"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="report-message-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 id="report-message-title" className="heading-sm">Report a message</h3>
+            <FormField label="Message">
+              <select className="select" value={reportMessageId} onChange={(e) => setReportMessageId(e.target.value)}>
+                {messages.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.senderName}: {m.text.slice(0, 40)}{m.text.length > 40 ? '…' : ''}
+                  </option>
+                ))}
+              </select>
+            </FormField>
+            <FormField label="Reason">
+              <textarea
+                className="textarea"
+                placeholder="What's wrong with this message?"
+                value={reportReason}
+                onChange={(e) => setReportReason(e.target.value)}
+              />
+            </FormField>
+            <div className="row row-gap-md row-end">
+              <Button variant="secondary" onClick={() => setShowReportForm(false)}>Cancel</Button>
+              <Button variant="danger" disabled={!reportReason.trim()} onClick={submitReport}>Submit report</Button>
+            </div>
           </div>
         </div>
       )}

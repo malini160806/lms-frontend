@@ -91,6 +91,8 @@ export const useExamStore = create(
         if (!attempt) return 0
         return Math.max(0, Math.round((attempt.endAt - Date.now()) / 1000))
       },
+
+      reset: () => set({ attempts: {} }),
     }),
     { name: 'c3one-exam' },
   ),

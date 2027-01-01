@@ -3,6 +3,7 @@ import { toast } from 'react-toastify'
 import { Copy, Trash2, History } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { useQuestionBankStore } from '@/store/questionBankStore'
 import { auditLogs } from '@/data/mock/admin'
 import { Button } from '@/components/ui/Button'
@@ -19,6 +20,7 @@ export default function QuestionBankPage() {
   const [statusFilter, setStatusFilter] = useState('All')
   const [publishedFilter, setPublishedFilter] = useState('All')
   const [selectedId, setSelectedId] = useState(null)
+  const [pendingDeleteId, setPendingDeleteId] = useState(null)
 
   const filtered = useMemo(() => {
     return bank.filter((q) => {
@@ -30,22 +32,22 @@ export default function QuestionBankPage() {
   }, [bank, difficultyFilter, statusFilter, publishedFilter])
 
   const selected = bank.find((q) => q.id === selectedId)
-  const { pageItems, ...pagination } = usePagination(filtered, 10)
+  const { pageItems, ...pagination } = usePagination(filtered, 10, `${difficultyFilter}|${statusFilter}|${publishedFilter}`)
 
   return (
     <div className="stack stack-lg">
       <AdminTopbar title="Question Bank" subtitle={`${bank.length} questions across all subjects`} />
 
       <div className="row row-gap-md row-wrap">
-        <select className="select" style={{ width: 160 }} value={difficultyFilter} onChange={(e) => setDifficultyFilter(e.target.value)}>
+        <select className="select admin-filter-select" value={difficultyFilter} onChange={(e) => setDifficultyFilter(e.target.value)}>
           <option>All</option>
           {DIFFICULTIES.map((d) => <option key={d}>{d}</option>)}
         </select>
-        <select className="select" style={{ width: 180 }} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+        <select className="select admin-filter-select--wide" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option>All</option>
           {REVIEW_STATUSES.map((s) => <option key={s}>{s}</option>)}
         </select>
-        <select className="select" style={{ width: 160 }} value={publishedFilter} onChange={(e) => setPublishedFilter(e.target.value)}>
+        <select className="select admin-filter-select" value={publishedFilter} onChange={(e) => setPublishedFilter(e.target.value)}>
           <option value="All">All (published)</option>
           <option value="true">Published</option>
           <option value="false">Unpublished</option>
@@ -60,8 +62,8 @@ export default function QuestionBankPage() {
           </thead>
           <tbody>
             {pageItems.map((q) => (
-              <tr key={q.id} className="card-interactive" style={{ cursor: 'pointer' }} onClick={() => setSelectedId(q.id)}>
-                <td style={{ maxWidth: 420 }}>{q.text.slice(0, 70)}{q.text.length > 70 ? '…' : ''}</td>
+              <tr key={q.id} className="card-interactive" onClick={() => setSelectedId(q.id)}>
+                <td className="admin-question-cell">{q.text.slice(0, 70)}{q.text.length > 70 ? '…' : ''}</td>
                 <td>{q.type.toUpperCase()}</td>
                 <td>{q.difficulty}</td>
                 <td><span className={cn('status-badge', STATUS_CLASS[q.reviewStatus])}>{q.reviewStatus}</span></td>
@@ -69,7 +71,7 @@ export default function QuestionBankPage() {
                 <td onClick={(e) => e.stopPropagation()}>
                   <div className="row row-gap-sm">
                     <button className="btn btn-icon btn-ghost" onClick={() => { duplicateQuestion(q.id); toast.success('Question duplicated') }}><Copy size={16} /></button>
-                    <button className="btn btn-icon btn-ghost" onClick={() => { deleteQuestion(q.id); toast.success('Question deleted') }}><Trash2 size={16} /></button>
+                    <button className="btn btn-icon btn-ghost" onClick={() => setPendingDeleteId(q.id)}><Trash2 size={16} /></button>
                   </div>
                 </td>
               </tr>
@@ -77,12 +79,31 @@ export default function QuestionBankPage() {
           </tbody>
         </table>
         </div>
+        {filtered.length === 0 && (
+          <div className="empty-state">
+            <h2 className="heading-sm">No questions match these filters</h2>
+            <p className="text-secondary">Try a different difficulty, review status or published filter.</p>
+          </div>
+        )}
         <Pagination
           {...pagination}
           onPageChange={pagination.setPage}
           onPageSizeChange={pagination.setPageSize}
         />
       </div>
+
+      <ConfirmDialog
+        open={!!pendingDeleteId}
+        title="Delete this question?"
+        description="It will be removed from the question bank and any tests that reference it. This cannot be undone."
+        confirmLabel="Delete question"
+        onCancel={() => setPendingDeleteId(null)}
+        onConfirm={() => {
+          deleteQuestion(pendingDeleteId)
+          toast.success('Question deleted')
+          setPendingDeleteId(null)
+        }}
+      />
 
       {selected && (
         <div className="admin-question-editor">
@@ -91,18 +112,34 @@ export default function QuestionBankPage() {
             <textarea className="textarea" value={selected.text} onChange={(e) => updateQuestion(selected.id, { text: e.target.value })} />
 
             <div className="row row-gap-md row-wrap">
-              <select className="select" style={{ width: 160 }} value={selected.difficulty} onChange={(e) => updateQuestion(selected.id, { difficulty: e.target.value })}>
+              <select className="select admin-filter-select" value={selected.difficulty} onChange={(e) => updateQuestion(selected.id, { difficulty: e.target.value })}>
                 {DIFFICULTIES.map((d) => <option key={d}>{d}</option>)}
               </select>
-              <input className="input" style={{ width: 120 }} type="number" value={selected.examYear} onChange={(e) => updateQuestion(selected.id, { examYear: Number(e.target.value) })} placeholder="Exam year" />
-              <input className="input" style={{ width: 200 }} value={selected.source} onChange={(e) => updateQuestion(selected.id, { source: e.target.value })} placeholder="Source" />
+              <input
+                className="input admin-filter-input--sm"
+                type="number"
+                value={selected.examYear}
+                onChange={(e) => updateQuestion(selected.id, { examYear: e.target.value === '' ? '' : Number(e.target.value) })}
+                placeholder="Exam year"
+              />
+              <input className="input admin-filter-input--md" value={selected.source} onChange={(e) => updateQuestion(selected.id, { source: e.target.value })} placeholder="Source" />
             </div>
 
             {selected.type === 'numerical' ? (
               <div className="row row-gap-md">
-                <input className="input" style={{ width: 120 }} value={selected.answerRange?.[0]} onChange={(e) => updateQuestion(selected.id, { answerRange: [Number(e.target.value), selected.answerRange?.[1]] })} />
+                <input
+                  className="input admin-filter-input--sm"
+                  type="number"
+                  value={selected.answerRange?.[0] ?? ''}
+                  onChange={(e) => updateQuestion(selected.id, { answerRange: [e.target.value === '' ? '' : Number(e.target.value), selected.answerRange?.[1]] })}
+                />
                 <span className="text-secondary">to</span>
-                <input className="input" style={{ width: 120 }} value={selected.answerRange?.[1]} onChange={(e) => updateQuestion(selected.id, { answerRange: [selected.answerRange?.[0], Number(e.target.value)] })} />
+                <input
+                  className="input admin-filter-input--sm"
+                  type="number"
+                  value={selected.answerRange?.[1] ?? ''}
+                  onChange={(e) => updateQuestion(selected.id, { answerRange: [selected.answerRange?.[0], e.target.value === '' ? '' : Number(e.target.value)] })}
+                />
               </div>
             ) : (
               <div className="stack stack-sm">
@@ -122,8 +159,7 @@ export default function QuestionBankPage() {
                       {opt.key}
                     </label>
                     <input
-                      className="input"
-                      style={{ flex: 1 }}
+                      className="input flex-1-minw0"
                       value={opt.text}
                       onChange={(e) => updateQuestion(selected.id, {
                         options: selected.options.map((o) => (o.key === opt.key ? { ...o, text: e.target.value } : o)),

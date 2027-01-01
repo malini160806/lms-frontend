@@ -3,6 +3,7 @@ import { toast } from 'react-toastify'
 import { Plus, Trash2, ArrowRight, ArrowLeft, Search } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { useAdminStore } from '@/store/adminStore'
 import { useQuestionBankStore } from '@/store/questionBankStore'
 import { tests } from '@/data/mock/tests'
@@ -22,6 +23,7 @@ export default function TestBuilderPage() {
   const [sections, setSections] = useState([{ id: 'sec-1', name: 'Civil Engineering', marksPerQuestion: 2, negativeMarkingFraction: 0.33, questionIds: [] }])
   const [search, setSearch] = useState('')
   const [activeSection, setActiveSection] = useState(0)
+  const [pendingDeleteId, setPendingDeleteId] = useState(null)
 
   const totalMarks = sections.reduce((sum, s) => sum + s.questionIds.length * s.marksPerQuestion, 0)
   const totalQuestions = sections.reduce((sum, s) => sum + s.questionIds.length, 0)
@@ -82,7 +84,7 @@ export default function TestBuilderPage() {
                   <td><span className="status-badge status-badge--info">{t.status}</span></td>
                   <td>
                     {builtTests.some((b) => b.id === t.id) && (
-                      <button className="btn btn-icon btn-ghost" onClick={() => deleteBuiltTest(t.id)}><Trash2 size={16} /></button>
+                      <button className="btn btn-icon btn-ghost" onClick={() => setPendingDeleteId(t.id)}><Trash2 size={16} /></button>
                     )}
                   </td>
                 </tr>
@@ -92,6 +94,19 @@ export default function TestBuilderPage() {
           </div>
           <Pagination {...testsPagination} onPageChange={testsPagination.setPage} onPageSizeChange={testsPagination.setPageSize} />
         </div>
+
+        <ConfirmDialog
+          open={!!pendingDeleteId}
+          title="Delete this test?"
+          description="Students will no longer see it in their test list. This cannot be undone."
+          confirmLabel="Delete test"
+          onCancel={() => setPendingDeleteId(null)}
+          onConfirm={() => {
+            deleteBuiltTest(pendingDeleteId)
+            toast.success('Test deleted')
+            setPendingDeleteId(null)
+          }}
+        />
       </div>
     )
   }
@@ -107,7 +122,7 @@ export default function TestBuilderPage() {
       </div>
 
       {step === 0 && (
-        <div className="card stack stack-md" style={{ maxWidth: 480 }}>
+        <div className="card stack stack-md test-builder-overview-card">
           <FormField label="Test name"><Input value={overview.name} onChange={(e) => setOverview({ ...overview, name: e.target.value })} /></FormField>
           <FormField label="Course">
             <select className="select" value={overview.courseId} onChange={(e) => setOverview({ ...overview, courseId: e.target.value })}>
@@ -119,7 +134,13 @@ export default function TestBuilderPage() {
               {batches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
             </select>
           </FormField>
-          <FormField label="Duration (minutes)"><Input type="number" value={overview.durationMinutes} onChange={(e) => setOverview({ ...overview, durationMinutes: Number(e.target.value) })} /></FormField>
+          <FormField label="Duration (minutes)">
+            <Input
+              type="number"
+              value={overview.durationMinutes}
+              onChange={(e) => setOverview({ ...overview, durationMinutes: e.target.value === '' ? '' : Number(e.target.value) })}
+            />
+          </FormField>
         </div>
       )}
 
@@ -133,15 +154,28 @@ export default function TestBuilderPage() {
                 <tr key={s.id}>
                   <td><Input value={s.name} onChange={(e) => setSections((secs) => secs.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} /></td>
                   <td>{s.questionIds.length}</td>
-                  <td><Input type="number" value={s.marksPerQuestion} onChange={(e) => setSections((secs) => secs.map((x, j) => j === i ? { ...x, marksPerQuestion: Number(e.target.value) } : x))} /></td>
-                  <td><Input type="number" step="0.01" value={s.negativeMarkingFraction} onChange={(e) => setSections((secs) => secs.map((x, j) => j === i ? { ...x, negativeMarkingFraction: Number(e.target.value) } : x))} /></td>
+                  <td>
+                    <Input
+                      type="number"
+                      value={s.marksPerQuestion}
+                      onChange={(e) => setSections((secs) => secs.map((x, j) => j === i ? { ...x, marksPerQuestion: e.target.value === '' ? '' : Number(e.target.value) } : x))}
+                    />
+                  </td>
+                  <td>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      value={s.negativeMarkingFraction}
+                      onChange={(e) => setSections((secs) => secs.map((x, j) => j === i ? { ...x, negativeMarkingFraction: e.target.value === '' ? '' : Number(e.target.value) } : x))}
+                    />
+                  </td>
                   <td>{sections.length > 1 && <button className="btn btn-icon btn-ghost" onClick={() => setSections((secs) => secs.filter((_, j) => j !== i))}><Trash2 size={14} /></button>}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           </div>
-          <Button variant="secondary" style={{ marginTop: 'var(--space-3)' }} onClick={() => setSections((s) => [...s, { id: `sec-${Date.now()}`, name: 'New section', marksPerQuestion: 1, negativeMarkingFraction: 0.33, questionIds: [] }])}>
+          <Button variant="secondary" className="test-builder-add-section-btn" onClick={() => setSections((s) => [...s, { id: `sec-${Date.now()}`, name: 'New section', marksPerQuestion: 1, negativeMarkingFraction: 0.33, questionIds: [] }])}>
             <Plus size={14} /> Add section
           </Button>
         </div>
@@ -150,10 +184,10 @@ export default function TestBuilderPage() {
       {step === 2 && (
         <div className="stack stack-md">
           <div className="row row-gap-md">
-            <select className="select" style={{ width: 240 }} value={activeSection} onChange={(e) => setActiveSection(Number(e.target.value))}>
+            <select className="select test-builder-section-select" value={activeSection} onChange={(e) => setActiveSection(Number(e.target.value))}>
               {sections.map((s, i) => <option key={s.id} value={i}>{s.name} ({s.questionIds.length} selected)</option>)}
             </select>
-            <div className="input-group" style={{ flex: 1 }}>
+            <div className="input-group admin-search-group">
               <Search className="input-group__icon" size={18} />
               <input className="input" placeholder="Search question bank…" value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>

@@ -1,6 +1,8 @@
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Users, ArrowLeft } from 'lucide-react'
 import { getTestById } from '@/data/mock/tests'
+import { useExamStore } from '@/store/examStore'
+import { scoreAttempt } from '@/utils/examScoring'
 import { Button } from '@/components/ui/Button'
 
 const RING_RADIUS = 42
@@ -36,10 +38,22 @@ export default function TestResultPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const test = getTestById(testId)
+  const attempt = useExamStore((s) => s.getAttempt(testId))
 
   if (!test) return <div className="empty-state"><h2 className="heading-sm">Test not found</h2></div>
 
-  const result = buildResult(test, location.state)
+  // Prefer router navigation state (the fast path straight off a submit),
+  // but a persisted, submitted examStore attempt (survives a refresh, or
+  // coming back to this route later from the test list) recomputes the same
+  // result - only the static, never-attempted `test.result` mock fallback
+  // means there is genuinely nothing to show.
+  const recoveredFromAttempt = !location.state && attempt?.submitted
+    ? {
+        ...scoreAttempt(test, attempt.responses),
+        timeTakenMinutes: Math.round((attempt.submittedAt - attempt.startedAt) / 60000),
+      }
+    : null
+  const result = buildResult(test, location.state ?? recoveredFromAttempt)
 
   if (!result) {
     return (
@@ -121,7 +135,9 @@ export default function TestResultPage() {
       <div className="laptop-only stack stack-lg">
         <div className="row-between result-title-group">
           <div>
-            <span className="text-caption text-caption--primary">Completed · {test.scheduledLabel}</span>
+            <span className="text-caption text-caption--primary">
+              {test.status === 'completed' ? test.scheduledLabel : 'Completed'}
+            </span>
             <h1 className="heading-sm">{test.title} — Result</h1>
           </div>
           <Button onClick={() => navigate(`/app/tests/${test.id}/review`)}>Review answers</Button>

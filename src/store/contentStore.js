@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { notesByTopic } from '@/data/mock/notes'
+import { notesByTopic, getNotesByTopic } from '@/data/mock/notes'
 
 export const BLOCK_TYPES = ['text', 'image', 'formula', 'video', 'pdf']
 
@@ -19,7 +19,10 @@ export const useContentStore = create(
       visibility: {}, // { [topicId]: boolean } - defaults to visible
       history: {}, // { [topicId]: [{ savedAt, blocks }] }
 
-      getBlocks: (topicId) => get().contentByTopic[topicId] ?? [],
+      // Falls back to the static default note (same as the old direct-import
+      // path) only for a topic the editor has never touched - once an admin
+      // edits a topic's blocks, contentByTopic[topicId] always wins.
+      getBlocks: (topicId) => get().contentByTopic[topicId] ?? getNotesByTopic(topicId),
       isVisible: (topicId) => get().visibility[topicId] ?? true,
 
       addBlock: (topicId, type) =>

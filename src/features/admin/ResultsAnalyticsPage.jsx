@@ -7,6 +7,7 @@ import { tests } from '@/data/mock/tests'
 import { generateAttempts, generateQuestionAccuracy, generateTestSummary } from '@/data/mock/resultsAnalytics'
 import { Button } from '@/components/ui/Button'
 import { usePagination } from '@/utils/usePagination'
+import { useDismissableOverlay } from '@/utils/useDismissableOverlay'
 
 export default function ResultsAnalyticsPage() {
   const completedTests = tests.filter((t) => t.status === 'completed')
@@ -20,15 +21,20 @@ export default function ResultsAnalyticsPage() {
   const accuracyData = useMemo(() => generateQuestionAccuracy(testId), [testId])
   const summary = useMemo(() => generateTestSummary(testId), [testId])
   const visibleAttempts = attempts.filter((a) => a.studentName.toLowerCase().includes(search.toLowerCase()))
-  const { pageItems: accuracyPage, ...accuracyPagination } = usePagination(accuracyData, 10)
-  const { pageItems: attemptsPage, ...attemptsPagination } = usePagination(visibleAttempts, 10)
+  const { pageItems: accuracyPage, ...accuracyPagination } = usePagination(accuracyData, 10, testId)
+  const { pageItems: attemptsPage, ...attemptsPagination } = usePagination(visibleAttempts, 10, `${testId}|${search}`)
+
+  function closeVoidDialog() {
+    setVoidTarget(null)
+    setVoidReason('')
+  }
+  const voidDialogRef = useDismissableOverlay(!!voidTarget, closeVoidDialog)
 
   function confirmVoid() {
     if (!voidReason.trim()) return
     setVoidedIds((ids) => [...ids, voidTarget])
     toast.success('Attempt voided')
-    setVoidTarget(null)
-    setVoidReason('')
+    closeVoidDialog()
   }
 
   function exportCsv() {
@@ -52,7 +58,7 @@ export default function ResultsAnalyticsPage() {
       <AdminTopbar title="Results & Analytics" subtitle="Per-test performance breakdown" />
 
       <div className="row row-gap-md row-wrap">
-        <select className="select" style={{ width: 280 }} value={testId} onChange={(e) => setTestId(e.target.value)}>
+        <select className="select admin-results-test-select" value={testId} onChange={(e) => setTestId(e.target.value)}>
           {completedTests.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}
         </select>
         <Button variant="secondary" onClick={exportCsv}><Download size={14} /> Export CSV</Button>
@@ -62,7 +68,7 @@ export default function ResultsAnalyticsPage() {
         <div className="admin-metric-card">
           <span className="text-caption">Total attempts</span>
           <span className="heading-md">{summary.totalAttempts}</span>
-          <span className="status-badge status-badge--success" style={{ alignSelf: 'flex-start' }}>
+          <span className="status-badge status-badge--success admin-metric-card__badge">
             {summary.batchParticipationPercent}% batch participation
           </span>
         </div>
@@ -70,7 +76,7 @@ export default function ResultsAnalyticsPage() {
           <span className="text-caption">Average score</span>
           <span className="heading-md">
             {Math.round(attempts.reduce((s, a) => s + a.score, 0) / attempts.length * 10) / 10}
-            <span className="text-secondary" style={{ fontSize: 'var(--text-md)', fontWeight: 500 }}> / 100</span>
+            <span className="text-secondary admin-metric-card__unit"> / 100</span>
           </span>
           <span className="text-secondary">Pass mark: {summary.passMark}.0</span>
         </div>
@@ -114,8 +120,7 @@ export default function ResultsAnalyticsPage() {
           <div className="row-between row-wrap">
             <h2 className="heading-sm">Student attempts</h2>
             <input
-              className="input"
-              style={{ maxWidth: 200 }}
+              className="input admin-results-search"
               placeholder="Search student…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -155,17 +160,25 @@ export default function ResultsAnalyticsPage() {
       </div>
 
       {voidTarget && (
-        <div className="modal-overlay" onClick={() => setVoidTarget(null)}>
-          <div className="modal-content stack stack-md" style={{ maxWidth: 400, margin: '15vh auto' }} onClick={(e) => e.stopPropagation()}>
-            <h3 className="heading-sm">Void attempt?</h3>
+        <div className="modal-overlay" onClick={closeVoidDialog}>
+          <div
+            ref={voidDialogRef}
+            className="modal-content modal-content--sm stack stack-md"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="void-attempt-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 id="void-attempt-title" className="heading-sm">Void attempt?</h3>
             <textarea
               className="textarea"
+              aria-label="Reason for voiding this attempt"
               placeholder="Reason for voiding this attempt…"
               value={voidReason}
               onChange={(e) => setVoidReason(e.target.value)}
             />
             <div className="row row-gap-md row-end">
-              <Button variant="secondary" onClick={() => setVoidTarget(null)}>Cancel</Button>
+              <Button variant="secondary" onClick={closeVoidDialog}>Cancel</Button>
               <Button variant="danger" disabled={!voidReason.trim()} onClick={confirmVoid}>Void attempt</Button>
             </div>
           </div>

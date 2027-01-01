@@ -22,7 +22,7 @@ export default function BookmarksPage() {
     <div className="stack stack-lg">
       <h1 className="heading-lg">Bookmarks</h1>
 
-      <div className="segmented-control" style={{ maxWidth: 280 }}>
+      <div className="segmented-control segmented-control--narrow">
         {TABS.map((t) => (
           <button key={t} className={cn('segmented-control__option', tab === t && 'is-active')} onClick={() => setTab(t)}>
             {t}
@@ -42,9 +42,9 @@ export default function BookmarksPage() {
                   <div className="icon-tile icon-tile--notes">
                     <FileQuestion size={18} strokeWidth={1.75} />
                   </div>
-                  <div style={{ flex: 1 }}>
+                  <div className="flex-1-minw0">
                     <span className="chip chip--primary">{subject?.name}</span>
-                    <p className="text-body" style={{ marginTop: 'var(--space-2)' }}>{q.text}</p>
+                    <p className="text-body bookmark-card__title">{q.text}</p>
                   </div>
                   <Link to={`/app/practice/${q.topicId}`} className="btn btn-secondary btn-sm">Open</Link>
                   <button className="btn btn-icon btn-ghost" onClick={() => toggleQuestion(q.id)} aria-label="Remove bookmark">
@@ -66,9 +66,9 @@ export default function BookmarksPage() {
                 <div className="icon-tile icon-tile--folder">
                   <Bookmark size={18} strokeWidth={1.75} />
                 </div>
-                <div style={{ flex: 1 }}>
+                <div className="flex-1-minw0">
                   <span className="chip chip--primary">{subject?.name}</span>
-                  <p className="text-body" style={{ marginTop: 'var(--space-2)' }}>{topic.name}</p>
+                  <p className="text-body bookmark-card__title">{topic.name}</p>
                 </div>
                 <Link to={`/app/notes/${topic.subjectId}/${topic.id}`} className="btn btn-secondary btn-sm">Open</Link>
                 <button className="btn btn-icon btn-ghost" onClick={() => toggleNote(topic.id)} aria-label="Remove bookmark">

@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
-import { getSubjectProgress, getFavorites } from '@/data/mock/progress'
+import { getFavorites } from '@/data/mock/progress'
+import { subjects } from '@/data/mock/subjects'
 import { useAuthStore } from '@/store/authStore'
+import { usePracticeStore } from '@/store/practiceStore'
 
 export function SecondarySidebar() {
   const user = useAuthStore((s) => s.user)
-  const subjectProgress = getSubjectProgress(user?.id)
+  const getSubjectPercent = usePracticeStore((s) => s.getSubjectPercent)
   const favorites = getFavorites(user?.id)
 
   return (
@@ -16,17 +18,20 @@ export function SecondarySidebar() {
       <div className="secondary-sidebar__section">
         <div className="secondary-sidebar__title">Subjects</div>
         <div className="stack stack-md">
-          {subjectProgress.map((s) => (
-            <div key={s.subjectId} className="stack stack-sm">
-              <div className="row-between">
-                <span className="text-body">{s.name}</span>
-                <span className="text-secondary">{s.percent}%</span>
+          {subjects.map((s) => {
+            const percent = getSubjectPercent(s.id)
+            return (
+              <div key={s.id} className="stack stack-sm">
+                <div className="row-between">
+                  <span className="text-body">{s.name}</span>
+                  <span className="text-secondary">{percent}%</span>
+                </div>
+                <div className="onboarding-progress-track">
+                  <div className="onboarding-progress-fill" style={{ '--progress': `${percent}%` }} />
+                </div>
               </div>
-              <div className="onboarding-progress-track">
-                <div className="onboarding-progress-fill" style={{ '--progress': `${s.percent}%` }} />
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
 

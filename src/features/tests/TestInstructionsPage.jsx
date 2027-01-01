@@ -40,7 +40,7 @@ export default function TestInstructionsPage() {
           <InstructionsBody test={test} totalQuestions={totalQuestions} />
         </main>
         <footer className="instructions-mobile__footer">
-          <label className="checkbox-row" style={{ marginBottom: 'var(--space-3)' }}>
+          <label className="checkbox-row checkbox-row--spaced">
             <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
             I accept the negative marking scheme above.
           </label>
@@ -78,9 +78,9 @@ function InstructionsBody({ test, totalQuestions }) {
         <h2 className="heading-sm">Sections &amp; negative marking</h2>
         <div className="stack">
           {test.sections.map((s, i) => (
-            <div key={s.id} className="row-between" style={i > 0 ? { borderTop: '1px solid var(--color-border)', paddingTop: 'var(--space-3)', marginTop: 'var(--space-3)' } : undefined}>
+            <div key={s.id} className={i > 0 ? 'row-between instructions-section-row' : 'row-between'}>
               <div>
-                <div className="text-body" style={{ fontWeight: 700 }}>{s.name}</div>
+                <div className="text-body text-strong">{s.name}</div>
                 <div className="text-secondary">{s.questionIds.length} Qs &middot; {s.marksPerQuestion} marks each</div>
               </div>
               <span className="chip chip--danger">
@@ -91,9 +91,9 @@ function InstructionsBody({ test, totalQuestions }) {
         </div>
       </div>
 
-      <div className="card stack stack-sm" style={{ background: 'var(--color-primary-soft)', borderColor: 'var(--color-primary-border)' }}>
+      <div className="card stack stack-sm instructions-rules-card">
         <h2 className="heading-sm">Timer &amp; rules</h2>
-        <ul className="stack stack-sm" style={{ listStyle: 'disc', paddingLeft: 'var(--space-5)' }}>
+        <ul className="stack stack-sm instructions-rules-list">
           <li className="text-secondary">Timer runs continuously and auto-submits at 00:00.</li>
           <li className="text-secondary">Explanations stay locked until you submit your attempt.</li>
           <li className="text-secondary">You may navigate freely between sections and change answers until you submit.</li>

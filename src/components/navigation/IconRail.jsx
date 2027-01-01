@@ -28,6 +28,7 @@ export function IconRail() {
           key={to}
           to={to}
           title={label}
+          aria-label={label}
           className={({ isActive }) => cn('icon-rail__link', isActive && 'is-active')}
         >
           <Icon size={20} strokeWidth={1.75} />
@@ -39,6 +40,7 @@ export function IconRail() {
           key={to}
           to={to}
           title={label}
+          aria-label={label}
           className={({ isActive }) => cn('icon-rail__link', isActive && 'is-active')}
         >
           <Icon size={20} strokeWidth={1.75} />

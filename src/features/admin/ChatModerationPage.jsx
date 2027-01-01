@@ -3,8 +3,8 @@ import { toast } from 'react-toastify'
 import { Trash2, UserX, CheckCircle2 } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
 import { Pagination } from '@/components/ui/Pagination'
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { useChatStore } from '@/store/chatStore'
-import { Button } from '@/components/ui/Button'
 import { usePagination } from '@/utils/usePagination'
 
 export default function ChatModerationPage() {
@@ -35,7 +35,7 @@ export default function ChatModerationPage() {
               return (
                 <tr key={r.id}>
                   <td>{r.reportedBy}</td>
-                  <td style={{ maxWidth: 320 }}>{message ? message.text : '(message already removed)'}</td>
+                  <td className="admin-chat-report-message">{message ? message.text : '(message already removed)'}</td>
                   <td>{r.reason}</td>
                   <td>
                     <span className={`status-badge ${r.resolved ? 'status-badge--success' : 'status-badge--warning'}`}>
@@ -49,9 +49,11 @@ export default function ChatModerationPage() {
                           <Trash2 size={16} />
                         </button>
                       )}
-                      <button className="btn btn-icon btn-ghost" onClick={() => setConfirmAction({ type: 'member', id: message?.senderId, label: `Remove ${message?.senderName} from the batch?` })}>
-                        <UserX size={16} />
-                      </button>
+                      {message && (
+                        <button className="btn btn-icon btn-ghost" onClick={() => setConfirmAction({ type: 'member', id: message.senderId, label: `Remove ${message.senderName} from the batch?` })}>
+                          <UserX size={16} />
+                        </button>
+                      )}
                       {!r.resolved && (
                         <button className="btn btn-secondary btn-sm" onClick={() => { resolveReport(r.id); toast.success('Report resolved') }}>
                           <CheckCircle2 size={14} /> Resolve
@@ -68,18 +70,13 @@ export default function ChatModerationPage() {
         <Pagination {...pagination} onPageChange={pagination.setPage} onPageSizeChange={pagination.setPageSize} />
       </div>
 
-      {confirmAction && (
-        <div className="modal-overlay" onClick={() => setConfirmAction(null)}>
-          <div className="modal-content stack stack-md" style={{ maxWidth: 400, margin: '15vh auto' }} onClick={(e) => e.stopPropagation()}>
-            <h3 className="heading-sm">{confirmAction.label}</h3>
-            <p className="text-secondary">This action cannot be undone.</p>
-            <div className="row row-gap-md row-end">
-              <Button variant="secondary" onClick={() => setConfirmAction(null)}>Cancel</Button>
-              <Button variant="danger" onClick={runConfirmed}>Confirm</Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={!!confirmAction}
+        title={confirmAction?.label}
+        description="This action cannot be undone."
+        onCancel={() => setConfirmAction(null)}
+        onConfirm={runConfirmed}
+      />
     </div>
   )
 }

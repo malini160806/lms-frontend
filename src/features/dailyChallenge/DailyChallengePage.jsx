@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Flame, Trophy, CheckCircle2, XCircle, ArrowRight, ArrowLeft } from 'lucide-react'
 import { dailyChallenge } from '@/data/mock/dashboard'
@@ -10,8 +10,16 @@ import { Button } from '@/components/ui/Button'
 import { cn } from '@/utils/cn'
 import { formatCountdownShort } from '@/utils/time'
 
+const PLAYER_DURATION_SECONDS = 10 * 60
+
 function timeLeftLabel() {
   return formatCountdownShort(dailyChallenge.expiresAt())
+}
+
+function formatPlayerTime(totalSeconds) {
+  const m = Math.floor(totalSeconds / 60)
+  const s = totalSeconds % 60
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
 }
 
 const TABS = [
@@ -27,6 +35,10 @@ export default function DailyChallengePage() {
   const [response, setResponse] = useState(null)
   const [checked, setChecked] = useState(false)
   const [correctCount, setCorrectCount] = useState(0)
+  const [playerEndAt, setPlayerEndAt] = useState(null)
+  const [remainingSeconds, setRemainingSeconds] = useState(PLAYER_DURATION_SECONDS)
+  const correctCountRef = useRef(correctCount)
+  correctCountRef.current = correctCount
 
   const user = useAuthStore((s) => s.user)
   const { getAttemptsLeftToday, recordAttempt } = useChallengeStore()
@@ -34,6 +46,26 @@ export default function DailyChallengePage() {
   const question = dailyChallengeQuestions[index]
   const reachedPlayer = phase === 'player' || phase === 'result'
   const reachedResult = phase === 'result'
+
+  // The player view showed a hardcoded "08:42" that never moved - this
+  // actually counts down from the same 10 minutes the intro screen
+  // advertises, and auto-submits whatever's answered so far at zero.
+  useEffect(() => {
+    if (phase !== 'player' || !playerEndAt) return undefined
+    function tick() {
+      const secs = Math.max(0, Math.round((playerEndAt - Date.now()) / 1000))
+      setRemainingSeconds(secs)
+      if (secs === 0) {
+        const percent = Math.round((correctCountRef.current / dailyChallengeQuestions.length) * 100)
+        recordAttempt(percent)
+        setPhase('result')
+      }
+    }
+    tick()
+    const interval = setInterval(tick, 1000)
+    return () => clearInterval(interval)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, playerEndAt])
 
   function selectOption(key) {
     if (checked) return
@@ -59,6 +91,8 @@ export default function DailyChallengePage() {
     setResponse(null)
     setChecked(false)
     setCorrectCount(0)
+    setRemainingSeconds(PLAYER_DURATION_SECONDS)
+    setPlayerEndAt(Date.now() + PLAYER_DURATION_SECONDS * 1000)
   }
 
   function nextQuestion() {
@@ -87,7 +121,7 @@ export default function DailyChallengePage() {
       <div className="challenge-intro stack stack-lg">
         <div className="challenge-intro-card row-between row-wrap">
           <div>
-            <span className="text-caption" style={{ color: 'var(--color-primary)' }}>
+            <span className="text-caption text-caption--primary">
               {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}
             </span>
             <h2 className="heading-sm">{dailyChallengeQuestions.length} Questions · 10 mins</h2>
@@ -128,19 +162,18 @@ export default function DailyChallengePage() {
         <div className="practice-main stack stack-lg">
           <div className="row-between">
             <span className="chip chip--primary">Question {index + 1} of {dailyChallengeQuestions.length}</span>
-            <span className="text-mono text-warning" style={{ fontWeight: 700 }}>08:42</span>
+            <span className="text-mono text-warning text-strong">{formatPlayerTime(remainingSeconds)}</span>
           </div>
           <div className="onboarding-progress-track">
             <div className="onboarding-progress-fill" style={{ '--progress': `${((index + 1) / dailyChallengeQuestions.length) * 100}%` }} />
           </div>
 
           <div className="card stack stack-lg">
-            <p className="text-body" style={{ fontSize: 'var(--text-lg)' }}>{question.text}</p>
+            <p className="text-body question-text">{question.text}</p>
             <div className="stack stack-sm">
               {question.type === 'numerical' ? (
                 <input
-                  className="input text-mono"
-                  style={{ maxWidth: 240 }}
+                  className="input text-mono numerical-answer-input"
                   placeholder="Enter numeric answer"
                   value={response ?? ''}
                   disabled={checked}
@@ -158,7 +191,7 @@ export default function DailyChallengePage() {
                   return (
                     <button key={option.key} className={cn('option-card', state)} onClick={() => selectOption(option.key)} disabled={checked}>
                       <span className="option-card__badge">{option.key}</span>
-                      <span style={{ flex: 1 }}>{option.text}</span>
+                      <span className="option-card__label">{option.text}</span>
                       {checked && isCorrectOption && <CheckCircle2 size={18} className="text-success" />}
                       {checked && isSelected && !isCorrectOption && <XCircle size={18} className="text-danger" />}
                     </button>
@@ -169,7 +202,7 @@ export default function DailyChallengePage() {
 
             {checked && (
               <div className={cn('card', answerCorrect ? 'explanation-card--correct' : 'explanation-card--incorrect')}>
-                <span className="text-body" style={{ fontWeight: 700 }}>{answerCorrect ? 'Correct!' : 'Not quite'}</span>
+                <span className="text-body text-strong">{answerCorrect ? 'Correct!' : 'Not quite'}</span>
                 <p className="text-secondary">{question.explanation}</p>
               </div>
             )}
@@ -194,7 +227,7 @@ export default function DailyChallengePage() {
   function ResultBody() {
     return (
       <div className="topic-result stack stack-lg">
-        <div className="card stack stack-lg text-center" style={{ alignItems: 'center' }}>
+        <div className="card stack stack-lg text-center challenge-result-card">
           <Trophy size={32} className="text-warning" />
           <h1 className="heading-lg">{percent}% today</h1>
           <p className="text-secondary">{correctCount} of {dailyChallengeQuestions.length} correct · +{dailyChallenge.xpBonus} XP earned</p>

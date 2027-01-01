@@ -53,8 +53,8 @@ const ChatModerationPage = lazy(() => import('@/features/admin/ChatModerationPag
 
 function Fallback() {
   return (
-    <div className="row-center" style={{ minHeight: '40vh' }}>
-      <div className="skeleton" style={{ width: 120, height: 32 }} />
+    <div className="row-center route-fallback">
+      <div className="skeleton" />
     </div>
   )
 }

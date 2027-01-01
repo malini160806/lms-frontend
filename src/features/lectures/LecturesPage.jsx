@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { toast } from 'react-toastify'
 import { ArrowLeft, PlayCircle, CheckCircle2, Play, UploadCloud, FileText, Download } from 'lucide-react'
 import { lectureModules, assignments } from '@/data/mock/lectures'
+import { useAssignmentStore } from '@/store/assignmentStore'
 import { formatShortDate } from '@/utils/time'
 import { cn } from '@/utils/cn'
 
@@ -11,10 +13,11 @@ const STATUS_CLASS = { pending: 'status-badge--warning', submitted: 'status-badg
 export default function LecturesPage() {
   const [selectedId, setSelectedId] = useState(lectureModules[0].lectures[0].id)
   const [mobileView, setMobileView] = useState('detail')
+  const getAssignmentState = useAssignmentStore((s) => s.getAssignmentState)
   const allLectures = lectureModules.flatMap((m) => m.lectures)
   const selected = allLectures.find((l) => l.id === selectedId)
   const selectedModule = lectureModules.find((m) => m.lectures.some((l) => l.id === selectedId))
-  const relatedAssignment = assignments.find((a) => a.lectureId === selected?.id)
+  const relatedAssignment = getAssignmentState(assignments.find((a) => a.lectureId === selected?.id))
 
   function openLecture(id) {
     setSelectedId(id)
@@ -36,13 +39,13 @@ export default function LecturesPage() {
               {lectureModules.map((module) => (
                 <div key={module.id}>
                   <span className="text-caption">{module.name}</span>
-                  <div className="stack stack-sm" style={{ marginTop: 'var(--space-2)' }}>
+                  <div className="stack stack-sm lecture-module-list">
                     {module.lectures.map((lec) => (
                       <button key={lec.id} className="lecture-row" onClick={() => openLecture(lec.id)}>
-                        <div className="icon-tile icon-tile--video" style={{ width: 32, height: 32 }}>
+                        <div className="icon-tile icon-tile--video icon-tile--sm">
                           <PlayCircle size={16} strokeWidth={1.75} />
                         </div>
-                        <div style={{ flex: 1 }}>
+                        <div className="flex-1-minw0">
                           <div className="text-body">{lec.title}</div>
                           <div className="text-secondary">{lec.durationMinutes} min</div>
                         </div>
@@ -72,7 +75,7 @@ export default function LecturesPage() {
                     <Play size={20} strokeWidth={1.75} />
                   </div>
                   <div>
-                    <div className="text-body" style={{ fontWeight: 700 }}>{selected?.title}</div>
+                    <div className="text-body text-strong">{selected?.title}</div>
                     <div className="text-secondary">Video · {selected?.durationMinutes} mins</div>
                   </div>
                 </div>
@@ -86,7 +89,7 @@ export default function LecturesPage() {
                       <FileText size={20} strokeWidth={1.75} />
                     </div>
                     <div>
-                      <div className="text-body" style={{ fontWeight: 700 }}>{selectedModule.handout.title}</div>
+                      <div className="text-body text-strong">{selectedModule.handout.title}</div>
                       <div className="text-secondary">PDF · {selectedModule.handout.sizeLabel}</div>
                     </div>
                   </div>
@@ -105,7 +108,7 @@ export default function LecturesPage() {
                   <div>
                     <h2 className="heading-sm">{relatedAssignment.title}</h2>
                     {relatedAssignment.feedback && (
-                      <p className="text-secondary" style={{ marginTop: 'var(--space-1)' }}>
+                      <p className="text-secondary lecture-feedback-quote">
                         Feedback: &ldquo;{relatedAssignment.feedback}&rdquo;
                       </p>
                     )}
@@ -129,17 +132,17 @@ export default function LecturesPage() {
           {lectureModules.map((module) => (
             <div key={module.id}>
               <span className="text-caption">{module.name}</span>
-              <div className="stack stack-sm" style={{ marginTop: 'var(--space-2)' }}>
+              <div className="stack stack-sm lecture-module-list">
                 {module.lectures.map((lec) => (
                   <button
                     key={lec.id}
                     className={cn('lecture-row', lec.id === selectedId && 'is-selected')}
                     onClick={() => setSelectedId(lec.id)}
                   >
-                    <div className="icon-tile icon-tile--video" style={{ width: 32, height: 32 }}>
+                    <div className="icon-tile icon-tile--video icon-tile--sm">
                       <PlayCircle size={16} strokeWidth={1.75} />
                     </div>
-                    <div style={{ flex: 1 }}>
+                    <div className="flex-1-minw0">
                       <div className="text-body">{lec.title}</div>
                       <div className="text-secondary">{lec.durationMinutes} min</div>
                     </div>
@@ -153,7 +156,12 @@ export default function LecturesPage() {
 
         <div className="stack stack-lg lectures-layout__detail">
           <div className="video-player">
-            <button type="button" className="video-player__play" aria-label="Play lecture">
+            <button
+              type="button"
+              className="video-player__play"
+              aria-label="Play lecture"
+              onClick={() => toast.info('Video playback is a demo-only preview.')}
+            >
               <Play size={28} strokeWidth={0} fill="currentColor" />
             </button>
             <p className="video-player__title">{selected?.title}</p>
@@ -174,7 +182,7 @@ export default function LecturesPage() {
             {relatedAssignment && (
               <Link to={`/app/lectures/${selected.id}/assignment`} className="card card-interactive stack stack-sm">
                 <div className="row-between">
-                  <h3 className="heading-sm">{relatedAssignment.title}</h3>
+                  <h3 className="heading-sm flex-1-minw0">{relatedAssignment.title}</h3>
                   <span className={cn('status-badge', STATUS_CLASS[relatedAssignment.status])}>
                     {STATUS_LABEL[relatedAssignment.status]}
                   </span>
@@ -195,15 +203,18 @@ export default function LecturesPage() {
 
       <div className="card stack stack-md">
         <h2 className="heading-sm">All assignments</h2>
-        {assignments.map((a) => (
-          <Link key={a.id} to={`/app/lectures/${a.lectureId}/assignment`} className="row-between assignment-row">
-            <div>
-              <div className="text-body" style={{ fontWeight: 700 }}>{a.title}</div>
-              <div className="text-secondary">Due {formatShortDate(a.dueDate)}</div>
-            </div>
-            <span className={cn('status-badge', STATUS_CLASS[a.status])}>{STATUS_LABEL[a.status]}</span>
-          </Link>
-        ))}
+        {assignments.map((a) => {
+          const current = getAssignmentState(a)
+          return (
+            <Link key={a.id} to={`/app/lectures/${a.lectureId}/assignment`} className="row-between assignment-row">
+              <div>
+                <div className="text-body text-strong">{current.title}</div>
+                <div className="text-secondary">Due {formatShortDate(current.dueDate)}</div>
+              </div>
+              <span className={cn('status-badge', STATUS_CLASS[current.status])}>{STATUS_LABEL[current.status]}</span>
+            </Link>
+          )
+        })}
       </div>
       </div>
     </>

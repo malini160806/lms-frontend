@@ -12,6 +12,11 @@ export const useUiStore = create(
       closeMobileNavDrawer: () => set({ isMobileNavDrawerOpen: false }),
       toggleAdminSidebarCollapsed: () => set((s) => ({ isAdminSidebarCollapsed: !s.isAdminSidebarCollapsed })),
     }),
-    { name: 'c3one-ui' },
+    {
+      name: 'c3one-ui',
+      // The drawer is transient UI state, not a preference - persisting it
+      // would let a tab closed mid-open reopen the mobile drawer on next load.
+      partialize: (s) => ({ theme: s.theme, isAdminSidebarCollapsed: s.isAdminSidebarCollapsed }),
+    },
   ),
 )

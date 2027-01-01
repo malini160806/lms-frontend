@@ -15,6 +15,12 @@ export function getOrderedTopics() {
   )
 }
 
+function getSubjectTopicIds(subjectId) {
+  const subject = subjects.find((s) => s.id === subjectId)
+  if (!subject) return []
+  return subject.units.flatMap((u) => u.topics.map((t) => t.id))
+}
+
 function seedProgress() {
   const seeded = {
     'topic-som-1-1': { attempts: 3, bestPercent: 92, lastAttemptAt: '2026-11-02T10:00:00Z' },
@@ -56,6 +62,17 @@ export const usePracticeStore = create(
       },
 
       isTopicMastered: (topicId) => (get().topicProgress[topicId]?.bestPercent ?? 0) >= MASTERY_THRESHOLD,
+
+      // Average best-attempt percent across a subject's topics - the live
+      // counterpart to the old static per-subject mock percentages, so
+      // completing practice questions actually moves this number instead of
+      // it being a fixed decorative figure.
+      getSubjectPercent: (subjectId) => {
+        const topicIds = getSubjectTopicIds(subjectId)
+        if (topicIds.length === 0) return 0
+        const total = topicIds.reduce((sum, id) => sum + (get().topicProgress[id]?.bestPercent ?? 0), 0)
+        return Math.round(total / topicIds.length)
+      },
 
       reset: () => set({ topicProgress: seedProgress() }),
     }),

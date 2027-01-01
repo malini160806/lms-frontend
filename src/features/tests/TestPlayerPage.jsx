@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Flag, X, LayoutGrid } from 'lucide-react'
 import { getTestById, getQuestionsForTest } from '@/data/mock/tests'
-import { isAnswerCorrect } from '@/data/mock/questions'
 import { useExamStore } from '@/store/examStore'
 import { Button } from '@/components/ui/Button'
+import { useDismissableOverlay } from '@/utils/useDismissableOverlay'
+import { scoreAttempt } from '@/utils/examScoring'
 import { cn } from '@/utils/cn'
 
 function formatTime(totalSeconds) {
@@ -27,6 +28,8 @@ export default function TestPlayerPage() {
   const [showPalette, setShowPalette] = useState(false)
   const [showSubmitConfirm, setShowSubmitConfirm] = useState(false)
   const hasCountedDown = useRef(false)
+  const paletteDialogRef = useDismissableOverlay(showPalette, () => setShowPalette(false))
+  const submitDialogRef = useDismissableOverlay(showSubmitConfirm, () => setShowSubmitConfirm(false))
 
   useEffect(() => {
     if (test && !getAttempt(test.id)) {
@@ -105,27 +108,10 @@ export default function TestPlayerPage() {
 
   function handleSubmit() {
     submitAttempt(test.id)
-    let score = 0
-    let correct = 0
-    let wrong = 0
-    let unanswered = 0
-    allQuestions.forEach((q) => {
-      const r = attempt.responses[q.id]
-      if (r == null || r === '' || (Array.isArray(r) && r.length === 0)) {
-        unanswered += 1
-        return
-      }
-      if (isAnswerCorrect(q, r)) {
-        score += q.marks
-        correct += 1
-      } else {
-        score -= q.negativeMarks
-        wrong += 1
-      }
-    })
+    const { score, correct, wrong, unanswered } = scoreAttempt(test, attempt.responses)
     navigate(`/app/tests/${test.id}/result`, {
       state: {
-        score: Math.round(score * 100) / 100,
+        score,
         correct,
         wrong,
         unanswered,
@@ -174,7 +160,7 @@ export default function TestPlayerPage() {
   return (
     <div className="exam-player">
       <div className="exam-topbar">
-        <span className="text-body laptop-only" style={{ fontWeight: 700 }}>{test.title}</span>
+        <span className="text-body text-strong laptop-only">{test.title}</span>
         <div className="exam-topbar__sections row row-gap-sm">
           {test.sections.map((s) => (
             <button
@@ -204,13 +190,12 @@ export default function TestPlayerPage() {
             </span>
           </div>
 
-          <p className="text-body" style={{ fontSize: 'var(--text-lg)' }}>{question?.text}</p>
+          <p className="text-body question-text">{question?.text}</p>
 
           <div className="stack stack-sm">
             {question?.type === 'numerical' ? (
               <input
-                className="input text-mono"
-                style={{ maxWidth: 240 }}
+                className="input text-mono numerical-answer-input"
                 placeholder="Enter numeric answer"
                 value={response ?? ''}
                 onChange={(e) => setResponse(test.id, question.id, e.target.value)}
@@ -225,7 +210,7 @@ export default function TestPlayerPage() {
                     onClick={() => selectOption(option.key)}
                   >
                     <span className="option-card__badge">{option.key}</span>
-                    <span style={{ flex: 1 }}>{option.text}</span>
+                    <span className="option-card__label">{option.text}</span>
                   </button>
                 )
               })
@@ -256,10 +241,19 @@ export default function TestPlayerPage() {
 
       {showPalette && (
         <div className="modal-overlay mobile-only" onClick={() => setShowPalette(false)}>
-          <div className="sheet-content" style={{ position: 'fixed', left: 0, right: 0, bottom: 0 }} onClick={(e) => e.stopPropagation()}>
-            <div className="row-between" style={{ marginBottom: 'var(--space-3)' }}>
-              <h3 className="heading-sm">Question palette</h3>
-              <button className="btn btn-icon btn-ghost" onClick={() => setShowPalette(false)}><X size={18} /></button>
+          <div
+            ref={paletteDialogRef}
+            className="sheet-content sheet-content--bottom"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="question-palette-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="row-between sheet-header-row">
+              <h3 id="question-palette-title" className="heading-sm">Question palette</h3>
+              <button className="btn btn-icon btn-ghost" onClick={() => setShowPalette(false)} aria-label="Close">
+                <X size={18} />
+              </button>
             </div>
             {palette}
           </div>
@@ -268,8 +262,15 @@ export default function TestPlayerPage() {
 
       {showSubmitConfirm && (
         <div className="modal-overlay" onClick={() => setShowSubmitConfirm(false)}>
-          <div className="modal-content stack stack-md" style={{ maxWidth: 400, margin: '15vh auto' }} onClick={(e) => e.stopPropagation()}>
-            <h3 className="heading-sm">Submit test?</h3>
+          <div
+            ref={submitDialogRef}
+            className="modal-content modal-content--sm stack stack-md"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="submit-test-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 id="submit-test-title" className="heading-sm">Submit test?</h3>
             <p className="text-secondary">
               You have answered {Object.keys(attempt.responses).length} of {allQuestions.length} questions. This cannot be undone.
             </p>

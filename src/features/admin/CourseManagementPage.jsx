@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { Plus, Copy, Trash2 } from 'lucide-react'
 import { AdminTopbar } from '@/components/navigation/AdminTopbar'
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import { useAdminStore } from '@/store/adminStore'
 import { subjects } from '@/data/mock/subjects'
 import { Button } from '@/components/ui/Button'
 import { FormField, Input } from '@/components/ui/FormField'
+import { useDismissableOverlay } from '@/utils/useDismissableOverlay'
 import { cn } from '@/utils/cn'
 
 const EMPTY_FORM = { name: '', slug: '', description: '', amountPerPerson: '', subjectIds: [] }
@@ -15,6 +17,9 @@ export default function CourseManagementPage() {
   const [editingId, setEditingId] = useState(null)
   const [showForm, setShowForm] = useState(false)
   const [form, setForm] = useState(EMPTY_FORM)
+  const [pendingDeleteId, setPendingDeleteId] = useState(null)
+  const pendingDeleteCourse = courses.find((c) => c.id === pendingDeleteId)
+  const formDialogRef = useDismissableOverlay(showForm, () => setShowForm(false))
 
   function openCreate() {
     setEditingId(null)
@@ -52,7 +57,7 @@ export default function CourseManagementPage() {
         {courses.map((c) => (
           <div key={c.id} className="admin-metric-card">
             <div className="row-between">
-              <span className="text-body" style={{ fontWeight: 700 }}>{c.name}</span>
+              <span className="text-body text-strong">{c.name}</span>
               <span className={cn('status-badge', c.status === 'Published' ? 'status-badge--success' : 'status-badge--neutral')}>{c.status}</span>
             </div>
             <span className="text-secondary">{c.description}</span>
@@ -63,7 +68,7 @@ export default function CourseManagementPage() {
                 {c.status === 'Published' ? 'Unpublish' : 'Publish'}
               </Button>
               <button className="btn btn-icon btn-ghost" onClick={() => duplicateCourse(c.id)}><Copy size={16} /></button>
-              <button className="btn btn-icon btn-ghost" onClick={() => { deleteCourse(c.id); toast.success('Course deleted') }}><Trash2 size={16} /></button>
+              <button className="btn btn-icon btn-ghost" onClick={() => setPendingDeleteId(c.id)}><Trash2 size={16} /></button>
             </div>
           </div>
         ))}
@@ -71,12 +76,25 @@ export default function CourseManagementPage() {
 
       {showForm && (
         <div className="modal-overlay" onClick={() => setShowForm(false)}>
-          <div className="modal-content stack stack-md" style={{ maxWidth: 520, margin: '8vh auto', maxHeight: '84vh', overflowY: 'auto' }} onClick={(e) => e.stopPropagation()}>
-            <h2 className="heading-sm">{editingId ? 'Edit course' : 'Create course'}</h2>
+          <div
+            ref={formDialogRef}
+            className="modal-content modal-content--lg stack stack-md"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="course-form-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="course-form-title" className="heading-sm">{editingId ? 'Edit course' : 'Create course'}</h2>
             <FormField label="Name"><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></FormField>
             <FormField label="Slug"><Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} /></FormField>
             <FormField label="Description"><textarea className="textarea" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></FormField>
-            <FormField label="Amount per person (₹)"><Input type="number" value={form.amountPerPerson} onChange={(e) => setForm({ ...form, amountPerPerson: Number(e.target.value) })} /></FormField>
+            <FormField label="Amount per person (₹)">
+              <Input
+                type="number"
+                value={form.amountPerPerson}
+                onChange={(e) => setForm({ ...form, amountPerPerson: e.target.value === '' ? '' : Number(e.target.value) })}
+              />
+            </FormField>
             <FormField label="Assigned subjects">
               <div className="row row-gap-sm row-wrap">
                 {subjects.map((s) => (
@@ -93,6 +111,19 @@ export default function CourseManagementPage() {
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        open={!!pendingDeleteId}
+        title="Delete this course?"
+        description={pendingDeleteCourse ? `"${pendingDeleteCourse.name}" and its subject assignments will be removed. This cannot be undone.` : undefined}
+        confirmLabel="Delete course"
+        onCancel={() => setPendingDeleteId(null)}
+        onConfirm={() => {
+          deleteCourse(pendingDeleteId)
+          toast.success('Course deleted')
+          setPendingDeleteId(null)
+        }}
+      />
     </div>
   )
 }

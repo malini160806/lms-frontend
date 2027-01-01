@@ -16,7 +16,7 @@ import { formatCountdownShort, formatCountdownClock } from '@/utils/time'
 
 const QUICK_ACCESS = [
   { to: '/app/syllabus', label: 'Syllabus', icon: ListChecks, tile: 'folder' },
-  { to: '/app/syllabus', label: 'Practice', icon: Dumbbell, tile: 'assignment' },
+  { to: `/app/practice/${continueStudying.topicId}`, label: 'Practice', icon: Dumbbell, tile: 'assignment' },
   { to: '/app/tests', label: 'Tests', icon: ClipboardList, tile: 'test' },
   { to: '/app/lectures', label: 'Lectures', icon: Video, tile: 'video' },
   { to: '/app/bookmarks', label: 'Bookmarks', icon: Bookmark, tile: 'notes' },
@@ -58,7 +58,7 @@ export default function HomePage() {
               <span className="chip chip--streak">
                 <Flame size={14} strokeWidth={1.75} className="text-warning" /> {user?.studyStreak ?? 0}d
               </span>
-              <Link to="/app/notifications" className="btn btn-icon btn-secondary home-bell" aria-label="Notifications">
+              <Link to="/app/notifications" className="btn btn-icon btn-secondary icon-badge-anchor" aria-label="Notifications">
                 <Bell size={18} strokeWidth={1.75} />
                 {unreadNotifications > 0 && <span className="icon-badge-dot" aria-hidden="true" />}
               </Link>
@@ -69,8 +69,8 @@ export default function HomePage() {
         <div className="mobile-shell__sheet stack stack-md">
           <Link to="/app/syllabus" className="card-flat card-interactive row row-gap-md">
             <ProgressRing percent={mainTopicMastery.percent} size={64} />
-            <div className="stack stack-sm" style={{ flex: 1 }}>
-              <span className="text-body" style={{ fontWeight: 700 }}>{mainTopicMastery.subjectName}</span>
+            <div className="stack stack-sm flex-1-minw0">
+              <span className="text-body text-strong">{mainTopicMastery.subjectName}</span>
               <span className="text-secondary">
                 {mainTopicMastery.topicsMastered} of {mainTopicMastery.totalTopics} topics mastered
               </span>
@@ -83,7 +83,7 @@ export default function HomePage() {
           <UpcomingTestCard />
 
           <div>
-            <h2 className="heading-sm" style={{ marginBottom: 'var(--space-3)' }}>Quick access</h2>
+            <h2 className="heading-sm home-quick-access-title">Quick access</h2>
             <QuickAccessGrid />
           </div>
         </div>
@@ -93,7 +93,7 @@ export default function HomePage() {
       <div className="laptop-only home-laptop-grid">
         <div className="stack stack-lg home-laptop-main">
           <div className="card-flat home-greeting-banner row-between">
-            <div className="stack stack-md" style={{ maxWidth: 440 }}>
+            <div className="stack stack-md home-greeting-banner__copy">
               <span className="text-caption">
                 {greeting().toUpperCase()}, {firstName.toUpperCase()}
               </span>
@@ -117,7 +117,7 @@ export default function HomePage() {
           <ContinueStudyingCard laptop />
 
           <div className="card">
-            <div className="row-between" style={{ marginBottom: 'var(--space-5)' }}>
+            <div className="row-between home-weekly-header">
               <h2 className="heading-sm">Weekly study progress</h2>
               <span className="text-secondary">+2.4 hrs vs last week</span>
             </div>
@@ -133,8 +133,8 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <div className="row-between" style={{ marginTop: 'var(--space-4)' }}>
-              <span className="text-body" style={{ fontWeight: 700 }}>{totalHours.toFixed(1)} hours studied</span>
+            <div className="row-between home-weekly-total">
+              <span className="text-body text-strong">{totalHours.toFixed(1)} hours studied</span>
             </div>
           </div>
         </div>
@@ -181,8 +181,8 @@ function DailyChallengeCard({ laptop }) {
         </span>
       </div>
       <div className="stack stack-sm">
-        <h3 className="heading-sm" style={{ color: '#fff' }}>{dailyChallenge.title}</h3>
-        <span style={{ opacity: 0.85 }}>
+        <h3 className="heading-sm daily-challenge-card__title">{dailyChallenge.title}</h3>
+        <span className="daily-challenge-card__subtitle">
           {dailyChallenge.questionCount} questions · {dailyChallenge.attemptsLeft} attempts left today
           {laptop && ` · +${dailyChallenge.xpBonus} XP bonus`}
         </span>
@@ -207,7 +207,7 @@ function ContinueStudyingCard({ laptop }) {
         <span className={laptop ? 'text-caption' : 'text-caption text-caption--plain text-caption--primary'}>
           Continue studying
         </span>
-        <span className="text-body truncate" style={{ fontWeight: 700 }}>
+        <span className="text-body text-strong truncate">
           {laptop
             ? `${continueStudying.subjectName} · ${continueStudying.unitLabel}`
             : continueStudying.topicName}
@@ -233,7 +233,7 @@ function UpcomingTestCard() {
         <span className="text-caption text-caption--plain">
           Upcoming · {upcomingTest.scheduledLabel.replace(' · ', ' ')}
         </span>
-        <span className="text-body truncate" style={{ fontWeight: 700 }}>{upcomingTest.title}</span>
+        <span className="text-body text-strong truncate">{upcomingTest.title}</span>
         <span className="text-secondary truncate">
           {upcomingTest.questionCount} Qs · {upcomingTest.durationMinutes} mins · {upcomingTest.totalMarks} marks
         </span>
