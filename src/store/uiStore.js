@@ -4,7 +4,7 @@ import { persist } from 'zustand/middleware'
 export const useUiStore = create(
   persist(
     (set) => ({
-      theme: 'system',
+      theme: 'light',
       isMobileNavDrawerOpen: false,
       isAdminSidebarCollapsed: false,
       setTheme: (theme) => set({ theme }),
